@@ -1,0 +1,2806 @@
+{
+  "deck": "tealeaf",
+  "name_vi": "Tea Leaf",
+  "private": true,
+  "count": 200,
+  "cards": [
+    {
+      "id": "tealeaf-001",
+      "group": "house",
+      "name_en": "Career",
+      "name_vi": "Nhà Sự Nghiệp",
+      "caption": "Astral House: Career",
+      "keywords": [
+        "Công việc",
+        "thăng tiến",
+        "định hướng nghề nghiệp",
+        "dự án"
+      ],
+      "meaning": "Đại diện cho con đường sự nghiệp, vị thế xã hội, cơ hội thăng tiến, thay đổi công việc hoặc các kế hoạch kinh doanh. Các lá biểu tượng đặt lên nhà này sẽ tiết lộ diễn biến công việc của bạn."
+    },
+    {
+      "id": "tealeaf-002",
+      "group": "house",
+      "name_en": "Happiness",
+      "name_vi": "Nhà Hạnh Phúc",
+      "caption": "Astral House: Happiness",
+      "keywords": [
+        "Niềm vui",
+        "sự thỏa mãn",
+        "tinh thần",
+        "đời sống xã hội"
+      ],
+      "meaning": "Đại diện cho sự hài lòng trong cuộc sống, niềm vui tinh thần, những điều mang lại tiếng cười, sở thích cá nhân và trạng thái lạc quan tổng thể."
+    },
+    {
+      "id": "tealeaf-003",
+      "group": "house",
+      "name_en": "Love",
+      "name_vi": "Nhà Tình Yêu",
+      "caption": "Astral House: Love",
+      "keywords": [
+        "Tình yêu đôi lứa",
+        "rung động",
+        "mối quan hệ thân mật"
+      ],
+      "meaning": "Đại diện cho chuyện tình cảm lãng mạn, sự thu hút, người yêu hiện tại hoặc nhân duyên sắp tới. Cho thấy chiều sâu cảm xúc và những thử thách hay niềm vui trong tình yêu."
+    },
+    {
+      "id": "tealeaf-004",
+      "group": "house",
+      "name_en": "Marriage",
+      "name_vi": "Nhà Hôn Nhân",
+      "caption": "Astral House: Marriage",
+      "keywords": [
+        "Hôn nhân",
+        "cam kết lâu dài",
+        "bạn đời",
+        "sự gắn kết"
+      ],
+      "meaning": "Đại diện cho đời sống vợ chồng, các mối quan hệ cam kết bền vững, sự hòa hợp trong gia đình nhỏ hoặc khả năng tiến tới hôn nhân trong tương lai."
+    },
+    {
+      "id": "tealeaf-005",
+      "group": "house",
+      "name_en": "Success",
+      "name_vi": "Nhà Thành Tựu",
+      "caption": "Astral House: Success",
+      "keywords": [
+        "Thắng lợi",
+        "đạt mục tiêu",
+        "công nhận",
+        "kết quả cuối"
+      ],
+      "meaning": "Đại diện cho việc hoàn thành các mục tiêu lớn, thắng lợi sau nỗ lực, danh tiếng và thành quả cuối cùng mà bạn đạt được trong chu kỳ xem bài."
+    },
+    {
+      "id": "tealeaf-006",
+      "group": "house",
+      "name_en": "Wealth",
+      "name_vi": "Nhà Tài Chính",
+      "caption": "Astral House: Wealth",
+      "keywords": [
+        "Tiền bạc",
+        "thu nhập",
+        "đầu tư",
+        "tài sản",
+        "chi tiêu"
+      ],
+      "meaning": "Đại diện cho tình hình tài chính, dòng tiền vào/ra, cơ hội gia tăng thu nhập, đầu tư, quà tặng vật chất hoặc cảnh báo hao hụt tiền bạc."
+    },
+    {
+      "id": "tealeaf-007",
+      "group": "month",
+      "name_en": "January",
+      "name_vi": "Tháng 1",
+      "caption": "Month of January",
+      "keywords": [
+        "Khởi đầu mới",
+        "lập kế hoạch",
+        "mục tiêu đầu năm"
+      ],
+      "meaning": "Đánh dấu điểm khởi đầu của một chu kỳ mới. Thích hợp để đặt ra mục tiêu, lên kế hoạch hành động và gieo những hạt mầm đầu tiên cho cả năm."
+    },
+    {
+      "id": "tealeaf-008",
+      "group": "month",
+      "name_en": "February",
+      "name_vi": "Tháng 2",
+      "caption": "Month of February",
+      "keywords": [
+        "Cảm xúc",
+        "kết nối",
+        "quan hệ gần gũi",
+        "sẻ chia"
+      ],
+      "meaning": "Năng lượng hướng về tình cảm, sự gắn kết với người thân yêu, bạn bè hoặc đối tác. Thời điểm nuôi dưỡng các mối quan hệ quan trọng."
+    },
+    {
+      "id": "tealeaf-009",
+      "group": "month",
+      "name_en": "March",
+      "name_vi": "Tháng 3",
+      "caption": "Month of March",
+      "keywords": [
+        "Chuyển mình",
+        "hành động",
+        "khởi sắc",
+        "động lực"
+      ],
+      "meaning": "Mọi thứ bắt đầu chuyển động rõ rệt hơn. Bạn có thêm động lực để triển khai các ý tưởng đã ấp ủ và đón nhận những thay đổi tích cực."
+    },
+    {
+      "id": "tealeaf-010",
+      "group": "month",
+      "name_en": "April",
+      "name_vi": "Tháng 4",
+      "caption": "Month of April",
+      "keywords": [
+        "Làm mới",
+        "thanh lọc",
+        "cơ hội mới",
+        "linh hoạt"
+      ],
+      "meaning": "Thời điểm dọn dẹp những điều cũ kỹ không còn phù hợp, đón nhận luồng gió mới, cơ hội bất ngờ và sự phát triển tươi mới."
+    },
+    {
+      "id": "tealeaf-011",
+      "group": "month",
+      "name_en": "May",
+      "name_vi": "Tháng 5",
+      "caption": "Month of May",
+      "keywords": [
+        "Tăng trưởng",
+        "ổn định",
+        "nảy nở",
+        "kiên nhẫn"
+      ],
+      "meaning": "Những nỗ lực trước đó bắt đầu đơm hoa kết trái. Cuộc sống và công việc dần đi vào quỹ đạo ổn định, vững vàng hơn."
+    },
+    {
+      "id": "tealeaf-012",
+      "group": "month",
+      "name_en": "June",
+      "name_vi": "Tháng 6",
+      "caption": "Month of June",
+      "keywords": [
+        "Giao tiếp",
+        "mở rộng",
+        "di chuyển",
+        "giao lưu"
+      ],
+      "meaning": "Tháng của sự sôi nổi, gặp gỡ nhiều người, mở rộng mạng lưới quan hệ, trao đổi thông tin hoặc có những chuyến đi ngắn."
+    },
+    {
+      "id": "tealeaf-013",
+      "group": "month",
+      "name_en": "July",
+      "name_vi": "Tháng 7",
+      "caption": "Month of July",
+      "keywords": [
+        "Gia đình",
+        "nội tâm",
+        "chăm sóc",
+        "bảo vệ"
+      ],
+      "meaning": "Sự chú ý quay về tổ ấm, gia đình và đời sống nội tâm. Bạn cần dành thời gian chăm sóc bản thân và củng cố hậu phương."
+    },
+    {
+      "id": "tealeaf-014",
+      "group": "month",
+      "name_en": "August",
+      "name_vi": "Tháng 8",
+      "caption": "Month of August",
+      "keywords": [
+        "Tỏa sáng",
+        "tự tin",
+        "thể hiện năng lực",
+        "nhiệt huyết"
+      ],
+      "meaning": "Giai đoạn bạn phát huy tối đa sự tự tin, khả năng lãnh đạo và sức sáng tạo. Dễ nhận được sự chú ý và công nhận từ mọi người."
+    },
+    {
+      "id": "tealeaf-015",
+      "group": "month",
+      "name_en": "September",
+      "name_vi": "Tháng 9",
+      "caption": "Month of September",
+      "keywords": [
+        "Thu hoạch",
+        "sắp xếp",
+        "chi tiết",
+        "hiệu quả"
+      ],
+      "meaning": "Thời điểm gặt hái thành quả bước đầu, đồng thời rà soát, chấn chỉnh lại công việc, tài chính và thói quen sinh hoạt cho ngăn nắp."
+    },
+    {
+      "id": "tealeaf-016",
+      "group": "month",
+      "name_en": "October",
+      "name_vi": "Tháng 10",
+      "caption": "Month of October",
+      "keywords": [
+        "Cân bằng",
+        "hợp tác",
+        "lựa chọn",
+        "hài hòa"
+      ],
+      "meaning": "Trọng tâm nằm ở sự công bằng, thương lượng và cân bằng giữa các khía cạnh cuộc sống hoặc giữa lợi ích của bản thân với người khác."
+    },
+    {
+      "id": "tealeaf-017",
+      "group": "month",
+      "name_en": "November",
+      "name_vi": "Tháng 11",
+      "caption": "Month of November",
+      "keywords": [
+        "Chuyển hóa",
+        "buông bỏ",
+        "chiều sâu",
+        "nhìn thấu"
+      ],
+      "meaning": "Giai đoạn thay đổi sâu sắc từ bên trong. Bạn nhìn ra bản chất sự việc, sẵn sàng khép lại điều cũ để tái sinh mạnh mẽ hơn."
+    },
+    {
+      "id": "tealeaf-018",
+      "group": "month",
+      "name_en": "December",
+      "name_vi": "Tháng 12",
+      "caption": "Month of December",
+      "keywords": [
+        "Tổng kết",
+        "hoàn tất",
+        "nghỉ ngơi",
+        "chuẩn bị"
+      ],
+      "meaning": "Khép lại một hành trình trọn vẹn. Đây là lúc tổng kết bài học, hoàn tất các đầu việc còn dang dở và nghỉ ngơi chuẩn bị cho năm mới."
+    },
+    {
+      "id": "tealeaf-019",
+      "group": "symbol",
+      "name_en": "Angel",
+      "name_vi": "Thiên thần",
+      "caption": "Spiritual guidance. Protection from harm.",
+      "keywords": [
+        "Bảo vệ",
+        "dẫn lối",
+        "bình an",
+        "che chở"
+      ],
+      "meaning": "Bạn đang được bảo vệ khỏi những điều xấu và rắc rối. Trực giác hoặc quý nhân sẽ soi đường chỉ lối giúp bạn vượt qua giai đoạn hiện tại một cách an toàn."
+    },
+    {
+      "id": "tealeaf-020",
+      "group": "symbol",
+      "name_en": "Ant",
+      "name_vi": "Con kiến",
+      "caption": "Work, achievement, success.",
+      "keywords": [
+        "Chăm chỉ",
+        "kiên trì",
+        "thành quả",
+        "kỷ luật"
+      ],
+      "meaning": "Thành công và thành tựu chắc chắn sẽ đến nếu bạn làm việc chăm chỉ, kiên trì từng bước nhỏ và tập trung cao độ vào mục tiêu của mình."
+    },
+    {
+      "id": "tealeaf-021",
+      "group": "symbol",
+      "name_en": "Apple",
+      "name_vi": "Quả táo",
+      "caption": "Temptation will test you.",
+      "keywords": [
+        "Cám dỗ",
+        "thử thách",
+        "cảnh giác",
+        "lựa chọn"
+      ],
+      "meaning": "Bạn sắp đối mặt với một sự cám dỗ hấp dẫn nhưng tiềm ẩn rủi ro hoặc đi ngược lại phán đoán đúng đắn của bản thân. Hãy tỉnh táo trước hậu quả."
+    },
+    {
+      "id": "tealeaf-022",
+      "group": "symbol",
+      "name_en": "Archway",
+      "name_vi": "Cổng vòm",
+      "caption": "New opportunities, possibilities, paths opening up.",
+      "keywords": [
+        "Cơ hội mới",
+        "bước ngoặt",
+        "mở đường"
+      ],
+      "meaning": "Những cơ hội, khả năng và hướng đi mới đầy hứa hẹn đang mở ra trước mắt. Đừng sợ hãi, hãy mạnh dạn bước qua cánh cổng để đón nhận."
+    },
+    {
+      "id": "tealeaf-023",
+      "group": "symbol",
+      "name_en": "Arrow",
+      "name_vi": "Mũi tên",
+      "caption": "You are on the right path regarding some aspect of your life.",
+      "keywords": [
+        "Đúng hướng",
+        "mục tiêu",
+        "tiến thẳng",
+        "tin tức"
+      ],
+      "meaning": "Mũi tên khẳng định bạn đang đi đúng đường trong một khía cạnh quan trọng của cuộc sống. Hãy giữ vững sự tập trung và tiếp tục tiến tới."
+    },
+    {
+      "id": "tealeaf-024",
+      "group": "symbol",
+      "name_en": "Ax",
+      "name_vi": "Cái rìu",
+      "caption": "Forces working against you.",
+      "keywords": [
+        "Cản trở",
+        "đối đầu",
+        "cảnh giác",
+        "cắt đứt"
+      ],
+      "meaning": "Cảnh báo có người hoặc thế lực đang ngầm chống đối, gây bất lợi cho bạn. Hãy thận trọng quan sát xung quanh và hành động dứt khoát khi cần."
+    },
+    {
+      "id": "tealeaf-025",
+      "group": "symbol",
+      "name_en": "Bag",
+      "name_vi": "Cái túi",
+      "caption": "Something important like a new job or a raise.",
+      "keywords": [
+        "Phần thưởng",
+        "cơ hội lớn",
+        "tăng lương",
+        "việc mới"
+      ],
+      "meaning": "Một điều quan trọng và mang tính phần thưởng sắp đến với bạn, chẳng hạn như công việc mới, tăng lương hoặc gia tăng quyền hạn nhờ nỗ lực đã bỏ ra."
+    },
+    {
+      "id": "tealeaf-026",
+      "group": "symbol",
+      "name_en": "Barrel",
+      "name_vi": "Thùng gỗ",
+      "caption": "You feel something is lacking in your life.",
+      "keywords": [
+        "Trống rỗng",
+        "thiếu hụt",
+        "tìm kiếm ý nghĩa"
+      ],
+      "meaning": "Bạn đang cảm thấy hụt hẫng hoặc thiếu vắng một điều gì đó quan trọng về tinh thần hay vật chất. Đã đến lúc xác định rõ thứ mình thực sự cần để lấp đầy."
+    },
+    {
+      "id": "tealeaf-027",
+      "group": "symbol",
+      "name_en": "Basket",
+      "name_vi": "Cái giỏ",
+      "caption": "Recognition and reward for merit.",
+      "keywords": [
+        "Công nhận",
+        "khen thưởng",
+        "thành quả"
+      ],
+      "meaning": "Năng lực và sự đóng góp của bạn sắp được ghi nhận xứng đáng bằng lời khen, danh tiếng hoặc phần thưởng vật chất cụ thể."
+    },
+    {
+      "id": "tealeaf-028",
+      "group": "symbol",
+      "name_en": "Bat",
+      "name_vi": "Con dơi",
+      "caption": "Take care—enemies are working against you.",
+      "keywords": [
+        "Tiểu nhân",
+        "âm mưu",
+        "cảnh giác cao độ"
+      ],
+      "meaning": "Lời cảnh báo rõ ràng về sự đố kỵ hoặc hành động phá hoại sau lưng. Đừng dễ dàng tin người và hãy bảo mật các kế hoạch quan trọng."
+    },
+    {
+      "id": "tealeaf-029",
+      "group": "symbol",
+      "name_en": "Bear",
+      "name_vi": "Con gấu",
+      "caption": "Danger, especially in a money matter.",
+      "keywords": [
+        "Rủi ro tài chính",
+        "thua lỗ",
+        "cẩn trọng tiền bạc"
+      ],
+      "meaning": "Cảnh báo nguy cơ mất mát hoặc rủi ro lớn liên quan đến tiền bạc, đầu tư hoặc hợp đồng tài chính. Tuyệt đối tránh mạo hiểm lúc này."
+    },
+    {
+      "id": "tealeaf-030",
+      "group": "symbol",
+      "name_en": "Beetle",
+      "name_vi": "Bọ cánh cứng",
+      "caption": "Good fortune.",
+      "keywords": [
+        "May mắn",
+        "cát lành",
+        "thuận lợi"
+      ],
+      "meaning": "Một dấu hiệu may mắn đang đến gần. Mọi việc bạn đang theo đuổi có xu hướng diễn biến thuận lợi và mang lại kết quả tích cực."
+    },
+    {
+      "id": "tealeaf-031",
+      "group": "symbol",
+      "name_en": "Bell",
+      "name_vi": "Cái chuông",
+      "caption": "Announcement.",
+      "keywords": [
+        "Thông báo",
+        "tin tức",
+        "sự kiện công khai"
+      ],
+      "meaning": "Bạn sắp nhận được một thông báo chính thức hoặc tin tức quan trọng làm thay đổi nhịp độ cuộc sống hay công việc hiện tại."
+    },
+    {
+      "id": "tealeaf-032",
+      "group": "symbol",
+      "name_en": "Bird - Flying",
+      "name_vi": "Chim đang bay",
+      "caption": "News is on the way.",
+      "keywords": [
+        "Tin tức đang tới",
+        "thông điệp",
+        "liên lạc"
+      ],
+      "meaning": "Một tin tức hoặc thư từ, cuộc gọi từ xa đang trên đường đến với bạn rất nhanh. Hãy sẵn sàng đón nhận thông tin mới."
+    },
+    {
+      "id": "tealeaf-033",
+      "group": "symbol",
+      "name_en": "Bird - Perched",
+      "name_vi": "Chim đậu cành",
+      "caption": "Waiting for news, package, letter.",
+      "keywords": [
+        "Chờ đợi tin tức",
+        "kiên nhẫn",
+        "mong ngóng"
+      ],
+      "meaning": "Bạn đang ở trạng thái chờ đợi phản hồi, thư từ hoặc một kiện hàng. Tin tức sẽ đến nhưng cần thêm một chút kiên nhẫn."
+    },
+    {
+      "id": "tealeaf-034",
+      "group": "symbol",
+      "name_en": "Boat",
+      "name_vi": "Con thuyền",
+      "caption": "Money or property through an inheritance, winnings, or windfall.",
+      "keywords": [
+        "Lộc bất ngờ",
+        "thừa kế",
+        "khoản tiền lớn"
+      ],
+      "meaning": "Báo hiệu khoản tiền hoặc tài sản bất ngờ chảy về túi bạn thông qua thừa kế, trúng thưởng, hoa hồng hoặc nguồn thu ngoài dự kiến."
+    },
+    {
+      "id": "tealeaf-035",
+      "group": "symbol",
+      "name_en": "Boot",
+      "name_vi": "Chiếc ủng",
+      "caption": "Increase your efforts if you want to achieve your goals.",
+      "keywords": [
+        "Nỗ lực thêm",
+        "kiên cường",
+        "hành động mạnh mẽ"
+      ],
+      "meaning": "Mức độ cố gắng hiện tại vẫn chưa đủ để chạm tới đích. Bạn cần dồn thêm tâm sức, sự bền bỉ và quyết tâm cao hơn nữa."
+    },
+    {
+      "id": "tealeaf-036",
+      "group": "symbol",
+      "name_en": "Bouquet",
+      "name_vi": "Bó hoa",
+      "caption": "Compliments from an admirer.",
+      "keywords": [
+        "Khen ngợi",
+        "ngưỡng mộ",
+        "thiện cảm",
+        "niềm vui"
+      ],
+      "meaning": "Bạn sắp nhận được những lời khen chân thành, sự trân trọng hoặc tình cảm ngưỡng mộ từ một người xung quanh."
+    },
+    {
+      "id": "tealeaf-037",
+      "group": "symbol",
+      "name_en": "Bow",
+      "name_vi": "Chiếc nơ",
+      "caption": "You are highly thought of.",
+      "keywords": [
+        "Uy tín",
+        "được tôn trọng",
+        "đánh giá cao"
+      ],
+      "meaning": "Hình ảnh và năng lực của bạn đang tạo ấn tượng tốt đẹp. Mọi người xung quanh nể trọng và đánh giá cao giá trị của bạn."
+    },
+    {
+      "id": "tealeaf-038",
+      "group": "symbol",
+      "name_en": "Bowl",
+      "name_vi": "Cái bát",
+      "caption": "Plenty of material things.",
+      "keywords": [
+        "Sung túc",
+        "đủ đầy vật chất",
+        "ổn định"
+      ],
+      "meaning": "Giai đoạn đầy đủ và sung túc về vật chất. Bạn không phải lo lắng nhiều về nhu cầu thiết yếu và có sự thoải mái trong chi tiêu."
+    },
+    {
+      "id": "tealeaf-039",
+      "group": "symbol",
+      "name_en": "Box",
+      "name_vi": "Chiếc hộp",
+      "caption": "You will receive a gift.",
+      "keywords": [
+        "Quà tặng",
+        "bất ngờ vui",
+        "sự quan tâm"
+      ],
+      "meaning": "Bạn sắp nhận được một món quà ý nghĩa hoặc một điều bất ngờ dễ chịu từ người thân, bạn bè hoặc đối tác."
+    },
+    {
+      "id": "tealeaf-040",
+      "group": "symbol",
+      "name_en": "Bread",
+      "name_vi": "Bánh mì",
+      "caption": "Period of prosperity and plenty.",
+      "keywords": [
+        "Thịnh vượng",
+        "no ấm",
+        "ổn định lâu dài"
+      ],
+      "meaning": "Báo hiệu một giai đoạn làm ăn phát đạt, tài chính ổn định và đời sống gia đình ấm êm, đủ đầy."
+    },
+    {
+      "id": "tealeaf-041",
+      "group": "symbol",
+      "name_en": "Bridge",
+      "name_vi": "Cây cầu",
+      "caption": "Successfully overcoming a problem.",
+      "keywords": [
+        "Vượt qua trở ngại",
+        "giải pháp",
+        "kết nối"
+      ],
+      "meaning": "Bạn sẽ tìm được cách tháo gỡ khó khăn hiện tại và bước sang bờ bên kia một cách suôn sẻ, thành công."
+    },
+    {
+      "id": "tealeaf-042",
+      "group": "symbol",
+      "name_en": "Broken Bridge",
+      "name_vi": "Cây cầu gãy",
+      "caption": "Unsuccessful outcome to a problem.",
+      "keywords": [
+        "Thất bại",
+        "bế tắc",
+        "kế hoạch đổ vỡ"
+      ],
+      "meaning": "Một kế hoạch hoặc nỗ lực giải quyết vấn đề hiện tại khó đạt kết quả như ý. Bạn cần dừng lại, đánh giá lại và tìm hướng đi khác thay vì cố chấp."
+    },
+    {
+      "id": "tealeaf-043",
+      "group": "symbol",
+      "name_en": "Broken Ring",
+      "name_vi": "Chiếc nhẫn gãy",
+      "caption": "Parting of the ways in either romance or business.",
+      "keywords": [
+        "Chia tay",
+        "chấm dứt hợp tác",
+        "rạn nứt"
+      ],
+      "meaning": "Dấu hiệu của sự chia ly, kết thúc một mối quan hệ tình cảm hoặc chấm dứt hợp đồng hợp tác làm ăn."
+    },
+    {
+      "id": "tealeaf-044",
+      "group": "symbol",
+      "name_en": "Broken Wishbone",
+      "name_vi": "Xương ước nguyện gãy",
+      "caption": "Wish will not be granted.",
+      "keywords": [
+        "Không như ý",
+        "thất vọng",
+        "điều chỉnh kỳ vọng"
+      ],
+      "meaning": "Một mong muốn tha thiết của bạn khó có thể thành hiện thực lúc này. Hãy chấp nhận thực tế và chuyển hướng sang mục tiêu khả thi hơn."
+    },
+    {
+      "id": "tealeaf-045",
+      "group": "symbol",
+      "name_en": "Broom",
+      "name_vi": "Cái chổi",
+      "caption": "New home, new attitude.",
+      "keywords": [
+        "Dọn dẹp",
+        "đổi mới",
+        "chuyển nhà",
+        "làm lại"
+      ],
+      "meaning": "Đã đến lúc quét sạch những rắc rối cũ, thay đổi tư duy sống tích cực hơn hoặc có sự thay đổi về chỗ ở, môi trường sống."
+    },
+    {
+      "id": "tealeaf-046",
+      "group": "symbol",
+      "name_en": "Bull",
+      "name_vi": "Con bò tót",
+      "caption": "Do not back down from opposition. Show strength and fortitude.",
+      "keywords": [
+        "Kiên định",
+        "mạnh mẽ",
+        "không lùi bước"
+      ],
+      "meaning": "Khi gặp sự phản đối hay áp lực, bạn cần giữ vững lập trường, thể hiện bản lĩnh và sức mạnh nội tâm chứ không được nhượng bộ."
+    },
+    {
+      "id": "tealeaf-047",
+      "group": "symbol",
+      "name_en": "Butterfly",
+      "name_vi": "Con bướm",
+      "caption": "A change for the better.",
+      "keywords": [
+        "Lột xác",
+        "chuyển biến tích cực",
+        "tự do"
+      ],
+      "meaning": "Một sự chuyển hóa tuyệt vời đang diễn ra. Mọi thứ đang thay đổi theo chiều hướng tươi sáng, nhẹ nhàng và tốt đẹp hơn hẳn trước đây."
+    },
+    {
+      "id": "tealeaf-048",
+      "group": "symbol",
+      "name_en": "Camel",
+      "name_vi": "Con lạc đà",
+      "caption": "Persevere and you will overcome problems.",
+      "keywords": [
+        "Bền bỉ",
+        "sức chịu đựng",
+        "vượt sa mạc"
+      ],
+      "meaning": "Hành trình hiện tại có thể khô khan và thử thách, nhưng chỉ cần bạn bền bỉ giữ sức và không bỏ cuộc, bạn chắc chắn sẽ vượt qua."
+    },
+    {
+      "id": "tealeaf-049",
+      "group": "symbol",
+      "name_en": "Candle",
+      "name_vi": "Ngọn nến",
+      "caption": "You will be shown the way.",
+      "keywords": [
+        "Soi sáng",
+        "dẫn lối",
+        "hy vọng",
+        "sáng tỏ"
+      ],
+      "meaning": "Giữa lúc mông lung, một tia sáng hoặc sự chỉ dẫn rõ ràng sẽ xuất hiện giúp bạn nhìn thấu vấn đề và biết mình phải làm gì."
+    },
+    {
+      "id": "tealeaf-050",
+      "group": "symbol",
+      "name_en": "Cane",
+      "name_vi": "Cây gậy chống",
+      "caption": "Pay attention to your health.",
+      "keywords": [
+        "Sức khỏe",
+        "nghỉ ngơi",
+        "cần điểm tựa"
+      ],
+      "meaning": "Lời nhắc nhở bạn cần quan tâm chăm sóc sức khỏe thể chất và tinh thần nhiều hơn, tránh làm việc quá sức."
+    },
+    {
+      "id": "tealeaf-051",
+      "group": "symbol",
+      "name_en": "Carriage",
+      "name_vi": "Cỗ xe ngựa",
+      "caption": "A journey, either physically or mentally.",
+      "keywords": [
+        "Hành trình",
+        "di chuyển",
+        "mở mang tầm mắt"
+      ],
+      "meaning": "Bạn sắp bước vào một chuyến đi xa hoặc một hành trình khám phá, học hỏi mở rộng tư duy mới."
+    },
+    {
+      "id": "tealeaf-052",
+      "group": "symbol",
+      "name_en": "Carrot",
+      "name_vi": "Củ cà rốt",
+      "caption": "Opportunity or windfall.",
+      "keywords": [
+        "Cơ hội ngon ăn",
+        "vận may",
+        "lợi ích dễ đạt"
+      ],
+      "meaning": "Một cơ hội thuận lợi hoặc khoản lợi ích bất ngờ sắp đến tay mà không tốn quá nhiều công sức."
+    },
+    {
+      "id": "tealeaf-053",
+      "group": "symbol",
+      "name_en": "Casket",
+      "name_vi": "Quan tài",
+      "caption": "Someone going out of your life or the end of a situation.",
+      "keywords": [
+        "Kết thúc hoàn toàn",
+        "khép lại",
+        "buông bỏ"
+      ],
+      "meaning": "Một giai đoạn, hoàn cảnh hoặc mối quan hệ đã đi đến hồi kết để nhường chỗ cho sự khởi đầu mới. Không mang nghĩa chết chóc đen tối."
+    },
+    {
+      "id": "tealeaf-054",
+      "group": "symbol",
+      "name_en": "Cat",
+      "name_vi": "Con mèo",
+      "caption": "A two-faced friend.",
+      "keywords": [
+        "Giả tạo",
+        "hai mặt",
+        "phản bội",
+        "cảnh giác"
+      ],
+      "meaning": "Cảnh báo có người tỏ ra thân thiết bên ngoài nhưng bên trong lại đố kỵ, nói xấu hoặc lợi dụng bạn. Hãy giữ khoảng cách an toàn."
+    },
+    {
+      "id": "tealeaf-055",
+      "group": "symbol",
+      "name_en": "Caterpillar",
+      "name_vi": "Con sâu bướm",
+      "caption": "Things will not always be this way—a change is coming.",
+      "keywords": [
+        "Chuyển hóa",
+        "tích lũy",
+        "sắp thay đổi lớn"
+      ],
+      "meaning": "Giai đoạn âm thầm chuẩn bị hiện tại sắp kết thúc. Một sự biến đổi lớn đang tới và cuộc sống của bạn sẽ bước sang trang mới."
+    },
+    {
+      "id": "tealeaf-056",
+      "group": "symbol",
+      "name_en": "Chain",
+      "name_vi": "Sợi dây xích",
+      "caption": "Chain of events that will affect your life.",
+      "keywords": [
+        "Chuỗi sự kiện",
+        "liên kết",
+        "hệ quả nối tiếp"
+      ],
+      "meaning": "Một sự việc xảy ra sẽ kéo theo hàng loạt sự kiện liên đới khác tác động mạnh mẽ đến cuộc sống của bạn."
+    },
+    {
+      "id": "tealeaf-057",
+      "group": "symbol",
+      "name_en": "Chair - Empty",
+      "name_vi": "Chiếc ghế trống",
+      "caption": "Someone is leaving your life.",
+      "keywords": [
+        "Rời đi",
+        "chia xa",
+        "khoảng trống"
+      ],
+      "meaning": "Một người thân quen, đồng nghiệp hoặc người yêu có thể chuyển đi nơi khác hoặc rời khỏi vòng kết nối của bạn."
+    },
+    {
+      "id": "tealeaf-058",
+      "group": "symbol",
+      "name_en": "Chair - Filled",
+      "name_vi": "Chiếc ghế có người ngồi",
+      "caption": "Someone new is entering your life.",
+      "keywords": [
+        "Người mới xuất hiện",
+        "nhân duyên mới",
+        "đồng hành"
+      ],
+      "meaning": "Một nhân vật mới (bạn bè, người yêu, cộng sự hoặc thành viên mới) sắp bước vào cuộc sống và mang lại làn gió mới cho bạn."
+    },
+    {
+      "id": "tealeaf-059",
+      "group": "symbol",
+      "name_en": "Claw",
+      "name_vi": "Móng vuốt",
+      "caption": "Be careful—do not take risks.",
+      "keywords": [
+        "Nguy hiểm",
+        "rủi ro cao",
+        "tránh liều lĩnh"
+      ],
+      "meaning": "Cảnh báo tình huống đang tiềm ẩn sự tấn công hoặc bẫy rập. Tuyệt đối không mạo hiểm hay đưa ra quyết định liều lĩnh lúc này."
+    },
+    {
+      "id": "tealeaf-060",
+      "group": "symbol",
+      "name_en": "Clouds",
+      "name_vi": "Những đám mây",
+      "caption": "Temporary problems.",
+      "keywords": [
+        "Rắc rối ngắn hạn",
+        "mù mờ",
+        "sẽ sớm tan"
+      ],
+      "meaning": "Bạn đang gặp chút muộn phiền, bối rối hoặc trở ngại nhỏ, nhưng đây chỉ là đám mây bay qua và bầu trời sẽ sớm quang đãng trở lại."
+    },
+    {
+      "id": "tealeaf-061",
+      "group": "symbol",
+      "name_en": "Club",
+      "name_vi": "Cây chùy",
+      "caption": "Someone will try to make you do something against your will.",
+      "keywords": [
+        "Áp đặt",
+        "ép buộc",
+        "giữ vững chính kiến"
+      ],
+      "meaning": "Có người đang tìm cách gây áp lực hoặc thao túng để bạn làm theo ý họ. Hãy cứng rắn bảo vệ ranh giới của mình."
+    },
+    {
+      "id": "tealeaf-062",
+      "group": "symbol",
+      "name_en": "Cobweb",
+      "name_vi": "Mạng nhện",
+      "caption": "Protected from negative forces beyond your control.",
+      "keywords": [
+        "Bảo vệ",
+        "hóa giải xui xẻo",
+        "an toàn"
+      ],
+      "meaning": "Dù xung quanh có những năng lượng tiêu cực hoặc rắc rối phức tạp, bạn vẫn được che chở an toàn khỏi những tác động xấu đó."
+    },
+    {
+      "id": "tealeaf-063",
+      "group": "symbol",
+      "name_en": "Coins",
+      "name_vi": "Những đồng xu",
+      "caption": "Money will be coming to you.",
+      "keywords": [
+        "Tiền bạc",
+        "tài lộc",
+        "thu nhập tăng"
+      ],
+      "meaning": "Dấu hiệu tài chính rất tích cực: tiền bạc, thanh toán hoặc lợi nhuận đang trên đường chảy về túi bạn."
+    },
+    {
+      "id": "tealeaf-064",
+      "group": "symbol",
+      "name_en": "Cracked Cup",
+      "name_vi": "Chiếc tách nứt",
+      "caption": "Dissatisfaction with life.",
+      "keywords": [
+        "Không hài lòng",
+        "rạn nứt",
+        "thất vọng"
+      ],
+      "meaning": "Bạn đang cảm thấy chán nản, không thỏa mãn với một khía cạnh nào đó trong cuộc sống hoặc mối quan hệ hiện tại."
+    },
+    {
+      "id": "tealeaf-065",
+      "group": "symbol",
+      "name_en": "Crib",
+      "name_vi": "Cái nôi em bé",
+      "caption": "Birth or conception of a child or enterprise.",
+      "keywords": [
+        "Khởi sinh",
+        "dự án mới",
+        "tin vui con cái"
+      ],
+      "meaning": "Báo hiệu sự thai nghén và ra đời của một ý tưởng kinh doanh mới, một dự án tâm huyết hoặc tin vui về đường con cái."
+    },
+    {
+      "id": "tealeaf-066",
+      "group": "symbol",
+      "name_en": "Crown",
+      "name_vi": "Vương miện",
+      "caption": "Honor and respect will come to you.",
+      "keywords": [
+        "Vinh quang",
+        "địa vị",
+        "thành công lớn",
+        "quyền lực"
+      ],
+      "meaning": "Một trong những lá bài đẹp nhất về thành tựu: bạn sẽ đạt được danh dự, sự kính nể và vị thế xứng đáng."
+    },
+    {
+      "id": "tealeaf-067",
+      "group": "symbol",
+      "name_en": "Cup",
+      "name_vi": "Chiếc tách",
+      "caption": "You should accept valid criticism.",
+      "keywords": [
+        "Lắng nghe góp ý",
+        "cầu thị",
+        "hoàn thiện"
+      ],
+      "meaning": "Đừng tự ái khi nhận lời nhận xét từ người khác. Những góp ý mang tính xây dựng lúc này sẽ giúp bạn hoàn thiện bản thân rất nhiều."
+    },
+    {
+      "id": "tealeaf-068",
+      "group": "symbol",
+      "name_en": "Dagger",
+      "name_vi": "Con dao găm",
+      "caption": "Fear, worries, tense situations.",
+      "keywords": [
+        "Căng thẳng",
+        "lo âu",
+        "xung đột ngầm"
+      ],
+      "meaning": "Bạn đang trải qua trạng thái tâm lý bất an, lo lắng hoặc đối mặt với bầu không khí căng thẳng, dễ xảy ra va chạm."
+    },
+    {
+      "id": "tealeaf-069",
+      "group": "symbol",
+      "name_en": "Dark Man",
+      "name_vi": "Người đàn ông tóc sẫm màu",
+      "caption": "Dealings or relationship with a man with dark complexion or hair.",
+      "keywords": [
+        "Nhân vật nam (tóc đen/sẫm màu)",
+        "đối tác",
+        "người quen"
+      ],
+      "meaning": "Chỉ một người đàn ông có mái tóc đen/sẫm màu hoặc tính cách trầm ổn, trưởng thành sẽ có tương tác quan trọng với bạn trong công việc hoặc tình cảm."
+    },
+    {
+      "id": "tealeaf-070",
+      "group": "symbol",
+      "name_en": "Dark Woman",
+      "name_vi": "Người phụ nữ tóc sẫm màu",
+      "caption": "Dealings or relationship with a woman with dark complexion or hair.",
+      "keywords": [
+        "Nhân vật nữ (tóc đen/sẫm màu)",
+        "đồng nghiệp",
+        "bạn bè"
+      ],
+      "meaning": "Chỉ một người phụ nữ có mái tóc đen/sẫm màu hoặc sắc sảo, sâu sắc sẽ đóng vai trò đáng chú ý trong sự việc sắp tới của bạn."
+    },
+    {
+      "id": "tealeaf-071",
+      "group": "symbol",
+      "name_en": "Desk",
+      "name_vi": "Bàn làm việc",
+      "caption": "Pay attention to your work.",
+      "keywords": [
+        "Công việc",
+        "trách nhiệm",
+        "tập trung",
+        "xử lý tồn đọng"
+      ],
+      "meaning": "Nhắc nhở bạn cần dồn sự tập trung vào công việc chuyên môn, giải quyết các đầu việc còn tồn đọng để tránh sai sót."
+    },
+    {
+      "id": "tealeaf-072",
+      "group": "symbol",
+      "name_en": "Diamond",
+      "name_vi": "Viên kim cương",
+      "caption": "You will be receiving or giving a precious gift.",
+      "keywords": [
+        "Quà quý giá",
+        "giá trị cao",
+        "cam kết bền vững"
+      ],
+      "meaning": "Báo hiệu một món quà có giá trị lớn (cả về vật chất lẫn tình cảm) hoặc một sự gắn kết quý giá trong cuộc sống."
+    },
+    {
+      "id": "tealeaf-073",
+      "group": "symbol",
+      "name_en": "Dog",
+      "name_vi": "Con chó",
+      "caption": "Protection from a powerful friend.",
+      "keywords": [
+        "Bạn tốt",
+        "trung thành",
+        "quý nhân bảo vệ"
+      ],
+      "meaning": "Bạn có một người bạn hoặc đồng minh trung thành, có tiếng nói sẵn sàng đứng ra bảo vệ và hỗ trợ bạn."
+    },
+    {
+      "id": "tealeaf-074",
+      "group": "symbol",
+      "name_en": "Dogs",
+      "name_vi": "Đàn chó",
+      "caption": "Getting together with friends.",
+      "keywords": [
+        "Hội ngộ bạn bè",
+        "giao lưu",
+        "niềm vui tập thể"
+      ],
+      "meaning": "Thời điểm vui vẻ dành cho các buổi gặp mặt, trò chuyện, tiệc tùng hoặc kết nối lại với hội bạn thân thiết."
+    },
+    {
+      "id": "tealeaf-075",
+      "group": "symbol",
+      "name_en": "Dog - Barking",
+      "name_vi": "Chó đang sủa",
+      "caption": "Advice from a friend.",
+      "keywords": [
+        "Lời khuyên từ bạn bè",
+        "cảnh báo kịp thời"
+      ],
+      "meaning": "Một người bạn tốt sẽ đưa ra lời khuyên chân thành hoặc cảnh báo giúp bạn tránh được rắc rối. Hãy lắng nghe họ."
+    },
+    {
+      "id": "tealeaf-076",
+      "group": "symbol",
+      "name_en": "Dog - Close Up",
+      "name_vi": "Chó nhìn cận cảnh",
+      "caption": "Pleasure with a close friend.",
+      "keywords": [
+        "Bạn thân",
+        "tri kỷ",
+        "niềm vui gần gũi"
+      ],
+      "meaning": "Bạn sẽ có khoảng thời gian ấm áp, tin cậy và đầy niềm vui bên cạnh một người bạn rất thân thiết."
+    },
+    {
+      "id": "tealeaf-077",
+      "group": "symbol",
+      "name_en": "Dog - Far Away",
+      "name_vi": "Chó ở đằng xa",
+      "caption": "A distant friend is thinking of you.",
+      "keywords": [
+        "Bạn ở xa",
+        "nhớ nhung",
+        "kết nối lại"
+      ],
+      "meaning": "Một người bạn ở phương xa hoặc lâu ngày chưa gặp đang nhớ tới bạn và có thể sắp liên lạc lại."
+    },
+    {
+      "id": "tealeaf-078",
+      "group": "symbol",
+      "name_en": "Dolphin",
+      "name_vi": "Cá heo",
+      "caption": "Financial gain, usually coming from something you did in the past.",
+      "keywords": [
+        "Thành quả tài chính",
+        "quả ngọt từ quá khứ"
+      ],
+      "meaning": "Khoản lợi nhuận hoặc tiền bạc bạn sắp nhận được chính là kết quả xứng đáng từ những hạt giống bạn đã gieo từ trước."
+    },
+    {
+      "id": "tealeaf-079",
+      "group": "symbol",
+      "name_en": "Door",
+      "name_vi": "Cánh cửa",
+      "caption": "Opportunities are awaiting you.",
+      "keywords": [
+        "Cơ hội mở ra",
+        "khởi đầu mới",
+        "bước tiến"
+      ],
+      "meaning": "Một cánh cửa mới đang chờ bạn mở ra. Hãy chủ động nắm bắt cơ hội thay vì đứng yên chần chừ."
+    },
+    {
+      "id": "tealeaf-080",
+      "group": "symbol",
+      "name_en": "Dragon",
+      "name_vi": "Con rồng",
+      "caption": "Beware of self-delusion.",
+      "keywords": [
+        "Ảo tưởng",
+        "tự lừa dối",
+        "cần nhìn thẳng thực tế"
+      ],
+      "meaning": "Cảnh báo bạn đang tự tô hồng thực tế hoặc kỳ vọng phi thực tế vào một người/một việc. Hãy tỉnh táo đối diện với sự thật."
+    },
+    {
+      "id": "tealeaf-081",
+      "group": "symbol",
+      "name_en": "Eagle",
+      "name_vi": "Chim đại bàng",
+      "caption": "Triumph over troubles, obstacles.",
+      "keywords": [
+        "Chiến thắng",
+        "bản lĩnh",
+        "vượt lên trên nghịch cảnh"
+      ],
+      "meaning": "Bạn sở hữu tầm nhìn xa và sức mạnh vượt trội để đánh bại mọi khó khăn, vươn lên làm chủ tình thế."
+    },
+    {
+      "id": "tealeaf-082",
+      "group": "symbol",
+      "name_en": "Ear",
+      "name_vi": "Cái tai",
+      "caption": "Good news.",
+      "keywords": [
+        "Tin vui",
+        "lắng nghe",
+        "lạc quan"
+      ],
+      "meaning": "Bạn sắp nghe được một tin tức tốt lành. Đồng thời lá bài khuyên bạn hãy buông bỏ suy nghĩ tiêu cực để đón nhận điều tích cực."
+    },
+    {
+      "id": "tealeaf-083",
+      "group": "symbol",
+      "name_en": "Egg",
+      "name_vi": "Quả trứng",
+      "caption": "Success assured with good plans and hard work.",
+      "keywords": [
+        "Tiềm năng",
+        "kế hoạch kỹ lưỡng",
+        "thành công"
+      ],
+      "meaning": "Mầm mống thành công đã nằm trong tay bạn, nhưng giống như quả trứng cần được ấp ủ cẩn thận, bạn phải lên kế hoạch chu đáo và nỗ lực hết mình."
+    },
+    {
+      "id": "tealeaf-084",
+      "group": "symbol",
+      "name_en": "Elephant",
+      "name_vi": "Con voi",
+      "caption": "Long journey, either physically or mentally.",
+      "keywords": [
+        "Hành trình dài",
+        "trí tuệ",
+        "bền vững"
+      ],
+      "meaning": "Bạn sắp bắt đầu một chuyến đi xa dài ngày hoặc một quá trình học hỏi, phát triển bản thân sâu rộng và lâu dài."
+    },
+    {
+      "id": "tealeaf-085",
+      "group": "symbol",
+      "name_en": "Eye",
+      "name_vi": "Con mắt",
+      "caption": "Psychic ability—trust your intuition.",
+      "keywords": [
+        "Trực giác nhạy bén",
+        "nhìn thấu",
+        "sáng suốt"
+      ],
+      "meaning": "Trực giác của bạn đang hoạt động cực kỳ mạnh mẽ và chính xác. Hãy tin tưởng vào cảm nhận bên trong của chính mình."
+    },
+    {
+      "id": "tealeaf-086",
+      "group": "symbol",
+      "name_en": "Fair Man",
+      "name_vi": "Người đàn ông tóc sáng màu",
+      "caption": "Dealings or relationship with a man with blonde, gray, or white hair.",
+      "keywords": [
+        "Nhân vật nam (tóc sáng màu/lớn tuổi)",
+        "đối tác"
+      ],
+      "meaning": "Chỉ một người đàn ông có mái tóc sáng màu, tóc bạc hoặc phong thái cởi mở, phóng khoáng sẽ có tương tác quan trọng với bạn."
+    },
+    {
+      "id": "tealeaf-087",
+      "group": "symbol",
+      "name_en": "Fair Woman",
+      "name_vi": "Người phụ nữ tóc sáng màu",
+      "caption": "Dealings or relationship with a woman with blonde, gray, or white hair.",
+      "keywords": [
+        "Nhân vật nữ (tóc sáng màu/lớn tuổi)",
+        "đồng nghiệp"
+      ],
+      "meaning": "Chỉ một người phụ nữ có mái tóc sáng màu, tóc bạc hoặc tính cách hoạt bát, thân thiện sẽ xuất hiện trong câu chuyện của bạn."
+    },
+    {
+      "id": "tealeaf-088",
+      "group": "symbol",
+      "name_en": "Fan",
+      "name_vi": "Cái quạt",
+      "caption": "Romance, celebration, party.",
+      "keywords": [
+        "Tiệc tùng",
+        "hẹn hò",
+        "niềm vui xã giao"
+      ],
+      "meaning": "Không khí vui tươi, lãng mạn đang đến gần. Bạn có thể tham dự một bữa tiệc, buổi lễ kỷ niệm hoặc một cuộc hẹn hò thú vị."
+    },
+    {
+      "id": "tealeaf-089",
+      "group": "symbol",
+      "name_en": "Feather",
+      "name_vi": "Chiếc lông vũ",
+      "caption": "Someone you know is undependable and insincere.",
+      "keywords": [
+        "Thiếu chân thành",
+        "gió chiều nào theo chiều ấy"
+      ],
+      "meaning": "Cảnh báo có người xung quanh nói chuyện nhẹ nhàng nhưng thiếu nhất quán và không thể trông cậy khi gặp chuyện."
+    },
+    {
+      "id": "tealeaf-090",
+      "group": "symbol",
+      "name_en": "Finger",
+      "name_vi": "Ngón tay",
+      "caption": "Warning you of a problem either now or in the near future.",
+      "keywords": [
+        "Cảnh báo",
+        "chỉ điểm",
+        "lưu ý rắc rối"
+      ],
+      "meaning": "Hãy chú ý quan sát kỹ lưỡng vì có một vấn đề đang hiện hữu hoặc sắp phát sinh cần bạn xử lý ngay trước khi quá muộn."
+    },
+    {
+      "id": "tealeaf-091",
+      "group": "symbol",
+      "name_en": "Fire",
+      "name_vi": "Ngọn lửa",
+      "caption": "Strong emotion. Passionate love or hate.",
+      "keywords": [
+        "Đam mê mãnh liệt",
+        "cảm xúc bùng nổ",
+        "nóng giận"
+      ],
+      "meaning": "Cảm xúc của bạn đang dâng trào cực độ — có thể là tình yêu say đắm, nhiệt huyết bùng nổ hoặc sự tức giận dữ dội. Hãy kiểm soát ngọn lửa này."
+    },
+    {
+      "id": "tealeaf-092",
+      "group": "symbol",
+      "name_en": "Firecracker",
+      "name_vi": "Pháo nổ",
+      "caption": "Excitement.",
+      "keywords": [
+        "Bất ngờ thú vị",
+        "sôi động",
+        "tin chấn động vui"
+      ],
+      "meaning": "Một sự kiện sôi nổi, bất ngờ và đầy phấn khích sắp khuấy động cuộc sống thường nhật của bạn."
+    },
+    {
+      "id": "tealeaf-093",
+      "group": "symbol",
+      "name_en": "Flag",
+      "name_vi": "Lá cờ",
+      "caption": "Do not be tempted to lower your standards.",
+      "keywords": [
+        "Giữ vững nguyên tắc",
+        "tiêu chuẩn cao",
+        "lòng tự trọng"
+      ],
+      "meaning": "Hãy kiên định với giá trị và tiêu chuẩn bạn đã đặt ra. Đừng vì nôn nóng hay thỏa hiệp mà hạ thấp chất lượng công việc hay mối quan hệ."
+    },
+    {
+      "id": "tealeaf-094",
+      "group": "symbol",
+      "name_en": "Flowers",
+      "name_vi": "Những bông hoa",
+      "caption": "Happiness.",
+      "keywords": [
+        "Hạnh phúc",
+        "niềm vui",
+        "tình cảm nở rộ"
+      ],
+      "meaning": "Một lá bài mang năng lượng tươi sáng, báo hiệu niềm vui, sự hài lòng và những khoảnh khắc hạnh phúc đang nở rộ."
+    },
+    {
+      "id": "tealeaf-095",
+      "group": "symbol",
+      "name_en": "Flute",
+      "name_vi": "Ống sáo",
+      "caption": "Disappointment in a friend or lover.",
+      "keywords": [
+        "Thất vọng",
+        "hụt hẫng trong tình cảm"
+      ],
+      "meaning": "Một người bạn hoặc người yêu có thể hành xử khiến bạn cảm thấy buồn lòng và thất vọng."
+    },
+    {
+      "id": "tealeaf-096",
+      "group": "symbol",
+      "name_en": "Fly",
+      "name_vi": "Con ruồi",
+      "caption": "A period of ill health. Depression.",
+      "keywords": [
+        "Suy nhược",
+        "uể oải",
+        "chú ý sức khỏe tinh thần"
+      ],
+      "meaning": "Cảnh báo sự suy giảm năng lượng, mệt mỏi thể chất hoặc tâm trạng u uất. Hãy nghỉ ngơi và chăm sóc bản thân kịp thời."
+    },
+    {
+      "id": "tealeaf-097",
+      "group": "symbol",
+      "name_en": "Forest",
+      "name_vi": "Khu rừng",
+      "caption": "Muddled, unclear thinking.",
+      "keywords": [
+        "Rối trí",
+        "mất phương hướng",
+        "cần tĩnh tâm"
+      ],
+      "meaning": "Bạn đang bị bủa vây bởi quá nhiều suy nghĩ hoặc thông tin nhiễu loạn khiến khó nhìn ra lối thoát. Hãy lùi lại để đầu óc thông suốt."
+    },
+    {
+      "id": "tealeaf-098",
+      "group": "symbol",
+      "name_en": "Four-Leaf Clover",
+      "name_vi": "Cỏ bốn lá",
+      "caption": "Great, good fortune.",
+      "keywords": [
+        "Đại cát",
+        "may mắn hiếm có",
+        "thuận lợi"
+      ],
+      "meaning": "Lá bài may mắn bậc nhất bộ bài! Bạn sắp đón nhận vận may lớn ngoài mong đợi trong lĩnh vực mình đang quan tâm."
+    },
+    {
+      "id": "tealeaf-099",
+      "group": "symbol",
+      "name_en": "Fox",
+      "name_vi": "Con cáo",
+      "caption": "Shrewdness and resourcefulness, especially in business.",
+      "keywords": [
+        "Khôn ngoan",
+        "nhạy bén",
+        "mưu trí trong làm ăn"
+      ],
+      "meaning": "Khuyến khích bạn vận dụng sự thông minh, linh hoạt và chiến lược khéo léo trong kinh doanh/đàm phán, đồng thời cũng nhắc nhở cảnh giác với người quá mưu mô."
+    },
+    {
+      "id": "tealeaf-100",
+      "group": "symbol",
+      "name_en": "Frying Pan",
+      "name_vi": "Cái chảo rán",
+      "caption": "Trouble, accusations.",
+      "keywords": [
+        "Thị phi",
+        "đổ lỗi",
+        "rắc rối nóng bỏng"
+      ],
+      "meaning": "Cẩn thận vướng vào những lời đồn thổi, trách móc hoặc tình huống 'tránh vỏ dưa gặp vỏ dừa' đầy căng thẳng."
+    },
+    {
+      "id": "tealeaf-101",
+      "group": "symbol",
+      "name_en": "Funnel",
+      "name_vi": "Cái phễu",
+      "caption": "Period of frustration. Things will improve.",
+      "keywords": [
+        "Bí bách tạm thời",
+        "nút thắt",
+        "rồi sẽ thông"
+      ],
+      "meaning": "Mọi việc hiện tại có vẻ bị dồn nén và chậm chạp, nhưng giống như dòng chảy qua phễu, nút thắt sẽ sớm thông suốt và tốt dần lên."
+    },
+    {
+      "id": "tealeaf-102",
+      "group": "symbol",
+      "name_en": "Gavel",
+      "name_vi": "Cái búa thẩm phán",
+      "caption": "Involvement with the law.",
+      "keywords": [
+        "Pháp lý",
+        "hợp đồng",
+        "phán quyết",
+        "quy định"
+      ],
+      "meaning": "Bạn sắp có việc liên quan đến giấy tờ pháp lý, hợp đồng, quy định hành chính hoặc cần đưa ra một phán quyết công minh."
+    },
+    {
+      "id": "tealeaf-103",
+      "group": "symbol",
+      "name_en": "Goldfish",
+      "name_vi": "Cá vàng",
+      "caption": "Increase in material wealth or spiritual growth.",
+      "keywords": [
+        "Tài lộc dồi dào",
+        "phát triển tâm hồn",
+        "sung túc"
+      ],
+      "meaning": "Dấu hiệu của sự thịnh vượng toàn diện: cả tài chính vật chất lẫn đời sống tinh thần của bạn đều đang khởi sắc mạnh mẽ."
+    },
+    {
+      "id": "tealeaf-104",
+      "group": "symbol",
+      "name_en": "Gong",
+      "name_vi": "Cái chiêng",
+      "caption": "An exciting event.",
+      "keywords": [
+        "Sự kiện lớn",
+        "thông báo vang dội",
+        "hào hứng"
+      ],
+      "meaning": "Một sự kiện đáng nhớ, sôi động và thu hút nhiều sự chú ý sắp diễn ra trong cuộc sống của bạn."
+    },
+    {
+      "id": "tealeaf-105",
+      "group": "symbol",
+      "name_en": "Grapes",
+      "name_vi": "Chùm nho",
+      "caption": "Time to go out and have fun.",
+      "keywords": [
+        "Tận hưởng",
+        "thư giãn",
+        "tiệc vui",
+        "thành quả"
+      ],
+      "meaning": "Hãy tạm gác lại bộn bề công việc để ra ngoài giao lưu, thư giãn và tận hưởng những niềm vui ngọt ngào của cuộc sống."
+    },
+    {
+      "id": "tealeaf-106",
+      "group": "symbol",
+      "name_en": "Grasshopper",
+      "name_vi": "Con châu chấu",
+      "caption": "Situations in the balance that require careful handling.",
+      "keywords": [
+        "Cân nhắc kỹ",
+        "nhạy cảm",
+        "xử lý khéo léo"
+      ],
+      "meaning": "Tình thế hiện tại đang rất mong manh và dễ nghiêng sang bất kỳ phía nào. Mỗi bước đi của bạn đều cần sự tính toán cẩn trọng."
+    },
+    {
+      "id": "tealeaf-107",
+      "group": "symbol",
+      "name_en": "Hammock",
+      "name_vi": "Chiếc võng",
+      "caption": "Taking a vacation, physically or mentally.",
+      "keywords": [
+        "Nghỉ ngơi",
+        "thư giãn",
+        "tái tạo năng lượng"
+      ],
+      "meaning": "Bạn cần cho bản thân một kỳ nghỉ thực sự — đi du lịch hoặc đơn giản là thả lỏng tâm trí để nạp lại năng lượng."
+    },
+    {
+      "id": "tealeaf-108",
+      "group": "symbol",
+      "name_en": "Hand",
+      "name_vi": "Bàn tay",
+      "caption": "In need of help, assistance, guidance.",
+      "keywords": [
+        "Cần hỗ trợ",
+        "đừng ngại nhờ cậy",
+        "chung tay"
+      ],
+      "meaning": "Đừng cố gồng gánh mọi thứ một mình. Hãy mở lời tìm kiếm sự giúp đỡ hoặc hướng dẫn từ những người có kinh nghiệm."
+    },
+    {
+      "id": "tealeaf-109",
+      "group": "symbol",
+      "name_en": "Handshake",
+      "name_vi": "Cái bắt tay",
+      "caption": "A meeting with a stranger could be important.",
+      "keywords": [
+        "Hợp tác",
+        "thỏa thuận",
+        "gặp gỡ định mệnh"
+      ],
+      "meaning": "Một cuộc gặp gỡ mới hoặc cái bắt tay hợp tác sắp tới sẽ mở ra mối quan hệ hoặc cơ hội cực kỳ quan trọng."
+    },
+    {
+      "id": "tealeaf-110",
+      "group": "symbol",
+      "name_en": "Harp",
+      "name_vi": "Đàn hạc",
+      "caption": "Great happiness.",
+      "keywords": [
+        "Hạnh phúc viên mãn",
+        "bình yên",
+        "hòa hợp"
+      ],
+      "meaning": "Báo hiệu sự hòa hợp sâu sắc trong tâm hồn, tình yêu viên mãn và niềm hạnh phúc trọn vẹn."
+    },
+    {
+      "id": "tealeaf-111",
+      "group": "symbol",
+      "name_en": "Hat",
+      "name_vi": "Chiếc mũ",
+      "caption": "You will be playing a different role.",
+      "keywords": [
+        "Vai trò mới",
+        "trách nhiệm mới",
+        "thay đổi vị trí"
+      ],
+      "meaning": "Bạn sắp bước sang một cương vị, trách nhiệm hoặc vai trò hoàn toàn mới trong công việc hoặc gia đình."
+    },
+    {
+      "id": "tealeaf-112",
+      "group": "symbol",
+      "name_en": "Haystack",
+      "name_vi": "Đống cỏ khô",
+      "caption": "Karma—you will reap what you have sown.",
+      "keywords": [
+        "Nhân quả",
+        "công bằng",
+        "gặt hái thành quả"
+      ],
+      "meaning": "Những gì bạn sắp nhận được phản ánh chính xác những gì bạn đã bỏ công gieo trồng trước đó — làm tốt sẽ gặt quả ngọt."
+    },
+    {
+      "id": "tealeaf-113",
+      "group": "symbol",
+      "name_en": "Heart",
+      "name_vi": "Trái tim",
+      "caption": "Love, deep affection, caring.",
+      "keywords": [
+        "Tình yêu chân thành",
+        "gắn kết",
+        "ấm áp"
+      ],
+      "meaning": "Biểu tượng thuần khiết của tình yêu thương, sự quan tâm sâu sắc và những rung động chân thành từ trái tim."
+    },
+    {
+      "id": "tealeaf-114",
+      "group": "symbol",
+      "name_en": "Hills",
+      "name_vi": "Những ngọn đồi",
+      "caption": "Obstacles to overcome.",
+      "keywords": [
+        "Thử thách vừa sức",
+        "kiên trì leo dốc"
+      ],
+      "meaning": "Trước mắt có một vài chướng ngại vật cần bạn bỏ sức vượt qua, nhưng đây chỉ là những ngọn đồi nhỏ chứ không phải núi cao bất khả thi."
+    },
+    {
+      "id": "tealeaf-115",
+      "group": "symbol",
+      "name_en": "Horse",
+      "name_vi": "Con ngựa",
+      "caption": "Short journey.",
+      "keywords": [
+        "Chuyến đi ngắn",
+        "di chuyển nhanh",
+        "năng động"
+      ],
+      "meaning": "Bạn sắp có một chuyến công tác ngắn, chuyến đi chơi cuối tuần hoặc sự di chuyển nhanh chóng trong thời gian gần."
+    },
+    {
+      "id": "tealeaf-116",
+      "group": "symbol",
+      "name_en": "Horseshoe",
+      "name_vi": "Móng ngựa",
+      "caption": "Good luck.",
+      "keywords": [
+        "May mắn",
+        "bảo hộ",
+        "thuận buồm xuôi gió"
+      ],
+      "meaning": "Biểu tượng cổ điển của sự may mắn và bình an. Các kế hoạch của bạn đang được quý nhân phù trợ."
+    },
+    {
+      "id": "tealeaf-117",
+      "group": "symbol",
+      "name_en": "Inkpot",
+      "name_vi": "Lọ mực",
+      "caption": "Problems to be resolved.",
+      "keywords": [
+        "Giải quyết vấn đề",
+        "giấy tờ",
+        "đối thoại thẳng thắn"
+      ],
+      "meaning": "Có những vướng mắc cần được làm sáng tỏ bằng văn bản, thỏa thuận rõ ràng hoặc trao đổi thẳng thắn để dứt điểm."
+    },
+    {
+      "id": "tealeaf-118",
+      "group": "symbol",
+      "name_en": "Jug",
+      "name_vi": "Cái bình nước",
+      "caption": "Lighthearted, carefree time.",
+      "keywords": [
+        "Nhẹ nhõm",
+        "vô tư",
+        "bình yên"
+      ],
+      "meaning": "Bạn sắp bước vào giai đoạn thư thái, không còn áp lực nặng nề, tinh thần vui vẻ và nhẹ nhàng."
+    },
+    {
+      "id": "tealeaf-119",
+      "group": "symbol",
+      "name_en": "Kangaroo",
+      "name_vi": "Chuột túi",
+      "caption": "Unsettled times. Need to plan.",
+      "keywords": [
+        "Xáo trộn",
+        "nhảy vọt",
+        "cần lập kế hoạch"
+      ],
+      "meaning": "Cuộc sống đang có nhiều biến động bất ngờ khiến bạn khó ổn định. Hãy bình tĩnh lập kế hoạch dự phòng thật kỹ."
+    },
+    {
+      "id": "tealeaf-120",
+      "group": "symbol",
+      "name_en": "Key",
+      "name_vi": "Chìa khóa",
+      "caption": "Successful outcome to your problems.",
+      "keywords": [
+        "Giải pháp",
+        "mở khóa thành công",
+        "cơ hội mới"
+      ],
+      "meaning": "Bạn đã tìm thấy chìa khóa giải quyết mọi bế tắc hiện tại. Cánh cửa thành công đang sẵn sàng mở ra."
+    },
+    {
+      "id": "tealeaf-121",
+      "group": "symbol",
+      "name_en": "Kite",
+      "name_vi": "Cánh diều",
+      "caption": "Vacation.",
+      "keywords": [
+        "Nghỉ dưỡng",
+        "tự do",
+        "bay bổng",
+        "thư giãn"
+      ],
+      "meaning": "Một kỳ nghỉ vui vẻ hoặc khoảng thời gian thả lỏng tâm hồn để tận hưởng sự tự do đang chờ đón bạn."
+    },
+    {
+      "id": "tealeaf-122",
+      "group": "symbol",
+      "name_en": "Knot",
+      "name_vi": "Nút thắt",
+      "caption": "Unsuccessful plans.",
+      "keywords": [
+        "Bế tắc",
+        "vướng mắc",
+        "kế hoạch đình trệ"
+      ],
+      "meaning": "Kế hoạch hiện tại đang bị vướng vào nút thắt khó gỡ và khó thành công như dự kiến. Cần bình tĩnh tháo gỡ từng bước."
+    },
+    {
+      "id": "tealeaf-123",
+      "group": "symbol",
+      "name_en": "Ladder",
+      "name_vi": "Chiếc thang",
+      "caption": "Climbing toward success.",
+      "keywords": [
+        "Thăng tiến",
+        "tiến bộ từng bước",
+        "vươn lên"
+      ],
+      "meaning": "Bạn đang đi lên từng nấc thang vững chắc trên con đường sự nghiệp và phát triển bản thân."
+    },
+    {
+      "id": "tealeaf-124",
+      "group": "symbol",
+      "name_en": "Leg",
+      "name_vi": "Cái chân",
+      "caption": "Stepping into a new experience.",
+      "keywords": [
+        "Bước ngoặt",
+        "trải nghiệm mới",
+        "mạnh dạn tiến bước"
+      ],
+      "meaning": "Đã đến lúc nhấc chân bước ra khỏi vùng an toàn để dấn thân vào một trải nghiệm hoặc lĩnh vực mới mẻ."
+    },
+    {
+      "id": "tealeaf-125",
+      "group": "symbol",
+      "name_en": "Lightning",
+      "name_vi": "Tia chớp",
+      "caption": "Control your anger or you will be sorry.",
+      "keywords": [
+        "Kiềm chế nóng giận",
+        "bốc đồng",
+        "cẩn trọng lời nói"
+      ],
+      "meaning": "Cảnh báo một cơn bùng nổ cảm xúc hoặc tranh cãi nảy lửa. Hãy hít thở sâu và giữ bình tĩnh kẻo nói ra điều gây hối tiếc."
+    },
+    {
+      "id": "tealeaf-126",
+      "group": "symbol",
+      "name_en": "Lily",
+      "name_vi": "Hoa loa kèn/hoa ly",
+      "caption": "Spiritual love.",
+      "keywords": [
+        "Tình yêu thuần khiết",
+        "bình an",
+        "cao thượng"
+      ],
+      "meaning": "Biểu tượng của tình cảm chân thành, thanh cao, không vụ lợi và sự bình yên sâu lắng trong tâm hồn."
+    },
+    {
+      "id": "tealeaf-127",
+      "group": "symbol",
+      "name_en": "Lion",
+      "name_vi": "Con sư tử",
+      "caption": "Time to act.",
+      "keywords": [
+        "Hành động dũng cảm",
+        "bản lĩnh",
+        "dẫn đầu"
+      ],
+      "meaning": "Thời cơ đã chín muồi! Hãy thể hiện sự dũng cảm, tự tin và quyết đoán hành động ngay bây giờ."
+    },
+    {
+      "id": "tealeaf-128",
+      "group": "symbol",
+      "name_en": "Lobster",
+      "name_vi": "Con tôm hùm",
+      "caption": "Financial pinch.",
+      "keywords": [
+        "Eo hẹp tài chính",
+        "thắt chặt chi tiêu"
+      ],
+      "meaning": "Bạn có thể gặp một giai đoạn tiền bạc bị kẹt hoặc chi tiêu eo hẹp tạm thời. Hãy quản lý ngân sách thật chặt chẽ."
+    },
+    {
+      "id": "tealeaf-129",
+      "group": "symbol",
+      "name_en": "Man",
+      "name_vi": "Người đàn ông",
+      "caption": "Dealings or relationship with a man.",
+      "keywords": [
+        "Nhân vật nam giới",
+        "đối tác",
+        "người yêu"
+      ],
+      "meaning": "Một người đàn ông cụ thể đang đóng vai trò trung tâm trong tình huống hiện tại của bạn (xem các lá bên cạnh để biết tính chất mối quan hệ)."
+    },
+    {
+      "id": "tealeaf-130",
+      "group": "symbol",
+      "name_en": "Mice",
+      "name_vi": "Đàn chuột",
+      "caption": "Poverty. Financial loss.",
+      "keywords": [
+        "Hao hụt tiền bạc",
+        "rò rỉ tài chính",
+        "cảnh giác"
+      ],
+      "meaning": "Cảnh báo sự hao hụt tài chính âm thầm, chi tiêu lặt vặt gây thâm hụt hoặc nguy cơ mất mát tiền của."
+    },
+    {
+      "id": "tealeaf-131",
+      "group": "symbol",
+      "name_en": "Money Path",
+      "name_vi": "Con đường tiền bạc",
+      "caption": "A path with money is waiting for you to find it.",
+      "keywords": [
+        "Cơ hội kiếm tiền",
+        "hướng đi sinh lời"
+      ],
+      "meaning": "Một cơ hội tạo ra thu nhập tốt đang ở ngay phía trước, chỉ chờ bạn tinh ý nhận ra và bước đi."
+    },
+    {
+      "id": "tealeaf-132",
+      "group": "symbol",
+      "name_en": "Moon",
+      "name_vi": "Mặt trăng",
+      "caption": "Changes in your life.",
+      "keywords": [
+        "Biến chuyển",
+        "chu kỳ cảm xúc",
+        "thay đổi"
+      ],
+      "meaning": "Cuộc sống của bạn đang bước vào chu kỳ biến đổi mới. Hãy lắng nghe cảm xúc và thích nghi mềm mại với dòng chảy."
+    },
+    {
+      "id": "tealeaf-133",
+      "group": "symbol",
+      "name_en": "Mountain",
+      "name_vi": "Ngọn núi",
+      "caption": "Major challenge to overcome.",
+      "keywords": [
+        "Thử thách lớn",
+        "trở ngại nặng ký",
+        "kiên trì"
+      ],
+      "meaning": "Bạn đang đứng trước một thử thách tầm cỡ. Việc chinh phục nó đòi hỏi nhiều thời gian, chiến lược và ý chí bền bỉ."
+    },
+    {
+      "id": "tealeaf-134",
+      "group": "symbol",
+      "name_en": "Mountain Road",
+      "name_vi": "Con đường trên núi",
+      "caption": "You are on the road to success.",
+      "keywords": [
+        "Đường tới thành công",
+        "vượt dốc",
+        "bền bỉ"
+      ],
+      "meaning": "Dù con đường có phần quanh co và thử thách, bạn vẫn đang tiến thẳng tới đỉnh cao thành công."
+    },
+    {
+      "id": "tealeaf-135",
+      "group": "symbol",
+      "name_en": "Mule",
+      "name_vi": "Con la",
+      "caption": "Someone is extremely stubborn and unwilling to change.",
+      "keywords": [
+        "Bướng bỉnh",
+        "cố chấp",
+        "khó thỏa hiệp"
+      ],
+      "meaning": "Bạn đang phải làm việc với một người cực kỳ bảo thủ (hoặc chính bạn đang quá cố chấp). Sự cứng nhắc này đang cản trở tiến độ."
+    },
+    {
+      "id": "tealeaf-136",
+      "group": "symbol",
+      "name_en": "Needle & Thread",
+      "name_vi": "Kim và chỉ",
+      "caption": "A sincere wish will be granted.",
+      "keywords": [
+        "Ước nguyện thành hiện thực",
+        "hàn gắn",
+        "khéo léo"
+      ],
+      "meaning": "Mong muốn chân thành từ đáy lòng của bạn sắp trở thành hiện thực. Lá bài cũng mang ý nghĩa hàn gắn những rạn nứt."
+    },
+    {
+      "id": "tealeaf-137",
+      "group": "symbol",
+      "name_en": "Nest",
+      "name_vi": "Tổ chim",
+      "caption": "An emotionally secure, loving family.",
+      "keywords": [
+        "Tổ ấm bình yên",
+        "gia đình yêu thương",
+        "che chở"
+      ],
+      "meaning": "Bạn đang có hoặc sắp xây dựng được một không gian gia đình ấm áp, an toàn và tràn ngập tình yêu thương."
+    },
+    {
+      "id": "tealeaf-138",
+      "group": "symbol",
+      "name_en": "Older Man",
+      "name_vi": "Người đàn ông lớn tuổi",
+      "caption": "Dealings or relationship with an older man.",
+      "keywords": [
+        "Người nam lớn tuổi",
+        "tiền bối",
+        "người cố vấn"
+      ],
+      "meaning": "Một người đàn ông lớn tuổi (cha, sếp, thầy hoặc người cố vấn) sẽ có tác động quan trọng đến công việc hoặc quyết định của bạn."
+    },
+    {
+      "id": "tealeaf-139",
+      "group": "symbol",
+      "name_en": "Older Woman",
+      "name_vi": "Người phụ nữ lớn tuổi",
+      "caption": "Dealings or relationship with an older woman.",
+      "keywords": [
+        "Người nữ lớn tuổi",
+        "mẹ",
+        "quý nhân",
+        "cố vấn"
+      ],
+      "meaning": "Một người phụ nữ lớn tuổi, giàu kinh nghiệm sống sẽ xuất hiện và đóng vai trò quan trọng trong sự việc sắp tới."
+    },
+    {
+      "id": "tealeaf-140",
+      "group": "symbol",
+      "name_en": "Owl",
+      "name_vi": "Con cú",
+      "caption": "Good advice from a wise person.",
+      "keywords": [
+        "Trí tuệ",
+        "lời khuyên sáng suốt",
+        "nhìn thấu"
+      ],
+      "meaning": "Bạn sắp nhận được lời khuyên vô cùng giá trị từ một người thông thái, sâu sắc. Hãy trân trọng và áp dụng lời khuyên đó."
+    },
+    {
+      "id": "tealeaf-141",
+      "group": "symbol",
+      "name_en": "Pail",
+      "name_vi": "Cái xô",
+      "caption": "Time to get out of a situation.",
+      "keywords": [
+        "Rút lui",
+        "thoát khỏi bế tắc",
+        "dừng lại"
+      ],
+      "meaning": "Tình huống hiện tại đã đầy ắp rắc rối hoặc không còn mang lại giá trị. Đã đến lúc bạn nên dứt khoát rời đi."
+    },
+    {
+      "id": "tealeaf-142",
+      "group": "symbol",
+      "name_en": "Parrot",
+      "name_vi": "Con vẹt",
+      "caption": "Someone will gossip about all your secrets.",
+      "keywords": [
+        "Buôn chuyện",
+        "lộ bí mật",
+        "giữ mồm giữ miệng"
+      ],
+      "meaning": "Cảnh báo có kẻ nhiều chuyện sẵn sàng tiết lộ bí mật của bạn cho người khác. Tuyệt đối không chia sẻ chuyện riêng tư lúc này."
+    },
+    {
+      "id": "tealeaf-143",
+      "group": "symbol",
+      "name_en": "Peacock",
+      "name_vi": "Con công",
+      "caption": "Beware of great pride.",
+      "keywords": [
+        "Kiêu ngạo",
+        "phô trương",
+        "cần khiêm tốn"
+      ],
+      "meaning": "Nhắc nhở bạn (hoặc người đối diện) đừng để sự tự cao, thích phô trương làm mờ mắt và gây rắc rối không đáng có."
+    },
+    {
+      "id": "tealeaf-144",
+      "group": "symbol",
+      "name_en": "Pig",
+      "name_vi": "Con lợn",
+      "caption": "Beware of greed.",
+      "keywords": [
+        "Lòng tham",
+        "vật chất quá độ",
+        "tiết chế"
+      ],
+      "meaning": "Cảnh báo về sự tham lam hoặc tính toán vụ lợi quá mức có thể dẫn đến sai lầm hoặc mất mát uy tín."
+    },
+    {
+      "id": "tealeaf-145",
+      "group": "symbol",
+      "name_en": "Pin",
+      "name_vi": "Cái ghim",
+      "caption": "New job, career.",
+      "keywords": [
+        "Công việc mới",
+        "cơ hội nghề nghiệp",
+        "khởi đầu"
+      ],
+      "meaning": "Báo hiệu một cơ hội việc làm mới, vị trí công tác mới hoặc bước chuyển hướng tích cực trong sự nghiệp."
+    },
+    {
+      "id": "tealeaf-146",
+      "group": "symbol",
+      "name_en": "Pineapple",
+      "name_vi": "Quả dứa",
+      "caption": "Reconciliation.",
+      "keywords": [
+        "Hòa giải",
+        "làm lành",
+        "hàn gắn mối quan hệ"
+      ],
+      "meaning": "Những hiểu lầm hoặc mâu thuẫn trước đây sắp được hóa giải êm đẹp, mở ra sự hòa thuận trở lại."
+    },
+    {
+      "id": "tealeaf-147",
+      "group": "symbol",
+      "name_en": "Purse",
+      "name_vi": "Cái ví tiền",
+      "caption": "Pay attention to your finances.",
+      "keywords": [
+        "Quản lý tài chính",
+        "chi tiêu",
+        "ngân sách"
+      ],
+      "meaning": "Nhắc nhở bạn cần kiểm soát chặt chẽ thu chi, sổ sách và các kế hoạch tài chính cá nhân/công việc."
+    },
+    {
+      "id": "tealeaf-148",
+      "group": "symbol",
+      "name_en": "Quill",
+      "name_vi": "Bút lông ngỗng",
+      "caption": "Get back to the basics.",
+      "keywords": [
+        "Cốt lõi",
+        "cơ bản",
+        "viết lách",
+        "đơn giản hóa"
+      ],
+      "meaning": "Khi mọi thứ trở nên phức tạp, hãy quay về với những nguyên tắc nền tảng và giá trị cốt lõi ban đầu."
+    },
+    {
+      "id": "tealeaf-149",
+      "group": "symbol",
+      "name_en": "Rabbit",
+      "name_vi": "Con thỏ",
+      "caption": "Too much concern with sexual matters.",
+      "keywords": [
+        "Cảm xúc thể xác",
+        "nhạy cảm",
+        "cần cân bằng"
+      ],
+      "meaning": "Bạn hoặc đối phương đang đặt quá nhiều sự chú ý vào khía cạnh thể xác/ham muốn mà thiếu đi sự kết nối tinh thần sâu sắc."
+    },
+    {
+      "id": "tealeaf-150",
+      "group": "symbol",
+      "name_en": "Rainbow",
+      "name_vi": "Cầu vồng",
+      "caption": "The most difficult part of a situation is over.",
+      "keywords": [
+        "Qua cơn bĩ cực",
+        "hy vọng",
+        "tươi sáng"
+      ],
+      "meaning": "Cơn bão đã tan! Giai đoạn gian nan nhất đã ở lại phía sau và những điều tốt đẹp đang bắt đầu ló dạng."
+    },
+    {
+      "id": "tealeaf-151",
+      "group": "symbol",
+      "name_en": "Ram",
+      "name_vi": "Con cừu đực",
+      "caption": "A stubborn, aggressive person.",
+      "keywords": [
+        "Nóng nảy",
+        "hiếu thắng",
+        "cố chấp"
+      ],
+      "meaning": "Cảnh báo bạn sắp đối mặt với một người cực kỳ nóng tính, bảo thủ và thích áp đảo người khác."
+    },
+    {
+      "id": "tealeaf-152",
+      "group": "symbol",
+      "name_en": "Rat",
+      "name_vi": "Con chuột cống",
+      "caption": "Someone working against you behind your back.",
+      "keywords": [
+        "Phản bội",
+        "đâm sau lưng",
+        "kẻ xấu giấu mặt"
+      ],
+      "meaning": "Cảnh giác cao độ vì có người đang âm thầm phá hoại uy tín hoặc lợi ích của bạn từ trong bóng tối."
+    },
+    {
+      "id": "tealeaf-153",
+      "group": "symbol",
+      "name_en": "Ring",
+      "name_vi": "Chiếc nhẫn",
+      "caption": "A marriage will take place, either yours or someone you know.",
+      "keywords": [
+        "Hôn nhân",
+        "đính ước",
+        "cam kết trọn vẹn"
+      ],
+      "meaning": "Báo hiệu một lễ cưới, lễ đính hôn hoặc một lời cam kết gắn bó bền chặt sắp diễn ra."
+    },
+    {
+      "id": "tealeaf-154",
+      "group": "symbol",
+      "name_en": "Rooster",
+      "name_vi": "Con gà trống",
+      "caption": "An arrogant, boastful person you should not cross.",
+      "keywords": [
+        "Kiêu căng",
+        "khoác lác",
+        "tránh va chạm"
+      ],
+      "meaning": "Có người rất tự phụ và hung hăng xung quanh bạn. Tốt nhất là tránh tranh cãi trực diện với kiểu người này."
+    },
+    {
+      "id": "tealeaf-155",
+      "group": "symbol",
+      "name_en": "Rose",
+      "name_vi": "Hoa hồng",
+      "caption": "Romance is in the air.",
+      "keywords": [
+        "Tình yêu lãng mạn",
+        "ngọt ngào",
+        "hẹn hò"
+      ],
+      "meaning": "Bầu không khí ngọt ngào, lãng mạn đang bao quanh bạn. Tình cảm đôi lứa thăng hoa hoặc nhân duyên mới gõ cửa."
+    },
+    {
+      "id": "tealeaf-156",
+      "group": "symbol",
+      "name_en": "Scales",
+      "name_vi": "Cái cân",
+      "caption": "Keep your life in balance.",
+      "keywords": [
+        "Cân bằng",
+        "công bằng",
+        "điều tiết"
+      ],
+      "meaning": "Nhắc nhở bạn cần phân bổ lại thời gian và năng lượng hài hòa giữa công việc, tài chính, gia đình và bản thân."
+    },
+    {
+      "id": "tealeaf-157",
+      "group": "symbol",
+      "name_en": "Scissors",
+      "name_vi": "Cái kéo",
+      "caption": "Disappointment in some affair.",
+      "keywords": [
+        "Cắt đứt",
+        "thất vọng",
+        "chia cắt"
+      ],
+      "meaning": "Một sự việc hoặc mối quan hệ không diễn ra như kỳ vọng khiến bạn thất vọng, hoặc đã đến lúc phải cắt bỏ dứt điểm."
+    },
+    {
+      "id": "tealeaf-158",
+      "group": "symbol",
+      "name_en": "Sea Horse",
+      "name_vi": "Cá ngựa",
+      "caption": "Family matters.",
+      "keywords": [
+        "Gia đình",
+        "trách nhiệm người thân",
+        "gắn kết"
+      ],
+      "meaning": "Sự chú ý của bạn sắp dồn vào các công việc, sự kiện hoặc trách nhiệm liên quan đến gia đình và người thân."
+    },
+    {
+      "id": "tealeaf-159",
+      "group": "symbol",
+      "name_en": "Shark",
+      "name_vi": "Cá mập",
+      "caption": "Take care or there will be a loss of material wealth.",
+      "keywords": [
+        "Nguy cơ mất tiền",
+        "lừa đảo",
+        "cạnh tranh khốc liệt"
+      ],
+      "meaning": "Cảnh báo nghiêm trọng về rủi ro mất tiền, bị lợi dụng tài chính hoặc đối thủ cạnh tranh tàn nhẫn trong làm ăn."
+    },
+    {
+      "id": "tealeaf-160",
+      "group": "symbol",
+      "name_en": "Shield",
+      "name_vi": "Chiếc khiên",
+      "caption": "You need to defend yourself.",
+      "keywords": [
+        "Tự vệ",
+        "bảo vệ ranh giới",
+        "phòng thủ"
+      ],
+      "meaning": "Hãy chuẩn bị tinh thần và lý lẽ vững vàng để bảo vệ quyền lợi, danh dự và quan điểm của bản thân."
+    },
+    {
+      "id": "tealeaf-161",
+      "group": "symbol",
+      "name_en": "Skull",
+      "name_vi": "Hộp sọ",
+      "caption": "Hidden secrets can harm you.",
+      "keywords": [
+        "Bí mật nguy hiểm",
+        "sự thật ẩn giấu",
+        "cảnh giác"
+      ],
+      "meaning": "Có những thông tin hoặc bí mật đang bị che giấu có thể gây bất lợi lớn nếu bạn không sớm tìm hiểu rõ."
+    },
+    {
+      "id": "tealeaf-162",
+      "group": "symbol",
+      "name_en": "Spear",
+      "name_vi": "Ngọn giáo",
+      "caption": "Heartache over what you no longer have.",
+      "keywords": [
+        "Tiếc nuối",
+        "đau lòng",
+        "hoài niệm quá khứ"
+      ],
+      "meaning": "Bạn đang buồn bã, tiếc nuối một điều hoặc một người đã rời xa. Đã đến lúc chấp nhận để chữa lành trái tim."
+    },
+    {
+      "id": "tealeaf-163",
+      "group": "symbol",
+      "name_en": "Staff",
+      "name_vi": "Cây trượng",
+      "caption": "You will be taken care of in difficult times.",
+      "keywords": [
+        "Nâng đỡ",
+        "điểm tựa vững chắc",
+        "quý nhân"
+      ],
+      "meaning": "Dù gặp hoàn cảnh khó khăn, bạn vẫn luôn có chỗ dựa tinh thần và sự hỗ trợ kịp thời để đứng vững."
+    },
+    {
+      "id": "tealeaf-164",
+      "group": "symbol",
+      "name_en": "Star",
+      "name_vi": "Ngôi sao",
+      "caption": "Follow your dreams.",
+      "keywords": [
+        "Hy vọng",
+        "ước mơ",
+        "định hướng sáng",
+        "tỏa sáng"
+      ],
+      "meaning": "Lá bài của niềm tin và khát vọng: hãy mạnh dạn theo đuổi ước mơ lớn nhất của bạn vì ánh sáng đang dẫn đường."
+    },
+    {
+      "id": "tealeaf-165",
+      "group": "symbol",
+      "name_en": "Stork",
+      "name_vi": "Con cò",
+      "caption": "News of a birth or a new business opportunity.",
+      "keywords": [
+        "Tin vui",
+        "khởi đầu mới",
+        "sinh nở",
+        "cơ hội mới"
+      ],
+      "meaning": "Mang đến tin vui về sự chào đời của em bé trong gia đình/người quen, hoặc sự khởi đầu đầy hứa hẹn của một dự án mới."
+    },
+    {
+      "id": "tealeaf-166",
+      "group": "symbol",
+      "name_en": "Sun",
+      "name_vi": "Mặt trời",
+      "caption": "Happiness and well-being.",
+      "keywords": [
+        "Thành công rực rỡ",
+        "hạnh phúc",
+        "năng lượng tích cực"
+      ],
+      "meaning": "Một trong những lá bài rực rỡ nhất: báo hiệu niềm vui trọn vẹn, sức khỏe dồi dào, thành công và sự ấm áp lan tỏa."
+    },
+    {
+      "id": "tealeaf-167",
+      "group": "symbol",
+      "name_en": "Sunrise",
+      "name_vi": "Bình minh",
+      "caption": "New creative ideas. New ventures. A fresh start.",
+      "keywords": [
+        "Khởi đầu mới",
+        "sáng tạo",
+        "bình minh hy vọng"
+      ],
+      "meaning": "Bóng tối đã qua, một ngày mới bắt đầu với nhiều ý tưởng sáng tạo và cơ hội khởi nghiệp/dự án đầy triển vọng."
+    },
+    {
+      "id": "tealeaf-168",
+      "group": "symbol",
+      "name_en": "Table",
+      "name_vi": "Cái bàn",
+      "caption": "Hard work ahead.",
+      "keywords": [
+        "Chăm chỉ",
+        "khối lượng việc lớn",
+        "chuẩn bị sức"
+      ],
+      "meaning": "Bạn sắp đối mặt với giai đoạn bận rộn với nhiều đầu việc cần giải quyết. Hãy sắp xếp thời gian khoa học."
+    },
+    {
+      "id": "tealeaf-169",
+      "group": "symbol",
+      "name_en": "Tankard",
+      "name_vi": "Cốc bia có quai",
+      "caption": "Celebration, fun, enjoyment.",
+      "keywords": [
+        "Ăn mừng",
+        "tiệc tùng",
+        "niềm vui hội ngộ"
+      ],
+      "meaning": "Sắp có dịp vui để nâng ly chúc mừng, tụ họp bạn bè và tận hưởng thành quả đạt được."
+    },
+    {
+      "id": "tealeaf-170",
+      "group": "symbol",
+      "name_en": "Target",
+      "name_vi": "Bia bắn",
+      "caption": "A goal-oriented person.",
+      "keywords": [
+        "Tập trung mục tiêu",
+        "quyết tâm",
+        "chính xác"
+      ],
+      "meaning": "Khuyên bạn xác định rõ đích đến và dồn toàn lực bắn trúng hồng tâm, hoặc chỉ một người rất có tham vọng."
+    },
+    {
+      "id": "tealeaf-171",
+      "group": "symbol",
+      "name_en": "Teapot",
+      "name_vi": "Ấm trà",
+      "caption": "Deep friendship with someone of the same sex.",
+      "keywords": [
+        "Tình bạn tri kỷ",
+        "sẻ chia",
+        "đồng cảm"
+      ],
+      "meaning": "Báo hiệu một tình bạn bền chặt, chân thành và thấu hiểu sâu sắc với một người cùng giới."
+    },
+    {
+      "id": "tealeaf-172",
+      "group": "symbol",
+      "name_en": "Teardrops",
+      "name_vi": "Những giọt nước mắt",
+      "caption": "Great personal sorrow.",
+      "keywords": [
+        "Buồn bã",
+        "giải tỏa cảm xúc",
+        "cần được an ủi"
+      ],
+      "meaning": "Một nỗi buồn hoặc tổn thương cá nhân khiến bạn rơi nước mắt. Hãy cho phép mình giải tỏa cảm xúc để nhẹ lòng hơn."
+    },
+    {
+      "id": "tealeaf-173",
+      "group": "symbol",
+      "name_en": "Tent",
+      "name_vi": "Cái lều",
+      "caption": "Temporary situation.",
+      "keywords": [
+        "Tạm thời",
+        "chưa ổn định",
+        "chuyển tiếp"
+      ],
+      "meaning": "Hoàn cảnh, công việc hoặc chỗ ở hiện tại chỉ mang tính chất tạm bợ trước khi bạn bước sang giai đoạn ổn định hơn."
+    },
+    {
+      "id": "tealeaf-174",
+      "group": "symbol",
+      "name_en": "Throne",
+      "name_vi": "Ngai vàng",
+      "caption": "Position of authority.",
+      "keywords": [
+        "Quyền lực",
+        "lãnh đạo",
+        "thăng chức",
+        "làm chủ"
+      ],
+      "meaning": "Bạn sắp đạt được vị thế lãnh đạo, quyền quyết định cao hơn hoặc làm chủ hoàn toàn tình huống của mình."
+    },
+    {
+      "id": "tealeaf-175",
+      "group": "symbol",
+      "name_en": "Tiger",
+      "name_vi": "Con hổ",
+      "caption": "Doing something risky. Taking a chance.",
+      "keywords": [
+        "Mạo hiểm",
+        "táo bạo",
+        "cơ hội đi kèm rủi ro"
+      ],
+      "meaning": "Bạn đang đứng trước một lựa chọn táo bạo và đầy rủi ro. Nếu dám dấn thân, phần thưởng sẽ lớn nhưng cần chuẩn bị kỹ."
+    },
+    {
+      "id": "tealeaf-176",
+      "group": "symbol",
+      "name_en": "Torch",
+      "name_vi": "Ngọn đuốc",
+      "caption": "Spiritual development, enlightenment, awareness, understanding.",
+      "keywords": [
+        "Khai sáng",
+        "thấu hiểu",
+        "trí tuệ",
+        "dẫn đường"
+      ],
+      "meaning": "Bạn đang có bước tiến lớn về nhận thức, tư duy và đời sống tinh thần, nhìn thấu bản chất của nhiều vấn đề."
+    },
+    {
+      "id": "tealeaf-177",
+      "group": "symbol",
+      "name_en": "Tortoise",
+      "name_vi": "Con rùa",
+      "caption": "Slowly but surely getting ahead.",
+      "keywords": [
+        "Chậm mà chắc",
+        "bền bỉ",
+        "vững vàng"
+      ],
+      "meaning": "Đừng nôn nóng vì tiến độ chậm. Bạn đang đi từng bước cực kỳ vững chắc và sẽ về đích an toàn."
+    },
+    {
+      "id": "tealeaf-178",
+      "group": "symbol",
+      "name_en": "Tower",
+      "name_vi": "Tòa tháp",
+      "caption": "Solid foundation. Success with effort.",
+      "keywords": [
+        "Nền tảng vững vàng",
+        "kiên cố",
+        "thành công bền lâu"
+      ],
+      "meaning": "Bạn đang xây dựng được nền móng rất chắc chắn cho sự nghiệp và cuộc sống. Thành công bền vững đang chờ đón."
+    },
+    {
+      "id": "tealeaf-179",
+      "group": "symbol",
+      "name_en": "Tree",
+      "name_vi": "Cái cây",
+      "caption": "Affairs with your family.",
+      "keywords": [
+        "Gia đình",
+        "cội nguồn",
+        "trưởng thành",
+        "bền vững"
+      ],
+      "meaning": "Tập trung vào chuyện gia đình, họ hàng hoặc sự phát triển ổn định, đâm chồi nảy lộc lâu dài."
+    },
+    {
+      "id": "tealeaf-180",
+      "group": "symbol",
+      "name_en": "Tulip",
+      "name_vi": "Hoa tulip",
+      "caption": "Great passion.",
+      "keywords": [
+        "Đam mê rực cháy",
+        "tình yêu nồng nàn",
+        "nhiệt huyết"
+      ],
+      "meaning": "Một niềm đam mê cháy bỏng trong tình yêu hoặc công việc nghệ thuật/sáng tạo đang trỗi dậy mạnh mẽ."
+    },
+    {
+      "id": "tealeaf-181",
+      "group": "symbol",
+      "name_en": "Turkey",
+      "name_vi": "Con gà tây",
+      "caption": "Someone is behaving stupidly.",
+      "keywords": [
+        "Thiếu khôn ngoan",
+        "bốc đồng",
+        "hành xử dại dột"
+      ],
+      "meaning": "Cảnh báo có người xung quanh (hoặc chính bạn) đang hành động thiếu suy nghĩ, gây ra những rắc rối không đáng có."
+    },
+    {
+      "id": "tealeaf-182",
+      "group": "symbol",
+      "name_en": "Unicorn",
+      "name_vi": "Kỳ lân",
+      "caption": "Use your intuition to make beneficial changes.",
+      "keywords": [
+        "Trực giác",
+        "phép màu",
+        "thay đổi tích cực"
+      ],
+      "meaning": "Hãy lắng nghe tiếng nói trực giác độc đáo của bạn để thực hiện những bước ngoặt mang lại lợi ích tuyệt vời."
+    },
+    {
+      "id": "tealeaf-183",
+      "group": "symbol",
+      "name_en": "V",
+      "name_vi": "Chữ V",
+      "caption": "Victory in some endeavor.",
+      "keywords": [
+        "Chiến thắng",
+        "thành công",
+        "vượt qua đối thủ"
+      ],
+      "meaning": "Dấu hiệu của chiến thắng và thành công rõ rệt sau quá trình nỗ lực hết mình."
+    },
+    {
+      "id": "tealeaf-184",
+      "group": "symbol",
+      "name_en": "Valley",
+      "name_vi": "Thung lũng",
+      "caption": "Deep personal growth and strength.",
+      "keywords": [
+        "Trưởng thành nội tâm",
+        "bình yên",
+        "vượt qua trũng sâu"
+      ],
+      "meaning": "Sau khi đi qua những vùng trũng cảm xúc, bạn đạt được sự trưởng thành, điềm tĩnh và sức mạnh nội tâm vững vàng."
+    },
+    {
+      "id": "tealeaf-185",
+      "group": "symbol",
+      "name_en": "Vase",
+      "name_vi": "Bình hoa",
+      "caption": "Secret admirer.",
+      "keywords": [
+        "Người thầm mến",
+        "bất ngờ lãng mạn"
+      ],
+      "meaning": "Có ai đó đang thầm ngưỡng mộ hoặc dành tình cảm đặc biệt cho bạn nhưng chưa dám thổ lộ trực tiếp."
+    },
+    {
+      "id": "tealeaf-186",
+      "group": "symbol",
+      "name_en": "Vine",
+      "name_vi": "Dây leo",
+      "caption": "Seek out information that will help you.",
+      "keywords": [
+        "Tìm kiếm thông tin",
+        "kết nối",
+        "mở rộng"
+      ],
+      "meaning": "Đừng ngồi yên chờ đợi — hãy chủ động tra cứu, hỏi han và thu thập thông tin cần thiết để hỗ trợ kế hoạch của mình."
+    },
+    {
+      "id": "tealeaf-187",
+      "group": "symbol",
+      "name_en": "Vulture",
+      "name_vi": "Con kền kền",
+      "caption": "Anxiety. Worry that someone is against you.",
+      "keywords": [
+        "Lo âu",
+        "nghi ngờ",
+        "cảm giác bị rình rập"
+      ],
+      "meaning": "Bạn đang cảm thấy bất an và lo sợ có kẻ đang chờ cơ hội hãm hại mình. Hãy tỉnh táo kiểm chứng thực tế thay vì tự dằn vặt."
+    },
+    {
+      "id": "tealeaf-188",
+      "group": "symbol",
+      "name_en": "Wall",
+      "name_vi": "Bức tường",
+      "caption": "Misunderstanding.",
+      "keywords": [
+        "Hiểu lầm",
+        "rào cản giao tiếp",
+        "cần đối thoại"
+      ],
+      "meaning": "Một bức tường hiểu lầm đang ngăn cách bạn với người khác. Hãy chủ động trò chuyện thẳng thắn để tháo gỡ."
+    },
+    {
+      "id": "tealeaf-189",
+      "group": "symbol",
+      "name_en": "Wedge",
+      "name_vi": "Cái nêm",
+      "caption": "Someone is trying to come between you and a friend or something you want.",
+      "keywords": [
+        "Chia rẽ",
+        "kẻ thứ ba",
+        "cản trở"
+      ],
+      "meaning": "Cảnh báo có người đang tìm cách chia rẽ mối quan hệ của bạn hoặc ngáng đường bạn chạm tới mục tiêu."
+    },
+    {
+      "id": "tealeaf-190",
+      "group": "symbol",
+      "name_en": "Weeping Willow",
+      "name_vi": "Cây liễu rủ",
+      "caption": "Family sorrow.",
+      "keywords": [
+        "Nỗi buồn gia đình",
+        "đồng cảm",
+        "chia sẻ"
+      ],
+      "meaning": "Có một chuyện buồn hoặc sự trăn trở chung liên quan đến các thành viên trong gia đình cần sự sẻ chia."
+    },
+    {
+      "id": "tealeaf-191",
+      "group": "symbol",
+      "name_en": "Well",
+      "name_vi": "Cái giếng",
+      "caption": "Family wishes come true.",
+      "keywords": [
+        "Phúc lộc gia đình",
+        "ước nguyện thành sự thật"
+      ],
+      "meaning": "Tin vui và những mong ước tốt đẹp liên quan đến gia đình, nhà cửa sắp trở thành hiện thực."
+    },
+    {
+      "id": "tealeaf-192",
+      "group": "symbol",
+      "name_en": "Whale",
+      "name_vi": "Cá voi",
+      "caption": "Great worry over nothing.",
+      "keywords": [
+        "Lo bò trắng răng",
+        "giải tỏa âu lo",
+        "an tâm"
+      ],
+      "meaning": "Bạn đang tự làm mình căng thẳng vì những nỗi lo không có thật. Thực tế mọi chuyện hoàn toàn ổn thỏa."
+    },
+    {
+      "id": "tealeaf-193",
+      "group": "symbol",
+      "name_en": "Wheel",
+      "name_vi": "Bánh xe",
+      "caption": "Indecisiveness. Allowing your life to ramble aimlessly.",
+      "keywords": [
+        "Thiếu quyết đoán",
+        "vòng lặp",
+        "cần định hướng"
+      ],
+      "meaning": "Bạn đang do dự, thiếu mục tiêu rõ ràng khiến cuộc sống quay vòng không tiến triển. Hãy đưa ra quyết định dứt khoát."
+    },
+    {
+      "id": "tealeaf-194",
+      "group": "symbol",
+      "name_en": "Windchimes",
+      "name_vi": "Chuông gió",
+      "caption": "Peace and harmony.",
+      "keywords": [
+        "Bình yên",
+        "hài hòa",
+        "thanh thản"
+      ],
+      "meaning": "Không gian sống và tâm hồn bạn sắp đón nhận sự bình an, nhẹ nhàng và hòa thuận tốt đẹp."
+    },
+    {
+      "id": "tealeaf-195",
+      "group": "symbol",
+      "name_en": "Wishbone",
+      "name_vi": "Xương ước nguyện",
+      "caption": "A wish is granted.",
+      "keywords": [
+        "Ước gì được nấy",
+        "may mắn",
+        "toại nguyện"
+      ],
+      "meaning": "Một mong ước quan trọng của bạn sắp trở thành sự thật!"
+    },
+    {
+      "id": "tealeaf-196",
+      "group": "symbol",
+      "name_en": "Woman",
+      "name_vi": "Người phụ nữ",
+      "caption": "Dealings or relationship with a woman.",
+      "keywords": [
+        "Nhân vật nữ giới",
+        "đối tác",
+        "bạn bè",
+        "người thân"
+      ],
+      "meaning": "Một người phụ nữ cụ thể đang giữ vai trò quan trọng trong sự việc hiện tại của bạn."
+    },
+    {
+      "id": "tealeaf-197",
+      "group": "symbol",
+      "name_en": "Wreath",
+      "name_vi": "Vòng nguyệt quế",
+      "caption": "Sorrow over a loss.",
+      "keywords": [
+        "Tiếc thương",
+        "mất mát",
+        "khép lại"
+      ],
+      "meaning": "Cảm giác buồn bã khi phải chấp nhận một sự mất mát hoặc chia tay một điều gắn bó."
+    },
+    {
+      "id": "tealeaf-198",
+      "group": "symbol",
+      "name_en": "Yoke",
+      "name_vi": "Cái ách",
+      "caption": "Feeling tied down, frustrated.",
+      "keywords": [
+        "Gò bó",
+        "áp lực trách nhiệm",
+        "mất tự do"
+      ],
+      "meaning": "Bạn đang cảm thấy bị trói buộc bởi trách nhiệm, quy tắc hoặc một mối quan hệ khiến bản thân ngột ngạt."
+    },
+    {
+      "id": "tealeaf-199",
+      "group": "symbol",
+      "name_en": "Younger Man",
+      "name_vi": "Chàng trai trẻ",
+      "caption": "Dealings or relationship with a younger man.",
+      "keywords": [
+        "Nam giới trẻ tuổi",
+        "em trai",
+        "đồng nghiệp trẻ"
+      ],
+      "meaning": "Một người nam trẻ tuổi (hoặc người có tính cách trẻ trung, năng động) sẽ có tương tác quan trọng với bạn."
+    },
+    {
+      "id": "tealeaf-200",
+      "group": "symbol",
+      "name_en": "Younger Woman",
+      "name_vi": "Cô gái trẻ",
+      "caption": "Dealings or relationship with a younger woman.",
+      "keywords": [
+        "Nữ giới trẻ tuổi",
+        "em gái",
+        "đồng nghiệp trẻ"
+      ],
+      "meaning": "Một người nữ trẻ tuổi (hoặc người có năng lượng tươi trẻ, nhiệt huyết) sẽ xuất hiện trong câu chuyện sắp tới của bạn."
+    }
+  ],
+  "spreads": [
+    {
+      "id": "daily",
+      "name_vi": "1 lá · Thông điệp hằng ngày",
+      "uses": "symbol",
+      "count": 1,
+      "positions": [
+        {
+          "label": "Thông điệp hôm nay"
+        }
+      ]
+    },
+    {
+      "id": "three-time",
+      "name_vi": "3 lá · Quá khứ – Hiện tại – Tương lai",
+      "uses": "symbol",
+      "count": 3,
+      "positions": [
+        {
+          "label": "Quá khứ"
+        },
+        {
+          "label": "Hiện tại"
+        },
+        {
+          "label": "Tương lai gần"
+        }
+      ]
+    },
+    {
+      "id": "three-solve",
+      "name_vi": "3 lá · Tình huống – Lời khuyên – Kết quả",
+      "uses": "symbol",
+      "count": 3,
+      "positions": [
+        {
+          "label": "Bản chất tình huống"
+        },
+        {
+          "label": "Hành động / Lời khuyên"
+        },
+        {
+          "label": "Kết quả dự kiến"
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "name_vi": "7 lá · Dự báo tuần mới",
+      "uses": "symbol",
+      "count": 7,
+      "positions": [
+        {
+          "label": "Thứ Hai"
+        },
+        {
+          "label": "Thứ Ba"
+        },
+        {
+          "label": "Thứ Tư"
+        },
+        {
+          "label": "Thứ Năm"
+        },
+        {
+          "label": "Thứ Sáu"
+        },
+        {
+          "label": "Thứ Bảy"
+        },
+        {
+          "label": "Chủ Nhật"
+        }
+      ]
+    },
+    {
+      "id": "pyramid",
+      "name_vi": "10 lá · Kim tự tháp",
+      "uses": "symbol",
+      "count": 10,
+      "layout": "pyramid",
+      "rows": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "positions": [
+        {
+          "label": "Kết quả cuối cùng"
+        },
+        {
+          "label": "Yếu tố hỗ trợ"
+        },
+        {
+          "label": "Yếu tố cản trở"
+        },
+        {
+          "label": "Tác động bên ngoài"
+        },
+        {
+          "label": "Tâm thế / Cảm xúc"
+        },
+        {
+          "label": "Hành động cần làm"
+        },
+        {
+          "label": "Gốc rễ sâu xa"
+        },
+        {
+          "label": "Quá khứ gần"
+        },
+        {
+          "label": "Hiện tại"
+        },
+        {
+          "label": "Bước chuyển tiếp theo"
+        }
+      ],
+      "note": "Đọc từ dưới lên: tầng đáy → tầng 3 → tầng 2 → đỉnh tháp."
+    },
+    {
+      "id": "houses",
+      "name_vi": "6 Nhà · Toàn cảnh cuộc sống",
+      "uses": "house+symbol",
+      "anchors": "house",
+      "anchor_order": [
+        "Love",
+        "Marriage",
+        "Wealth",
+        "Career",
+        "Happiness",
+        "Success"
+      ],
+      "per_anchor": [
+        2,
+        3
+      ],
+      "layout": "grid-2x3",
+      "note": "Mỗi Nhà rút 2–3 lá biểu tượng. Xem 1–3 tháng tới."
+    },
+    {
+      "id": "year",
+      "name_vi": "12 Tháng · Vận trình cả năm",
+      "uses": "month+symbol",
+      "anchors": "month",
+      "start": "current-month",
+      "per_anchor": [
+        2,
+        3
+      ],
+      "layout": "circle",
+      "note": "Bắt đầu từ tháng hiện tại, mỗi tháng rút 2–3 lá biểu tượng, xâu chuỗi các tháng liền kề."
+    }
+  ]
+}

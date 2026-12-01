@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>✦ Xem Bài — Salon Huyền Học Cổ Điển ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+</head>
+<body class="cinema-mode">
+
+  <!-- Full-Viewport Cinema Stage -->
+  <div class="cinema-stage">
+
+    <!-- Floating Minimalist Top HUD (Auto-fades when idle during reading) -->
+    <header class="cinema-hud-top" id="cinemaHudTop">
+      <div class="hud-brand">
+        <button type="button" class="btn hud-drawer-btn" id="openDrawerBtn" aria-label="Mở bảng điều khiển">
+          <span class="hud-icon">☰</span>
+          <span class="hud-title" id="headerTitle">Tarot</span>
+          <span class="hud-spread-pill" id="hudSpreadBadge">1 Lá</span>
+        </button>
+      </div>
+
+      <!-- Quick Deck Switcher Pill -->
+      <div class="hud-deck-pills" id="hudDeckPills">
+        <button type="button" class="btn hud-pill active" data-deck="tarot">Tarot</button>
+        <button type="button" class="btn hud-pill" data-deck="lenormand">Lenormand</button>
+        <button type="button" class="btn hud-pill" data-deck="tealeaf">Tea Leaf</button>
+      </div>
+
+      <!-- Mode Switcher & Cinema Toggle -->
+      <nav class="hud-modes" id="salonTabs" aria-label="Chế độ">
+        <button type="button" class="btn hud-mode-btn active" data-tab="spread">Trải Bài</button>
+        <button type="button" class="btn hud-mode-btn" data-tab="library">Thư Viện</button>
+        <button type="button" class="btn hud-mode-btn" data-tab="manual">Tự Chọn</button>
+        <button type="button" class="btn hud-mode-btn" data-tab="journal">Nhật Ký <span class="tab-badge hidden" id="journalCountBadge">0</span></button>
+        <button type="button" class="btn hud-fullscreen-btn" id="fullscreenBtn" title="Toàn màn hình rạp phim">⛶</button>
+      </nav>
+    </header>
+
+    <!-- Slide-over Translucent Control Drawer (Hidden by default so stage is 100% full width) -->
+    <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+    <aside class="cinema-drawer" id="cinemaDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="drawer-crest">✦ Thiết Lập Quẻ Bài ✦</div>
+        <button type="button" class="btn drawer-close" id="closeDrawerBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="control-block">
+          <span class="control-label">Bộ bài</span>
+          <div class="deck-buttons" id="deckButtons">
+            <button type="button" class="btn btn-deck active" data-deck="tarot">
+              <span class="deck-sigil">☽</span>
+              <span class="deck-meta">
+                <strong>Tarot</strong>
+                <small>78 lá cổ điển</small>
+              </span>
+            </button>
+            <button type="button" class="btn btn-deck" data-deck="lenormand">
+              <span class="deck-sigil">❧</span>
+              <span class="deck-meta">
+                <strong>Lenormand</strong>
+                <small>36 lá định mệnh</small>
+              </span>
+            </button>
+            <button type="button" class="btn btn-deck" data-deck="tealeaf">
+              <span class="deck-sigil">✿</span>
+              <span class="deck-meta">
+                <strong>Tea Leaf</strong>
+                <small>200 lá trà tròn</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label class="control-label" for="questionInput">Câu hỏi / Chủ đề (tùy chọn)</label>
+          <input type="text" id="questionInput" class="salon-input" placeholder="Nhập điều bạn đang trăn trở..." maxlength="160">
+        </div>
+
+        <div class="control-block">
+          <span class="control-label">Kiểu trải</span>
+          <div class="spread-buttons" id="spreadButtons"></div>
+        </div>
+
+        <div class="control-block hidden" id="perAnchorGroup">
+          <span class="control-label">Mỗi ô rút</span>
+          <div class="spread-buttons spread-inline" id="perAnchorButtons">
+            <button type="button" class="btn btn-spread active" data-per="2">2 lá</button>
+            <button type="button" class="btn btn-spread" data-per="3">3 lá</button>
+          </div>
+        </div>
+
+        <div class="control-block" id="reversedControlGroup">
+          <label class="toggle">
+            <input type="checkbox" id="reversedToggle">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-text">Cho phép lá ngược</span>
+          </label>
+        </div>
+
+        <div class="drawer-footer-actions">
+          <button type="button" class="btn btn-draw" id="drawerShuffleBtn">✦ Xào &amp; Rút Bài ✦</button>
+          <button type="button" class="btn btn-draw-quick" id="drawerQuickDrawBtn">⚡ Bốc Nhanh Ngay</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Full-Screen Velvet Reading Table -->
+    <main class="reading-table deck-tarot" id="readingTable">
+      <div class="table-corner tl" aria-hidden="true"></div>
+      <div class="table-corner tr" aria-hidden="true"></div>
+      <div class="table-corner bl" aria-hidden="true"></div>
+      <div class="table-corner br" aria-hidden="true"></div>
+
+      <!-- Error message -->
+      <div class="error-box hidden" id="errorBox">
+        <p class="error-icon">⚠</p>
+        <p class="error-text" id="errorText"></p>
+      </div>
+
+      <!-- ==================== VIEW 1: SPREAD TABLE ==================== -->
+      <div class="table-view" id="viewSpread">
+        <div class="active-question-banner hidden" id="activeQuestionBanner"></div>
+
+        <!-- Empty State: Centered Ritual Deck -->
+        <div class="table-empty" id="tableEmpty">
+          <button type="button" class="deck-fan" id="emptyDrawTrigger" aria-label="Chạm để xào và rút bài">
+            <span class="fan-card fan-1"></span>
+            <span class="fan-card fan-2"></span>
+            <span class="fan-card fan-3"></span>
+          </button>
+          <p class="empty-prompt">Tĩnh tâm nghĩ về điều bạn muốn hỏi</p>
+          <p class="empty-hint">Chạm vào xấp bài để xào và tự tay rút lá, hoặc mở <strong>☰ Thiết lập</strong> để đổi kiểu trải</p>
+        </div>
+
+        <!-- Smooth Seamless Shuffled Card Ribbon Strip (No ugly scrollbar) -->
+        <section class="ribbon-picker hidden" id="ribbonPicker">
+          <div class="ribbon-header">
+            <p class="ribbon-status" id="ribbonStatus">Chọn 1 lá từ dải bài đã xào</p>
+            <div class="ribbon-tools">
+              <button type="button" class="btn btn-mini" id="ribbonReshuffleBtn">↻ Xào lại</button>
+              <button type="button" class="btn btn-mini" id="ribbonAutoFillBtn">⚡ Chọn nốt</button>
+            </div>
+          </div>
+
+          <div class="ribbon-track-wrap">
+            <button type="button" class="ribbon-nav prev" id="ribbonPrevBtn" aria-label="Lướt trái">‹</button>
+            <div class="ribbon-track" id="ribbonTrack"></div>
+            <button type="button" class="ribbon-nav next" id="ribbonNextBtn" aria-label="Lướt phải">›</button>
+          </div>
+          <p class="ribbon-tip">Lướt nhẹ sang hai bên hoặc chạm vào lá bất kỳ bạn cảm thấy kết nối</p>
+        </section>
+
+        <!-- Drawn Cards Area (Full-width Cinema Spread) -->
+        <section class="cards-area" id="cardsArea"></section>
+      </div>
+
+      <!-- ==================== VIEW 2: DECK LIBRARY ==================== -->
+      <div class="table-view hidden" id="viewLibrary">
+        <div class="view-toolbar">
+          <div class="view-heading">
+            <h2 class="view-title" id="libraryTitle">Thư Viện Bài</h2>
+            <span class="view-count" id="libraryCount">0 lá</span>
+          </div>
+          <div class="view-filters">
+            <input type="search" id="librarySearch" class="salon-input" placeholder="Tìm tên lá bài hoặc từ khóa...">
+            <div class="filter-pills" id="libraryFilters"></div>
+          </div>
+        </div>
+        <div class="library-grid" id="libraryGrid"></div>
+      </div>
+
+      <!-- ==================== VIEW 3: MANUAL PICK ==================== -->
+      <div class="table-view hidden" id="viewManual">
+        <div class="view-toolbar">
+          <div class="view-heading">
+            <h2 class="view-title">Tự Chọn Lá Bài Đã Rút Ngoài Đời</h2>
+            <span class="view-count" id="manualCountHint">Đã chọn: 0 lá</span>
+          </div>
+          <div class="manual-controls">
+            <input type="text" id="manualQuestionInput" class="salon-input" placeholder="Ghi chú câu hỏi (tùy chọn)..." maxlength="160">
+            <input type="search" id="manualSearch" class="salon-input" placeholder="Lọc nhanh tên lá bài...">
+          </div>
+        </div>
+
+        <div class="manual-tray">
+          <div class="manual-tray-header">
+            <span class="control-label">Các lá đã chọn (theo thứ tự rút)</span>
+            <div class="manual-tray-actions">
+              <button type="button" class="btn btn-mini" id="manualClearBtn">Xóa hết</button>
+              <button type="button" class="btn btn-draw-small" id="manualConfirmBtn" disabled>✦ Bày Lên Bàn &amp; Giải Nghĩa ✦</button>
+            </div>
+          </div>
+          <div class="manual-selected-list" id="manualSelectedList">
+            <span class="manual-empty-slot">Chạm vào các lá bài bên dưới để thêm vào khay...</span>
+          </div>
+        </div>
+
+        <div class="library-grid manual-grid" id="manualGrid"></div>
+      </div>
+
+      <!-- ==================== VIEW 4: READING JOURNAL ==================== -->
+      <div class="table-view hidden" id="viewJournal">
+        <div class="view-toolbar">
+          <div class="view-heading">
+            <h2 class="view-title">Nhật Ký Trải Bài</h2>
+            <button type="button" class="btn btn-mini btn-danger hidden" id="journalClearAllBtn">Xóa toàn bộ</button>
+          </div>
+        </div>
+        <div class="journal-list" id="journalList"></div>
+      </div>
+
+      <footer class="footer">
+        <p>✦ Hãy để trái tim dẫn lối ✦</p>
+      </footer>
+    </main>
+
+    <!-- Floating Bottom Cinema Action Dock -->
+    <div class="cinema-dock-bottom" id="cinemaDockBottom">
+      <button type="button" class="btn dock-btn dock-primary" id="shuffleRibbonBtn">✦ Xào &amp; Rút</button>
+      <button type="button" class="btn dock-btn" id="drawBtn">⚡ Bốc Nhanh</button>
+      <button type="button" class="btn dock-btn hidden" id="revealAllBtn">👁 Lật Hết</button>
+      <button type="button" class="btn dock-btn hidden" id="redrawBtn">↻ Xào Lại</button>
+      <button type="button" class="btn dock-btn" id="dockSettingsBtn">⚙ Kiểu Trải</button>
+    </div>
+
+  </div>
+
+  <!-- Detail sheet/modal -->
+  <div class="detail-overlay hidden" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-sheet" id="detailSheet">
+      <div class="detail-header">
+        <h3 class="detail-title" id="detailTitle"></h3>
+        <button type="button" class="btn detail-close" id="detailCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20"></script>
+</body>
+</html>

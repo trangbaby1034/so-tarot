@@ -1,0 +1,1177 @@
+{
+  "deck": "tarot",
+  "name_vi": "Tarot",
+  "count": 78,
+  "cards": [
+    {
+      "id": "major-00",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Fool",
+      "name_vi": "Kẻ Khờ",
+      "keywords": [
+        "khởi đầu mới",
+        "tự do",
+        "tinh thần phiêu lưu"
+      ],
+      "upright": "Bạn đang đứng trước một cánh cửa hoàn toàn mới với tâm thế nhẹ nhõm và đầy háo hức. Đây là lúc để tin vào trực giác, bước ra khỏi vùng an toàn và đón nhận những trải nghiệm tinh khôi mà không quá bận tâm đến rào cản.",
+      "reversed": "Có thể bạn đang chần chừ trước một quyết định lớn vì nỗi sợ vô hình, hoặc ngược lại, bạn đang hành động hơi vội vàng mà chưa lường hết rủi ro. Hãy chậm lại một nhịp để quan sát kỹ con đường dưới chân mình.",
+      "message": "Đừng ngại bắt đầu lại từ con số không, chỉ cần bạn giữ cho mình một trái tim cởi mở và sự tỉnh táo vừa đủ."
+    },
+    {
+      "id": "major-01",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Magician",
+      "name_vi": "Nhà Ảo Thuật",
+      "keywords": [
+        "chủ động",
+        "khả năng sáng tạo",
+        "biến ước mơ thành thật"
+      ],
+      "upright": "Bạn đang nắm trong tay đầy đủ công cụ, kiến thức và sự tự tin để hiện thực hóa điều mình mong muốn. Khi bạn tập trung toàn bộ tâm trí vào mục tiêu, mọi nguồn lực xung quanh sẽ tự khắc kết nối để hỗ trợ bạn.",
+      "reversed": "Năng lượng của bạn đang bị phân tán hoặc bạn đang tự nghi ngờ năng lực thật sự của chính mình. Cẩn thận với những lời hứa hẹn thiếu thực tế từ bên ngoài hoặc sự chần chừ khiến cơ hội trôi qua.",
+      "message": "Bạn có nhiều tài nguyên hơn bạn nghĩ, hãy bắt tay vào hành động ngay từ những việc nhỏ nhất hôm nay."
+    },
+    {
+      "id": "major-02",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The High Priestess",
+      "name_vi": "Nữ Tư Tế",
+      "keywords": [
+        "trực giác",
+        "sự tĩnh lặng",
+        "bí mật ẩn giấu"
+      ],
+      "upright": "Câu trả lời bạn đang tìm kiếm không nằm ở sự ồn ào bên ngoài mà ở sâu bên trong sự tĩnh lặng của tâm hồn bạn. Hãy lắng nghe tiếng nói trực giác, quan sát nhiều hơn và kiên nhẫn chờ đợi mọi thứ tự hé lộ đúng thời điểm.",
+      "reversed": "Bạn đang phớt lờ cảm nhận bên trong để chạy theo những tác động bên ngoài, dẫn đến cảm giác bất an và mất kết nối với chính mình. Hãy dành thời gian ở một mình để lắng lại và lọc bớt những nhiễu loạn.",
+      "message": "Khi tâm trí đủ yên, trực giác sẽ tự khắc chỉ cho bạn thấy điều gì là thật sự quan trọng."
+    },
+    {
+      "id": "major-03",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Empress",
+      "name_vi": "Nữ Hoàng",
+      "keywords": [
+        "nuôi dưỡng",
+        "trù phú",
+        "yêu thương bản thân"
+      ],
+      "upright": "Đây là giai đoạn của sự nở rộ, ấm áp và tràn đầy sức sống trong cả công việc lẫn tình cảm. Bạn được khuyến khích chăm sóc bản thân nhiều hơn, tận hưởng vẻ đẹp của cuộc sống và lan tỏa sự dịu dàng đến những người xung quanh.",
+      "reversed": "Bạn có thể đang cho đi quá nhiều mà quên mất việc chăm sóc cảm xúc của chính mình, dẫn đến sự cạn kiệt năng lượng. Đôi khi sự quan tâm thái quá cũng vô tình tạo ra cảm giác ngột ngạt cho cả bạn và người khác.",
+      "message": "Hãy yêu thương và nâng niu chính mình trước tiên, vì bạn chỉ có thể sẻ chia khi bên trong mình đủ đầy."
+    },
+    {
+      "id": "major-04",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Emperor",
+      "name_vi": "Hoàng Đế",
+      "keywords": [
+        "kỷ luật",
+        "vững vàng",
+        "trách nhiệm"
+      ],
+      "upright": "Tình huống hiện tại đòi hỏi ở bạn sự lý trí, kỷ luật và khả năng thiết lập những ranh giới rõ ràng. Khi bạn xây dựng được một nền tảng vững chắc và có kế hoạch cụ thể, bạn sẽ làm chủ được cuộc chơi một cách đầy bản lĩnh.",
+      "reversed": "Sự cứng nhắc hoặc nhu cầu kiểm soát mọi thứ quá mức đang khiến bạn và những người xung quanh cảm thấy căng thẳng. Hoặc ngược lại, bạn đang thiếu đi sự quyết đoán cần thiết để bảo vệ lập trường của mình.",
+      "message": "Sự vững vàng không đến từ việc kiểm soát tất cả, mà từ việc bạn biết rõ đâu là giới hạn và nguyên tắc của mình."
+    },
+    {
+      "id": "major-05",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Hierophant",
+      "name_vi": "Giáo Hoàng",
+      "keywords": [
+        "truyền thống",
+        "học hỏi",
+        "niềm tin cốt lõi"
+      ],
+      "upright": "Bạn đang tìm kiếm một hệ giá trị bền vững hoặc nhận được sự dẫn dắt quý báu từ một người đi trước giàu kinh nghiệm. Việc tuân theo những quy chuẩn đã được kiểm chứng sẽ mang lại cho bạn sự an tâm và định hướng rõ ràng lúc này.",
+      "reversed": "Bạn bắt đầu cảm thấy gò bó bởi những khuôn mẫu cũ kỹ và khao khát được sống theo cách riêng của mình. Đây là lúc để đặt câu hỏi về những niềm tin bạn từng mặc định là đúng và tự tìm ra chân lý phù hợp với bản thân.",
+      "message": "Hãy trân trọng những bài học truyền thống, nhưng đừng ngại mở lòng với góc nhìn mới của riêng bạn."
+    },
+    {
+      "id": "major-06",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Lovers",
+      "name_vi": "Tình Nhân",
+      "keywords": [
+        "sự hòa hợp",
+        "lựa chọn từ trái tim",
+        "kết nối sâu sắc"
+      ],
+      "upright": "Một mối liên kết chân thành, thấu hiểu đang hiện diện trong cuộc sống của bạn, mang lại cảm giác đồng điệu và ấm áp. Lá bài cũng nhắc về một ngã rẽ quan trọng, nơi bạn cần đưa ra lựa chọn dựa trên giá trị cốt lõi của trái tim mình.",
+      "reversed": "Sự lệch nhịp trong giao tiếp hoặc mâu thuẫn nội tâm đang khiến bạn do dự trước một quyết định tình cảm hay hợp tác. Hãy thành thật đối diện với cảm xúc thật của bản thân thay vì cố gắng làm hài lòng tất cả mọi người.",
+      "message": "Mọi sự lựa chọn đúng đắn đều bắt đầu từ việc bạn sống thật với những gì trái tim mình trân quý."
+    },
+    {
+      "id": "major-07",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Chariot",
+      "name_vi": "Chiến Xa",
+      "keywords": [
+        "ý chí",
+        "tiến về phía trước",
+        "làm chủ cảm xúc"
+      ],
+      "upright": "Bạn đang có nguồn động lực mạnh mẽ và sự quyết tâm cao độ để vượt qua mọi trở ngại trước mắt. Chỉ cần giữ vững tay lái và dung hòa được giữa lý trí với cảm xúc, bạn sẽ tiến rất nhanh đến mục tiêu đã định.",
+      "reversed": "Bạn đang cảm thấy mất phương hướng hoặc dồn quá nhiều sức lực vào những việc không mang lại kết quả như ý. Hãy tạm dừng để điều chỉnh lại hướng đi thay vì cố gắng gồng mình chạy tiếp trong sự mệt mỏi.",
+      "message": "Khi tâm trí và cảm xúc cùng nhìn về một hướng, không trở ngại nào có thể làm chậm bước chân bạn."
+    },
+    {
+      "id": "major-08",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "Strength",
+      "name_vi": "Sức Mạnh",
+      "keywords": [
+        "lòng trắc ẩn",
+        "kiên nhẫn",
+        "nội lực dịu dàng"
+      ],
+      "upright": "Sức mạnh thật sự của bạn lúc này không nằm ở sự gồng mình chống đối, mà ở sự điềm tĩnh, bao dung và kiên nhẫn. Bằng sự mềm mỏng nhưng kiên định, bạn hoàn toàn có thể cảm hóa những tình huống khó khăn nhất.",
+      "reversed": "Những nỗi bất an hoặc sự tự ti đang tạm thời làm lu mờ đi bản lĩnh vốn có bên trong bạn. Đừng quá khắt khe với những phút yếu lòng của bản thân, hãy cho mình thời gian để hồi phục năng lượng.",
+      "message": "Sự dịu dàng và kiên nhẫn luôn có sức mạnh chữa lành và chuyển hóa lớn hơn mọi sự đối đầu."
+    },
+    {
+      "id": "major-09",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Hermit",
+      "name_vi": "Ẩn Sĩ",
+      "keywords": [
+        "chiêm nghiệm",
+        "tìm về bên trong",
+        "ánh sáng trí tuệ"
+      ],
+      "upright": "Đây là khoảng thời gian quý giá để bạn tạm lùi lại khỏi sự xô bồ, dành không gian riêng tư cho việc suy ngẫm và lắng nghe chính mình. Sự cô độc lúc này không hề buồn bã mà là bước đệm giúp bạn tìm thấy sự sáng suốt nội tâm.",
+      "reversed": "Bạn có thể đang tự cô lập bản thân quá lâu hoặc trốn tránh việc kết nối với thế giới xung quanh vì sợ tổn thương. Đã đến lúc bước ra khỏi vỏ bọc và chia sẻ câu chuyện của mình với những người đáng tin cậy.",
+      "message": "Đôi khi bạn cần bước chậm lại và ở một mình một chút để ngọn đèn bên trong có cơ hội tỏa sáng."
+    },
+    {
+      "id": "major-10",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "Wheel of Fortune",
+      "name_vi": "Bánh Xe Số Phận",
+      "keywords": [
+        "bước ngoặt",
+        "chu kỳ mới",
+        "sự thay đổi tất yếu"
+      ],
+      "upright": "Cuộc sống đang xoay chuyển sang một chương mới với những cơ hội và sự kiện bất ngờ mang tính bước ngoặt. Hãy đón nhận sự thay đổi này với tâm thế cởi mở và linh hoạt, bởi mọi thứ đang dần sắp xếp lại theo hướng có lợi cho sự phát triển của bạn.",
+      "reversed": "Bạn có thể đang cảm thấy mọi việc chững lại hoặc gặp một vài trắc trở nằm ngoài tầm kiểm soát. Thay vì kháng cự hay than phiền, hãy xem đây là khoảng lặng cần thiết để bạn thích nghi với nhịp điệu tự nhiên của cuộc sống.",
+      "message": "Mọi giai đoạn đều có điểm khởi đầu và kết thúc, hãy giữ tâm thế bình an để đón nhận làn gió mới."
+    },
+    {
+      "id": "major-11",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "Justice",
+      "name_vi": "Công Lý",
+      "keywords": [
+        "công bằng",
+        "sự thật",
+        "trách nhiệm cá nhân"
+      ],
+      "upright": "Mọi việc đang được đưa ra ánh sáng và bạn sẽ nhận lại kết quả xứng đáng với những gì mình đã gieo trồng. Hãy giữ sự khách quan, trung thực và cân bằng trong mọi quyết định, vì sự minh bạch sẽ bảo vệ bạn.",
+      "reversed": "Có thể bạn đang tự trách mình quá mức hoặc cảm thấy mình đang chịu một sự đối xử chưa công bằng. Hãy nhìn nhận lại toàn bộ câu chuyện một cách đa chiều và thành thật với chính mình trước khi phán xét bất kỳ ai.",
+      "message": "Sự chân thành và rõ ràng với chính mình luôn là điểm tựa vững chắc nhất trong mọi tình huống."
+    },
+    {
+      "id": "major-12",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Hanged Man",
+      "name_vi": "Người Treo Ngược",
+      "keywords": [
+        "góc nhìn mới",
+        "buông bỏ kiểm soát",
+        "chờ đợi tĩnh tại"
+      ],
+      "upright": "Mọi thứ dường như đang tạm dừng lại, nhưng khoảng lặng này không hề vô nghĩa. Đây là lời mời gọi bạn buông bỏ sự nóng vội, thử nhìn vấn đề từ một góc độ hoàn toàn khác và chấp nhận rằng có những việc cần thời gian để chín muồi.",
+      "reversed": "Bạn đang cố gắng níu giữ một tình huống đã không còn phù hợp hoặc cảm thấy bế tắc vì không chịu thay đổi góc nhìn. Sự chần chừ lúc này chỉ khiến bạn tiêu hao thêm năng lượng mà không tạo ra bước tiến nào.",
+      "message": "Khi bạn ngừng cố gắng kiểm soát kết quả, một góc nhìn mới mẻ và nhẹ nhõm hơn sẽ tự tìm đến."
+    },
+    {
+      "id": "major-13",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "Death",
+      "name_vi": "Cái Chết",
+      "keywords": [
+        "khép lại",
+        "chuyển hóa",
+        "tái sinh"
+      ],
+      "upright": "Một chu kỳ cũ, một thói quen hoặc một mối liên kết đã hoàn thành sứ mệnh của nó và cần được khép lại nhẹ nhàng. Sự kết thúc này không mang tính bi lụy mà là sự dọn dẹp cần thiết để nhường chỗ cho một khởi đầu tươi mới và phù hợp hơn.",
+      "reversed": "Nỗi sợ hãi trước sự thay đổi đang khiến bạn níu kéo những điều đã cũ kỹ và không còn mang lại niềm vui. Hãy can đảm buông tay để giải phóng bản thân khỏi những gánh nặng không còn thuộc về hiện tại.",
+      "message": "Khép lại một cánh cửa đã cũ chính là cách bạn trao cho mình cơ hội bước vào một không gian rộng mở hơn."
+    },
+    {
+      "id": "major-14",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "Temperance",
+      "name_vi": "Sự Cân Bằng",
+      "keywords": [
+        "hài hòa",
+        "chữa lành",
+        "tiết độ"
+      ],
+      "upright": "Bạn đang bước vào giai đoạn tìm lại được nhịp điệu bình yên và sự cân bằng sau những xáo trộn. Bằng sự kiên nhẫn và khả năng dung hòa những mặt đối lập, bạn đang dần chữa lành tâm hồn và xây dựng những kết nối bền vững.",
+      "reversed": "Cuộc sống của bạn đang có dấu hiệu mất cân bằng do làm việc quá sức hoặc để cảm xúc cực đoan chi phối. Hãy điều chỉnh lại nhịp sinh hoạt và dành thời gian nghỉ ngơi để tâm trí được thư giãn.",
+      "message": "Bình yên không phải là không có sóng gió, mà là bạn biết cách giữ cho lòng mình phẳng lặng giữa những biến động."
+    },
+    {
+      "id": "major-15",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Devil",
+      "name_vi": "Ác Quỷ",
+      "keywords": [
+        "ràng buộc",
+        "cám dỗ",
+        "nhận diện bóng tối"
+      ],
+      "upright": "Có thể bạn đang cảm thấy bị mắc kẹt trong một thói quen không lành mạnh, một nỗi sợ hãi hoặc một mối quan hệ đầy sự lệ thuộc. Tuy nhiên, sợi dây trói buộc ấy thực chất lỏng lẻo hơn bạn nghĩ, chỉ cần bạn đủ tỉnh táo để nhận ra và tự tháo gỡ.",
+      "reversed": "Bạn đang dần thức tỉnh và nhận ra những giới hạn vô hình từng kìm hãm mình bấy lâu nay. Đây là khoảnh khắc giải phóng đầy mạnh mẽ, giúp bạn lấy lại quyền tự chủ và thoát khỏi những ám ảnh cũ.",
+      "message": "Bạn luôn giữ chiếc chìa khóa tự do trong tay, hãy can đảm bước ra khỏi những điều khiến lòng mình nặng trĩu."
+    },
+    {
+      "id": "major-16",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Tower",
+      "name_vi": "Tòa Tháp",
+      "keywords": [
+        "biến động bất ngờ",
+        "thức tỉnh",
+        "sụp đổ nền móng cũ"
+      ],
+      "upright": "Một sự kiện bất ngờ có thể làm lung lay những gì bạn vốn cho là chắc chắn, khiến bạn cảm thấy chao đảo trong chốc lát. Nhưng sự sụp đổ này chỉ quét đi những nền móng vốn đã rạn nứt, giúp bạn nhìn thấy sự thật và xây dựng lại mọi thứ vững vàng hơn.",
+      "reversed": "Bạn đang cố gắng kìm nén hoặc trì hoãn một sự thay đổi tất yếu vì sợ đối diện với sự xáo trộn. Việc chấp nhận thực tế sớm hơn sẽ giúp bạn giảm bớt áp lực và nhẹ nhõm hơn rất nhiều.",
+      "message": "Sau những cơn giông bất ngờ, bầu trời luôn quang đãng hơn và bạn sẽ thấy mình vững vàng hơn bao giờ hết."
+    },
+    {
+      "id": "major-17",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Star",
+      "name_vi": "Ngôi Sao",
+      "keywords": [
+        "hy vọng",
+        "chữa lành",
+        "niềm tin tươi sáng"
+      ],
+      "upright": "Sau những thử thách đã qua, một nguồn năng lượng dịu mát và đầy hy vọng đang lan tỏa trong cuộc sống của bạn. Đây là lúc để bạn mở lòng đón nhận sự chữa lành, tin tưởng vào tương lai và tự tin tỏa sáng theo cách chân thật nhất.",
+      "reversed": "Bạn có thể đang cảm thấy hơi hụt hẫng hoặc mất niềm tin tạm thời khi kết quả chưa đến nhanh như mong đợi. Hãy kiên nhẫn chăm sóc ngọn lửa nhỏ bên trong mình, ánh sáng vẫn luôn ở đó chờ bạn kết nối lại.",
+      "message": "Dù đêm có tối đến đâu, những vì sao vẫn luôn lặng lẽ soi đường cho những trái tim giữ trọn niềm tin."
+    },
+    {
+      "id": "major-18",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Moon",
+      "name_vi": "Mặt Trăng",
+      "keywords": [
+        "ảo ảnh",
+        "nỗi sợ vô thức",
+        "cảm xúc sâu thẳm"
+      ],
+      "upright": "Mọi thứ xung quanh lúc này có phần mờ ảo và chưa rõ ràng, dễ khiến trí tưởng tượng và những nỗi lo âu bên trong bạn trỗi dậy. Đừng vội đưa ra kết luận hay hành động hấp tấp trong màn sương này, hãy quan sát giấc mơ và cảm xúc của mình một cách nhẹ nhàng.",
+      "reversed": "Màn sương mù của sự hoài nghi và bối rối đang dần tan biến, giúp bạn nhìn rõ bản chất của sự việc hơn. Những nỗi sợ hãi từng làm bạn mất ngủ giờ đây không còn sức mạnh chi phối bạn nữa.",
+      "message": "Đừng để những bóng mờ của nỗi lo âu đánh lừa, hãy kiên nhẫn chờ đợi bình minh mang lại sự sáng tỏ."
+    },
+    {
+      "id": "major-19",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The Sun",
+      "name_vi": "Mặt Trời",
+      "keywords": [
+        "niềm vui",
+        "sự rạng rỡ",
+        "thành tựu rõ ràng"
+      ],
+      "upright": "Một nguồn năng lượng ấm áp, rạng rỡ và tràn đầy niềm vui đang chiếu rọi vào hành trình của bạn. Mọi sự nỗ lực và chân thành của bạn đang đơm hoa kết trái rõ ràng, mang lại sự tự tin và cảm giác hạnh phúc trọn vẹn.",
+      "reversed": "Niềm vui vẫn hiện diện quanh bạn nhưng có thể bị che khuất đôi chút bởi sự cầu toàn hoặc áp lực tự thân. Hãy cho phép mình tận hưởng những thành quả hiện tại thay vì chỉ mãi nhìn vào những gì chưa hoàn hảo.",
+      "message": "Hãy mở lòng đón nhận ánh nắng ấm áp của hiện tại, bạn xứng đáng với những niềm vui giản dị và chân thành này."
+    },
+    {
+      "id": "major-20",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "Judgement",
+      "name_vi": "Phán Xét",
+      "keywords": [
+        "thức tỉnh",
+        "tha thứ",
+        "tiếng gọi nội tâm"
+      ],
+      "upright": "Bạn đang đứng trước một khoảnh khắc thức tỉnh quan trọng, nơi những trải nghiệm trong quá khứ giúp bạn thấu hiểu sâu sắc mục đích sống của mình. Đây là lúc để bao dung với những sai lầm cũ và sẵn sàng bước sang một phiên bản trưởng thành hơn.",
+      "reversed": "Sự tự phán xét khắt khe hoặc nỗi tiếc nuối quá khứ đang níu chân bạn lại ở hiện tại. Hãy học cách tha thứ cho chính mình để nghe rõ tiếng gọi mới mẻ đang thôi thúc bên trong tâm hồn.",
+      "message": "Quá khứ chỉ là những bài học giúp bạn trưởng thành, bạn luôn có quyền chọn sống trọn vẹn từ giây phút này."
+    },
+    {
+      "id": "major-21",
+      "arcana": "major",
+      "suit": null,
+      "name_en": "The World",
+      "name_vi": "Thế Giới",
+      "keywords": [
+        "trọn vẹn",
+        "hoàn thành chu kỳ",
+        "hòa hợp"
+      ],
+      "upright": "Một hành trình dài của bạn đã đi đến điểm chạm viên mãn với nhiều bài học sâu sắc và sự trưởng thành vượt bậc. Hãy dành thời gian ăn mừng thành quả của chính mình, cảm nhận sự kết nối hài hòa với cuộc sống trước khi mở ra một chương mới.",
+      "reversed": "Bạn đang ở rất gần vạch đích nhưng vẫn còn một vài chi tiết nhỏ cần hoàn tất để khép lại trọn vẹn chu kỳ này. Đừng vội vàng bỏ qua những bước cuối cùng, sự kiên nhẫn sẽ giúp bạn có một cái kết thật đẹp.",
+      "message": "Mỗi bước đi bạn đã qua đều góp phần tạo nên phiên bản trọn vẹn và rực rỡ của bạn ngày hôm nay."
+    },
+    {
+      "id": "wands-01",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Ace of Wands",
+      "name_vi": "Át Gậy",
+      "keywords": [
+        "cảm hứng mới",
+        "nhiệt huyết",
+        "khởi đầu đầy năng lượng"
+      ],
+      "upright": "Một tia lửa sáng tạo hoặc một cơ hội đầy hứng khởi đang nhen nhóm trong cuộc sống của bạn. Đây là thời điểm tuyệt vời để bạn nắm bắt nguồn năng lượng tươi mới này, mạnh dạn bắt tay vào dự án hoặc hành trình mà trái tim bạn đang khao khát.",
+      "reversed": "Bạn có thể đang cảm thấy thiếu động lực, ý tưởng bị chững lại hoặc chưa tìm thấy hướng đi rõ ràng để bắt đầu. Đừng quá ép buộc bản thân phải bứt phá ngay lập tức, hãy cho mình một khoảng nghỉ để nạp lại cảm hứng.",
+      "message": "Hãy trân trọng và nuôi dưỡng ngọn lửa nhiệt huyết vừa nhen nhóm bên trong bạn ngay từ hôm nay."
+    },
+    {
+      "id": "wands-02",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Two of Wands",
+      "name_vi": "Hai Gậy",
+      "keywords": [
+        "lập kế hoạch",
+        "tầm nhìn xa",
+        "lựa chọn hướng đi"
+      ],
+      "upright": "Bạn đang đứng ở vị trí thuận lợi để nhìn bao quát bức tranh toàn cảnh và lên kế hoạch cho những bước tiến tiếp theo. Thế giới rộng mở đang ở phía trước, chỉ cần bạn đủ tự tin để bước ra khỏi vùng quen thuộc và hiện thực hóa tầm nhìn của mình.",
+      "reversed": "Nỗi lo sợ trước những điều chưa biết có thể đang khiến bạn chần chừ, chỉ dừng lại ở việc suy nghĩ mà chưa dám hành động. Hãy bắt đầu bằng những bước chuẩn bị nhỏ và thực tế thay vì cố gắng tính toán mọi rủi ro.",
+      "message": "Một kế hoạch rõ ràng kết hợp với sự can đảm bước đi sẽ mở ra cho bạn những chân trời mới."
+    },
+    {
+      "id": "wands-03",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Three of Wands",
+      "name_vi": "Ba Gậy",
+      "keywords": [
+        "mở rộng",
+        "chờ đợi thành quả",
+        "tầm nhìn tương lai"
+      ],
+      "upright": "Những nỗ lực và kế hoạch bạn gieo trồng trước đó đang bắt đầu khởi sắc và mở ra những cơ hội vươn xa hơn. Hãy giữ vững sự lạc quan, kiên nhẫn quan sát và sẵn sàng đón nhận những làn gió mới đang tiến về phía bạn.",
+      "reversed": "Có thể một vài dự định đang tiến triển chậm hơn kỳ vọng, khiến bạn cảm thấy hơi sốt ruột hoặc thất vọng. Hãy xem đây là dịp để rà soát lại các chi tiết và điều chỉnh chiến lược cho vững vàng hơn.",
+      "message": "Những hạt giống bạn kiên trì chăm sóc đang âm thầm nảy mầm, hãy cứ vững tin vào hành trình của mình."
+    },
+    {
+      "id": "wands-04",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Four of Wands",
+      "name_vi": "Bốn Gậy",
+      "keywords": [
+        "ăn mừng",
+        "sự ổn định",
+        "gắn kết ấm áp"
+      ],
+      "upright": "Bạn đang chạm đến một cột mốc đáng tự hào, mang lại cảm giác bình yên, vững chãi và niềm vui trọn vẹn. Đây là lúc để tận hưởng thành quả bên những người thân yêu và trân trọng không gian ấm áp mà bạn đã dày công vun đắp.",
+      "reversed": "Có thể đang có một chút xáo trộn nhỏ trong môi trường sống hoặc sự thiếu kết nối với những người xung quanh khiến bạn chưa thật sự thoải mái. Hãy dành thời gian trò chuyện cởi mở để tìm lại sự hài hòa vốn có.",
+      "message": "Đừng quên dừng lại một chút để mỉm cười và tự hào về những chặng đường bạn đã đi qua."
+    },
+    {
+      "id": "wands-05",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Five of Wands",
+      "name_vi": "Năm Gậy",
+      "keywords": [
+        "cạnh tranh",
+        "bất đồng quan điểm",
+        "va chạm năng lượng"
+      ],
+      "upright": "Xung quanh bạn đang có nhiều luồng ý kiến trái chiều hoặc sự cạnh tranh sôi nổi khiến mọi thứ trở nên hơi ồn ào. Thay vì căng thẳng, hãy xem những va chạm này là cơ hội để bạn rèn giũa bản lĩnh và làm rõ lập trường của chính mình.",
+      "reversed": "Bạn đang cố gắng né tránh xung đột hoặc cảm thấy kiệt sức vì những tranh cãi không hồi kết. Đã đến lúc buông bỏ những cuộc đua không cần thiết và tập trung năng lượng vào điều thật sự quan trọng với bạn.",
+      "message": "Giữa những ồn ào và khác biệt, sự bình tĩnh lắng nghe sẽ giúp bạn tìm ra tiếng nói chung."
+    },
+    {
+      "id": "wands-06",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Six of Wands",
+      "name_vi": "Sáu Gậy",
+      "keywords": [
+        "chiến thắng",
+        "sự công nhận",
+        "tự tin tỏa sáng"
+      ],
+      "upright": "Những cố gắng bền bỉ của bạn cuối cùng cũng được đền đáp xứng đáng bằng sự công nhận và ủng hộ từ mọi người xung quanh. Hãy đón nhận niềm vui chiến thắng này một cách tự hào nhưng vẫn giữ cho mình sự khiêm nhường và chân thành.",
+      "reversed": "Bạn có thể đang cảm thấy nỗ lực của mình chưa được ghi nhận đúng mức, hoặc đang quá phụ thuộc vào lời khen từ bên ngoài. Giá trị thật sự của bạn nằm ở sự trưởng thành bên trong chứ không chỉ ở ánh hào quang nhất thời.",
+      "message": "Bạn xứng đáng được ghi nhận cho những nỗ lực của mình, hãy tự tin bước tiếp với trái tim rạng rỡ."
+    },
+    {
+      "id": "wands-07",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Seven of Wands",
+      "name_vi": "Bảy Gậy",
+      "keywords": [
+        "kiên định",
+        "bảo vệ lập trường",
+        "vượt qua thử thách"
+      ],
+      "upright": "Bạn đang phải đối mặt với nhiều áp lực hoặc thử thách đòi hỏi bạn phải đứng vững để bảo vệ niềm tin và thành quả của mình. Dù có chút đơn độc, nhưng vị thế và nội lực của bạn hoàn toàn đủ sức giúp bạn giữ vững tay chèo.",
+      "reversed": "Cảm giác quá tải khi phải gồng mình chống đỡ quá nhiều thứ cùng lúc có thể đang khiến bạn muốn buông xuôi. Hãy cho phép mình hạ bớt phòng vệ, chọn lọc điều gì thật sự đáng giữ và nhờ đến sự hỗ trợ khi cần.",
+      "message": "Sự kiên định bắt nguồn từ việc bạn tin tưởng vào giá trị của bản thân, ngay cả khi phải đi một mình."
+    },
+    {
+      "id": "wands-08",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Eight of Wands",
+      "name_vi": "Tám Gậy",
+      "keywords": [
+        "tốc độ",
+        "tin tức mới",
+        "chuyển động nhanh chóng"
+      ],
+      "upright": "Mọi trì trệ trước đó đang được tháo gỡ, nhường chỗ cho một giai đoạn tiến triển nhanh chóng với nhiều tin tức và cơ hội dồn dập. Hãy giữ tâm thế linh hoạt, sẵn sàng hành động và đón nhận những chuyển biến tích cực đang ập đến.",
+      "reversed": "Một vài kế hoạch có thể bị trì hoãn bất ngờ hoặc thông tin truyền đạt dễ xảy ra hiểu lầm nếu bạn quá vội vàng. Hãy hít thở sâu, kiểm tra kỹ từng bước và kiên nhẫn chờ đợi nhịp điệu ổn định trở lại.",
+      "message": "Khi làn gió thuận thổi tới, hãy dang rộng cánh buồm nhưng đừng quên giữ vững tay lái."
+    },
+    {
+      "id": "wands-09",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Nine of Wands",
+      "name_vi": "Chín Gậy",
+      "keywords": [
+        "bền bỉ",
+        "kiên cường",
+        "gần chạm đích"
+      ],
+      "upright": "Dù đã trải qua không ít mệt mỏi và thử thách, bạn vẫn đang đứng vững với sự kiên cường đáng nể. Đừng vội bỏ cuộc lúc này, bởi bạn chỉ còn cách vạch đích một đoạn rất ngắn nữa thôi.",
+      "reversed": "Sự kiệt sức về cả thể chất lẫn tinh thần đang khiến bạn trở nên cảnh giác quá mức hoặc muốn từ bỏ giữa chừng. Hãy tạm dừng để nghỉ ngơi, chăm sóc vết thương lòng và nạp lại năng lượng trước khi đi tiếp.",
+      "message": "Bạn mạnh mẽ hơn bạn tưởng rất nhiều, chỉ cần thêm một chút kiên nhẫn nữa là mọi chuyện sẽ sáng tỏ."
+    },
+    {
+      "id": "wands-10",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Ten of Wands",
+      "name_vi": "Mười Gậy",
+      "keywords": [
+        "gánh nặng",
+        "trách nhiệm quá tải",
+        "cần sẻ chia"
+      ],
+      "upright": "Bạn đang ôm đồm quá nhiều trách nhiệm và công việc cùng lúc khiến đôi vai trở nên nặng trĩu. Dù bạn làm tất cả vì tinh thần trách nhiệm cao, nhưng đã đến lúc học cách phân bổ lại và chia sẻ bớt gánh nặng với người khác.",
+      "reversed": "Bạn đang dần nhận ra những áp lực vô hình mà mình tự đặt lên vai và bắt đầu học cách buông bỏ bớt những việc không cần thiết. Sự nhẹ nhõm sẽ quay trở lại khi bạn cho phép mình được nghỉ ngơi và ưu tiên bản thân.",
+      "message": "Bạn không cần phải gồng mình gánh vác tất cả một mình, hãy cho phép bản thân được đặt bớt gánh nặng xuống."
+    },
+    {
+      "id": "wands-11",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Page of Wands",
+      "name_vi": "Tiểu Đồng Gậy",
+      "keywords": [
+        "tò mò",
+        "tin vui",
+        "tinh thần khám phá"
+      ],
+      "upright": "Một nguồn năng lượng trẻ trung, háo hức và đầy tò mò đang thôi thúc bạn khám phá những ý tưởng hoặc trải nghiệm mới mẻ. Đây cũng có thể là dấu hiệu của một tin tức thú vị đang trên đường tìm đến bạn.",
+      "reversed": "Bạn có nhiều ý tưởng hay nhưng lại dễ cả thèm chóng chán hoặc thiếu sự kiên trì để theo đuổi đến cùng. Hãy chọn lấy một điều khiến bạn hứng thú nhất và tập trung từng bước nhỏ một.",
+      "message": "Hãy giữ cho mình đôi mắt tò mò và trái tim nhiệt thành như những ngày đầu tiên khám phá thế giới."
+    },
+    {
+      "id": "wands-12",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Knight of Wands",
+      "name_vi": "Hiệp Sĩ Gậy",
+      "keywords": [
+        "đam mê",
+        "hành động táo bạo",
+        "phiêu lưu"
+      ],
+      "upright": "Bạn đang tràn đầy sự tự tin, nhiệt huyết và sẵn sàng lao về phía trước để chinh phục mục tiêu bằng tất cả đam mê. Nguồn năng lượng mạnh mẽ này giúp bạn tạo ra những bước đột phá ấn tượng trong cuộc sống.",
+      "reversed": "Sự nóng vội, bốc đồng hoặc thiếu kiên nhẫn có thể khiến bạn đưa ra những quyết định chưa chín chắn. Hãy chậm lại một nhịp để suy nghĩ thấu đáo trước khi dồn hết tâm sức vào một hướng đi.",
+      "message": "Đam mê là ngọn lửa dẫn đường tuyệt vời, nhưng sự tỉnh táo sẽ giúp ngọn lửa ấy cháy bền bỉ hơn."
+    },
+    {
+      "id": "wands-13",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "Queen of Wands",
+      "name_vi": "Nữ Hoàng Gậy",
+      "keywords": [
+        "tự tin",
+        "ấm áp",
+        "sức hút tự nhiên"
+      ],
+      "upright": "Bạn đang tỏa ra nguồn năng lượng ấm áp, độc lập và đầy lôi cuốn, truyền cảm hứng tích cực đến những người xung quanh. Khi bạn tin tưởng vào giá trị của bản thân và sống trọn vẹn với đam mê, mọi điều tốt đẹp sẽ tự nhiên tìm đến.",
+      "reversed": "Có thể bạn đang cảm thấy hơi tự ti, khép mình lại hoặc dễ bị ảnh hưởng bởi những lời đánh giá xung quanh. Hãy kết nối lại với những điều làm bạn vui và nhắc nhớ bản thân về những điểm mạnh tuyệt vời bạn đang có.",
+      "message": "Sự rạng rỡ đẹp nhất của bạn đến từ việc bạn tự tin và yêu thương chính con người thật của mình."
+    },
+    {
+      "id": "wands-14",
+      "arcana": "minor",
+      "suit": "wands",
+      "name_en": "King of Wands",
+      "name_vi": "Vua Gậy",
+      "keywords": [
+        "tầm nhìn lãnh đạo",
+        "bản lĩnh",
+        "truyền cảm hứng"
+      ],
+      "upright": "Bạn đang ở trong tâm thế vững vàng, sáng suốt và có khả năng dẫn dắt tình huống đi theo hướng tích cực bằng tầm nhìn rõ ràng. Sự quyết đoán kết hợp với trái tim nhiệt thành giúp bạn biến những ý tưởng lớn thành hiện thực.",
+      "reversed": "Sự nóng nảy, áp đặt hoặc kỳ vọng quá cao vào bản thân và người khác có thể tạo ra những căng thẳng không đáng có. Hãy lắng nghe nhiều hơn và dẫn dắt bằng sự thấu cảm thay vì chỉ dùng ý chí.",
+      "message": "Một người dẫn đường bản lĩnh luôn biết cách thắp sáng niềm tin cho người khác bằng sự kiên nhẫn và chân thành."
+    },
+    {
+      "id": "cups-01",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Ace of Cups",
+      "name_vi": "Át Cốc",
+      "keywords": [
+        "tình yêu mới",
+        "cảm xúc dâng tràn",
+        "mở lòng"
+      ],
+      "upright": "Một dòng chảy cảm xúc tươi mới, ấm áp và đầy yêu thương đang tràn vào trái tim bạn. Đây là khởi đầu đẹp đẽ cho một mối quan hệ mới, một sự gắn kết sâu sắc hơn hoặc nguồn cảm hứng sáng tạo dồi dào từ nội tâm.",
+      "reversed": "Bạn có thể đang kìm nén cảm xúc, ngần ngại mở lòng vì sợ tổn thương hoặc cảm thấy bên trong mình hơi trống rỗng. Hãy dịu dàng vỗ về trái tim mình và cho phép bản thân được cảm nhận mọi thứ một cách tự nhiên.",
+      "message": "Khi bạn mở lòng đón nhận yêu thương, cả thế giới xung quanh cũng sẽ dịu dàng đáp lại bạn."
+    },
+    {
+      "id": "cups-02",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Two of Cups",
+      "name_vi": "Hai Cốc",
+      "keywords": [
+        "đồng điệu",
+        "kết nối chân thành",
+        "hợp tác hài hòa"
+      ],
+      "upright": "Sự thấu hiểu, tôn trọng và đồng điệu sâu sắc đang hiện diện trong mối quan hệ của bạn với một ai đó. Dù là tình yêu hay tình bạn, sự sẻ chia chân thành từ hai phía đang tạo nên một sợi dây gắn kết vô cùng bền chặt.",
+      "reversed": "Có thể đang tồn tại một chút hiểu lầm, lệch nhịp trong giao tiếp hoặc sự mất cân bằng giữa cho và nhận. Hãy ngồi lại trò chuyện cởi mở với tinh thần lắng nghe để tìm lại tiếng nói chung.",
+      "message": "Những kết nối đẹp nhất luôn được xây dựng trên nền tảng của sự chân thành và tôn trọng lẫn nhau."
+    },
+    {
+      "id": "cups-03",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Three of Cups",
+      "name_vi": "Ba Cốc",
+      "keywords": [
+        "niềm vui sẻ chia",
+        "tình bạn",
+        "ăn mừng"
+      ],
+      "upright": "Đây là khoảng thời gian tràn ngập tiếng cười, sự gắn kết và những buổi gặp gỡ ấm áp bên bạn bè, người thân. Niềm vui của bạn sẽ càng được nhân lên gấp bội khi bạn chia sẻ nó với những người luôn yêu thương và ủng hộ mình.",
+      "reversed": "Bạn có thể đang cảm thấy hơi lạc lõng giữa đám đông hoặc kiệt sức vì những cuộc vui xã giao thiếu chiều sâu. Hãy dành thời gian chất lượng cho những người thật sự hiểu bạn hoặc cho chính không gian riêng của mình.",
+      "message": "Hãy trân trọng những người bạn đồng hành luôn sẵn lòng mỉm cười và sẻ chia niềm vui cùng bạn."
+    },
+    {
+      "id": "cups-04",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Four of Cups",
+      "name_vi": "Bốn Cốc",
+      "keywords": [
+        "suy tư",
+        "thờ ơ",
+        "bỏ lỡ cơ hội"
+      ],
+      "upright": "Bạn đang có xu hướng thu mình lại để suy ngẫm và cảm thấy hơi chán nản với những gì đang diễn ra xung quanh. Vì quá tập trung vào những điều chưa như ý, bạn có thể vô tình bỏ qua những món quà nhỏ bé mà cuộc sống đang âm thầm trao tặng.",
+      "reversed": "Sau một khoảng thời gian trầm lắng và tự vấn, bạn đang dần lấy lại sự hứng khởi để bước ra khỏi vỏ bọc của mình. Bạn bắt đầu nhìn thấy những cơ hội mới mẻ và sẵn sàng đón nhận chúng với tâm thế cởi mở hơn.",
+      "message": "Đôi khi điều bạn tìm kiếm đã ở ngay trước mắt, chỉ cần bạn ngẩng đầu lên và mở lòng đón nhận."
+    },
+    {
+      "id": "cups-05",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Five of Cups",
+      "name_vi": "Năm Cốc",
+      "keywords": [
+        "tiếc nuối",
+        "buồn bã",
+        "học cách buông bỏ"
+      ],
+      "upright": "Một sự việc không như mong đợi đang khiến bạn cảm thấy hụt hẫng và tiếc nuối về những gì đã qua. Nỗi buồn này hoàn toàn tự nhiên, nhưng đừng mải nhìn vào những chiếc cốc đã đổ mà quên mất rằng phía sau bạn vẫn còn những điều quý giá đang chờ được nâng niu.",
+      "reversed": "Bạn đang dần chấp nhận thực tế, tha thứ cho những điều đã cũ và bắt đầu quá trình chữa lành vết thương lòng. Nỗi buồn đang lùi lại phía sau để nhường chỗ cho sự bình yên và hy vọng mới.",
+      "message": "Cho phép mình buồn một chút là điều hoàn toàn bình thường, nhưng đừng quên quay lại để ôm lấy những gì vẫn còn ở bên bạn."
+    },
+    {
+      "id": "cups-06",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Six of Cups",
+      "name_vi": "Sáu Cốc",
+      "keywords": [
+        "hoài niệm",
+        "sự hồn nhiên",
+        "ấm áp thân quen"
+      ],
+      "upright": "Những ký ức đẹp đẽ trong quá khứ hoặc một người quen cũ có thể đang mang lại cho bạn cảm giác ấm áp và bình yên. Lá bài nhắc bạn kết nối lại với sự hồn nhiên, chân thành và những niềm vui giản dị nhất của trái tim.",
+      "reversed": "Có thể bạn đang sống quá nhiều trong hoài niệm xưa cũ hoặc so sánh hiện tại với quá khứ khiến lòng mình nặng trĩu. Hãy trân trọng những kỷ niệm đẹp như một hành trang ấm áp để bước tiếp trọn vẹn trong hiện tại.",
+      "message": "Sự dịu dàng và chân thành từ những điều giản dị nhất luôn có sức mạnh sưởi ấm tâm hồn bạn."
+    },
+    {
+      "id": "cups-07",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Seven of Cups",
+      "name_vi": "Bảy Cốc",
+      "keywords": [
+        "nhiều lựa chọn",
+        "mơ mộng",
+        "cần sự tỉnh táo"
+      ],
+      "upright": "Trước mắt bạn đang mở ra rất nhiều lựa chọn, cơ hội và cả những viễn cảnh đầy hấp dẫn. Tuy nhiên, không phải điều gì lấp lánh cũng phù hợp với bạn, hãy giữ đôi chân trên mặt đất để phân biệt đâu là ước mơ thực tế và đâu chỉ là ảo ảnh.",
+      "reversed": "Màn sương của sự phân vân đang dần tan đi, giúp bạn nhìn rõ điều gì thật sự quan trọng với bản thân lúc này. Bạn đã sẵn sàng gạt bỏ những lựa chọn viển vông để tập trung vào một mục tiêu rõ ràng và thiết thực nhất.",
+      "message": "Giữa muôn vàn lựa chọn hấp dẫn, hãy chọn điều mang lại cho bạn sự bình yên và giá trị bền vững."
+    },
+    {
+      "id": "cups-08",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Eight of Cups",
+      "name_vi": "Tám Cốc",
+      "keywords": [
+        "rời đi",
+        "tìm kiếm ý nghĩa",
+        "buông bỏ điều cũ"
+      ],
+      "upright": "Bạn nhận ra rằng những gì mình đang có dù ổn định nhưng không còn mang lại sự trọn vẹn cho tâm hồn nữa. Đây là lúc bạn can đảm bước đi, tạm rời xa vùng quen thuộc để tìm kiếm một hành trình mới sâu sắc và ý nghĩa hơn với chính mình.",
+      "reversed": "Bạn đang phân vân giữa việc ở lại hay rời đi, sợ hãi rằng nếu buông bỏ thì sẽ không tìm được điều gì tốt hơn. Đừng ép mình phải quyết định vội vàng, hãy lắng nghe xem trái tim bạn thật sự khao khát điều gì.",
+      "message": "Rời bỏ một nơi không còn thuộc về mình không phải là thất bại, mà là sự can đảm để đi tìm hạnh phúc thật sự."
+    },
+    {
+      "id": "cups-09",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Nine of Cups",
+      "name_vi": "Chín Cốc",
+      "keywords": [
+        "hài lòng",
+        "ước nguyện thành hiện thực",
+        "biết ơn"
+      ],
+      "upright": "Một giai đoạn viên mãn, thoải mái và tràn đầy cảm giác biết ơn đang hiện hữu trong cuộc sống của bạn. Những mong muốn chân thành của bạn đang dần trở thành hiện thực, hãy tận hưởng trọn vẹn niềm vui và sự đủ đầy này.",
+      "reversed": "Có thể bạn đã đạt được điều mình muốn nhưng bên trong vẫn cảm thấy thiếu vắng một sự kết nối sâu sắc nào đó. Hạnh phúc trọn vẹn nhất không chỉ đến từ những thành tựu bên ngoài mà còn từ sự bình an và sẻ chia từ nội tâm.",
+      "message": "Hãy tận hưởng trọn vẹn niềm vui hiện tại và biết ơn những điều tốt đẹp đang hiện diện quanh bạn."
+    },
+    {
+      "id": "cups-10",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Ten of Cups",
+      "name_vi": "Mười Cốc",
+      "keywords": [
+        "hạnh phúc trọn vẹn",
+        "gia đình hòa thuận",
+        "bình yên nội tâm"
+      ],
+      "upright": "Bạn đang chạm đến trạng thái hài hòa, ấm áp và viên mãn nhất về mặt cảm xúc và các mối quan hệ thân thương. Sự yêu thương, thấu hiểu và gắn kết bền chặt đang tạo nên một tổ ấm tinh thần vững chãi cho bạn.",
+      "reversed": "Có thể đang có một vài kỳ vọng chưa khớp nhau hoặc những bất đồng nhỏ trong gia đình, mối quan hệ khiến không khí hơi chùng xuống. Hãy cởi mở chia sẻ và trân trọng sự khác biệt để cùng nhau vun đắp lại sự hòa hợp.",
+      "message": "Hạnh phúc đích thực luôn bắt nguồn từ sự bình yên trong tâm hồn và tình yêu thương chân thành quanh bạn."
+    },
+    {
+      "id": "cups-11",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Page of Cups",
+      "name_vi": "Tiểu Đồng Cốc",
+      "keywords": [
+        "nhạy cảm",
+        "tin nhắn cảm xúc",
+        "sáng tạo tinh khôi"
+      ],
+      "upright": "Một làn gió dịu dàng, giàu trí tưởng tượng và đầy cảm xúc đang gõ cửa trái tim bạn. Lá bài báo hiệu những cảm hứng sáng tạo bất ngờ, một lời hỏi thăm dễ thương hoặc một tín hiệu tình cảm nhẹ nhàng đang đến gần.",
+      "reversed": "Bạn có thể đang trở nên hơi nhạy cảm quá mức, dễ tổn thương bởi những chuyện nhỏ nhặt hoặc đắm chìm trong suy nghĩ viển vông. Hãy giữ cho cảm xúc của mình được cân bằng và chia sẻ thẳng thắn thay vì giữ trong lòng.",
+      "message": "Hãy giữ cho trái tim mình sự mềm mại, hồn nhiên và luôn sẵn sàng đón nhận những điều ngọt ngào bất ngờ."
+    },
+    {
+      "id": "cups-12",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Knight of Cups",
+      "name_vi": "Hiệp Sĩ Cốc",
+      "keywords": [
+        "lãng mạn",
+        "theo đuổi trái tim",
+        "lời mời chân thành"
+      ],
+      "upright": "Bạn đang được dẫn dắt bởi trái tim ấm áp, sự lãng mạn và khao khát theo đuổi những điều đẹp đẽ trong cuộc sống. Đây cũng có thể là dấu hiệu của một lời đề nghị chân thành, một cử chỉ quan tâm ngọt ngào đang tiến về phía bạn.",
+      "reversed": "Cảm xúc thất thường hoặc sự lý tưởng hóa mọi thứ quá mức có thể khiến bạn dễ thất vọng khi đối diện với thực tế. Hãy giữ cho trái tim luôn ấm nóng nhưng đừng quên mang theo sự tỉnh táo để bảo vệ chính mình.",
+      "message": "Sống hết mình với những rung động đẹp đẽ của trái tim, nhưng hãy luôn giữ vững sự chân thành và thực tế."
+    },
+    {
+      "id": "cups-13",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "Queen of Cups",
+      "name_vi": "Nữ Hoàng Cốc",
+      "keywords": [
+        "thấu cảm",
+        "trực giác sâu sắc",
+        "dịu dàng chữa lành"
+      ],
+      "upright": "Bạn đang sở hữu một trái tim giàu lòng trắc ẩn, sự lắng nghe tinh tế và trực giác vô cùng nhạy bén. Sự dịu dàng và thấu hiểu của bạn không chỉ giúp bạn chăm sóc tốt cho cảm xúc của mình mà còn mang lại sự bình yên cho những người xung quanh.",
+      "reversed": "Việc ôm đồm quá nhiều cảm xúc của người khác có thể đang khiến bạn cảm thấy mệt mỏi và mất cân bằng. Hãy thiết lập ranh giới cảm xúc lành mạnh và dành thời gian tự chữa lành cho chính tâm hồn mình.",
+      "message": "Lòng trắc ẩn và sự dịu dàng của bạn là một món quà quý giá, hãy nhớ dành phần ấm áp ấy cho cả chính mình."
+    },
+    {
+      "id": "cups-14",
+      "arcana": "minor",
+      "suit": "cups",
+      "name_en": "King of Cups",
+      "name_vi": "Vua Cốc",
+      "keywords": [
+        "điềm tĩnh",
+        "trưởng thành cảm xúc",
+        "bao dung"
+      ],
+      "upright": "Bạn đang thể hiện sự chín chắn, điềm tĩnh và khả năng làm chủ cảm xúc một cách đầy bản lĩnh trước mọi tình huống. Dù bên ngoài có biến động ra sao, trái tim bạn vẫn giữ được sự cân bằng, bao dung và sáng suốt.",
+      "reversed": "Có thể bạn đang kìm nén cảm xúc quá sâu bên trong hoặc cảm thấy khó khăn trong việc diễn đạt nỗi lòng với người khác. Sự trưởng thành cảm xúc không phải là giấu kín mọi thứ, mà là biết cách chia sẻ một cách bình tĩnh và chân thật.",
+      "message": "Bản lĩnh thật sự của trái tim là biết cảm nhận sâu sắc mọi cung bậc mà vẫn giữ được sự bình an bên trong."
+    },
+    {
+      "id": "swords-01",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Ace of Swords",
+      "name_vi": "Át Kiếm",
+      "keywords": [
+        "sáng suốt",
+        "chân lý",
+        "khởi đầu tư duy"
+      ],
+      "upright": "Một tia sáng của sự rõ ràng và thấu suốt đang xuất hiện, giúp bạn nhìn xuyên qua những mù mờ trước đó. Đây là thời điểm thuận lợi để đưa ra quyết định dứt khoát, diễn đạt thẳng thắn suy nghĩ của mình và mở ra một hướng đi mới mẻ bằng trí tuệ.",
+      "reversed": "Thông tin bạn đang có có thể chưa đầy đủ hoặc suy nghĩ của bạn đang bị cảm xúc chi phối khiến quyết định thiếu sự khách quan. Hãy chậm lại một chút, kiểm tra kỹ các sự kiện và tránh nói lời làm tổn thương người khác lúc nóng vội.",
+      "message": "Sự rõ ràng và chân thành với chính mình sẽ giúp bạn mở ra cánh cửa mới đầy sáng suốt."
+    },
+    {
+      "id": "swords-02",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Two of Swords",
+      "name_vi": "Hai Kiếm",
+      "keywords": [
+        "phân vân",
+        "bế tắc",
+        "tự bảo vệ"
+      ],
+      "upright": "Bạn đang đứng giữa hai lựa chọn khó khăn và có xu hướng tạm khép lòng lại để tránh phải đối diện với những cảm xúc phức tạp. Sự cân bằng hiện tại chỉ là tạm thời, rồi sẽ đến lúc bạn cần tháo bỏ lớp phòng vệ và lắng nghe cả lý trí lẫn trái tim.",
+      "reversed": "Những điều bạn từng né tránh hoặc trì hoãn giờ đây đang dần lộ diện, buộc bạn phải đưa ra lựa chọn thực tế hơn. Dù việc quyết định có thể hơi chông chênh, nhưng đối diện thẳng thắn sẽ giúp bạn giải tỏa sự bí bách lâu nay.",
+      "message": "Trì hoãn không làm biến mất câu hỏi, hãy cho mình thêm chút bình tĩnh để chọn điều thật sự đúng với lòng bạn."
+    },
+    {
+      "id": "swords-03",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Three of Swords",
+      "name_vi": "Ba Kiếm",
+      "keywords": [
+        "tổn thương",
+        "đau lòng",
+        "chữa lành"
+      ],
+      "upright": "Một lời nói, một sự thật hoặc một biến cố có thể đang chạm đến vết xước sâu trong trái tim bạn, mang theo cảm giác hụt hẫng và buồn bã. Nỗi đau này là thật và cần được gọi tên, nhưng chính sự thừa nhận chân thật ấy là bước đầu tiên để bạn bắt đầu chữa lành.",
+      "reversed": "Cơn đau nhói lòng đang dần dịu lại khi bạn bắt đầu học cách buông bỏ những kỳ vọng cũ và tha thứ cho mình, cho người. Bạn đang tìm lại được sự nhẹ nhõm từng chút một sau những ngày lòng nặng trĩu.",
+      "message": "Trái tim bạn có thể đang nhói đau hôm nay, nhưng nỗi buồn nào rồi cũng sẽ dịu lại theo thời gian và sự dịu dàng."
+    },
+    {
+      "id": "swords-04",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Four of Swords",
+      "name_vi": "Bốn Kiếm",
+      "keywords": [
+        "nghỉ ngơi",
+        "hồi phục",
+        "tĩnh tâm"
+      ],
+      "upright": "Tâm trí và cơ thể của bạn đang cần một khoảng lặng thật sự sau chuỗi ngày suy nghĩ nhiều hoặc gồng mình xoay xở. Hãy cho phép bản thân được tạm dừng, buông bớt lo toan và nạp lại năng lượng trong sự bình yên.",
+      "reversed": "Bạn có thể đang cảm thấy bồn chồn khi cố ép mình nghỉ ngơi, hoặc ngược lại, đang bị buộc phải dừng lại vì kiệt sức. Đừng xem việc chăm sóc bản thân là lười biếng, bởi một tâm trí được nghỉ ngơi mới có thể đi xa.",
+      "message": "Nghỉ ngơi không phải là tụt lại phía sau, mà là cách bạn giữ gìn sức lực cho chặng đường tiếp theo."
+    },
+    {
+      "id": "swords-05",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Five of Swords",
+      "name_vi": "Năm Kiếm",
+      "keywords": [
+        "xung đột",
+        "thắng thua",
+        "tổn thất cảm xúc"
+      ],
+      "upright": "Một cuộc tranh luận hoặc mâu thuẫn có thể để lại cảm giác căng thẳng, xa cách và những vết xước khó hàn gắn. Hãy tự hỏi liệu việc giành phần thắng lúc này có thật sự đáng giá hơn sự bình yên và mối quan hệ của bạn hay không.",
+      "reversed": "Bạn đang có mong muốn hàn gắn, làm lành hoặc khép lại những tranh cãi không mang lại lợi ích thật sự. Buông bỏ cái tôi đúng sai đôi khi là cách nhẹ nhàng nhất để cả hai cùng thở phào.",
+      "message": "Không phải cuộc tranh luận nào cũng cần có người thắng kẻ thua, đôi khi bình yên mới là phần thưởng lớn nhất."
+    },
+    {
+      "id": "swords-06",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Six of Swords",
+      "name_vi": "Sáu Kiếm",
+      "keywords": [
+        "chuyển dịch",
+        "rời xa sóng gió",
+        "tìm sự bình yên"
+      ],
+      "upright": "Bạn đang dần rời khỏi những vùng nước đục hay giai đoạn căng thẳng để hướng tới một không gian nhẹ nhàng và ổn định hơn. Hành trình chuyển tiếp này có thể mang theo chút lưu luyến, nhưng phía trước là sự tĩnh lặng cần thiết để bạn thở sâu hơn.",
+      "reversed": "Bạn có thể đang cảm thấy khó dứt khỏi những chuyện cũ hoặc gặp trở ngại nhỏ khi cố gắng bước sang một nhịp sống mới. Hãy đi từng bước chậm rãi, mang theo chỉ những gì thật sự nâng đỡ bạn.",
+      "message": "Rời đi khỏi những điều làm bạn mệt mỏi chính là cách bạn dành cho mình một vùng trời yên ả hơn."
+    },
+    {
+      "id": "swords-07",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Seven of Swords",
+      "name_vi": "Bảy Kiếm",
+      "keywords": [
+        "khéo léo",
+        "giấu kín",
+        "tính toán riêng"
+      ],
+      "upright": "Có thể đang có những điều chưa được nói hết ra ngoài, hoặc bạn đang chọn cách xử lý vấn đề một cách kín đáo và linh hoạt riêng. Hãy cẩn trọng với những thông tin thiếu minh bạch và thành thật với chính mình về động cơ thật sự của bạn.",
+      "reversed": "Những điều từng được giữ kín đang dần hé lộ hoặc bạn nhận ra việc vòng vo khiến mọi thứ thêm nặng nề. Sự thẳng thắn và minh bạch lúc này sẽ giúp bạn gỡ rối nhẹ nhàng hơn rất nhiều.",
+      "message": "Sự khéo léo giúp bạn xoay sở linh hoạt, nhưng sự chân thật mới giúp lòng bạn nhẹ nhõm lâu dài."
+    },
+    {
+      "id": "swords-08",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Eight of Swords",
+      "name_vi": "Tám Kiếm",
+      "keywords": [
+        "mắc kẹt trong suy nghĩ",
+        "tự giới hạn",
+        "cảm giác bị trói buộc"
+      ],
+      "upright": "Bạn đang cảm thấy bị vây quanh bởi những lo âu và rào cản khiến mình khó nhúc nhích, dù thực tế vẫn còn những lối thoát nhỏ quanh bạn. Nhiều sợi dây ràng buộc lúc này bắt nguồn từ nỗi sợ và những giả định khắt khe của chính bạn.",
+      "reversed": "Bạn bắt đầu nhận ra rằng mình có nhiều lựa chọn và quyền tự quyết hơn những gì từng tin trước đó. Từng bước tháo gỡ nỗi sợ trong tâm trí sẽ giúp bạn lấy lại sự tự do và chủ động.",
+      "message": "Nhiều giới hạn chỉ tồn tại trong suy nghĩ, hãy mở mắt nhìn quanh và tin rằng bạn luôn có lối đi riêng."
+    },
+    {
+      "id": "swords-09",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Nine of Swords",
+      "name_vi": "Chín Kiếm",
+      "keywords": [
+        "lo âu",
+        "mất ngủ",
+        "áp lực tinh thần"
+      ],
+      "upright": "Những nỗi lo lắng và suy nghĩ lặp đi lặp lại đang khiến bạn trằn trọc, căng thẳng và phóng đại mọi thứ lên quá mức. Khi đêm xuống hoặc khi ở một mình, hãy nhắc bản thân rằng những gì bạn sợ hãi chưa chắc đã xảy ra như vậy.",
+      "reversed": "Cơn ám ảnh lo âu đang dần hạ nhiệt khi bạn bắt đầu chia sẻ nỗi lòng hoặc tìm cách giải tỏa áp lực tinh thần. Bạn không phải gánh vác mọi nỗi sợ một mình, hãy cho phép mình tìm sự nâng đỡ.",
+      "message": "Nỗi lo âu thường lớn hơn thực tế rất nhiều, hãy hít thở sâu và dịu dàng vỗ về tâm trí đang mỏi mệt của bạn."
+    },
+    {
+      "id": "swords-10",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Ten of Swords",
+      "name_vi": "Mười Kiếm",
+      "keywords": [
+        "kết thúc một giai đoạn",
+        "chạm đáy",
+        "bình minh sau bóng tối"
+      ],
+      "upright": "Một giai đoạn khó khăn hoặc một kịch bản cũ đang khép lại hoàn toàn, dù cảm giác lúc này có thể rất nặng nề và kiệt sức. Khi mọi thứ đã chạm đến điểm kết thúc, bạn không còn phải gồng mình chịu đựng thêm nữa và có thể bắt đầu làm lại từ đầu.",
+      "reversed": "Bạn đang dần bước ra khỏi những tổn thương sâu sắc và đón nhận tia sáng hồi phục đầu tiên sau biến cố. Vết thương vẫn cần thời gian lành hẳn, nhưng phần nặng nề nhất đang lùi lại phía sau.",
+      "message": "Khi một chặng đường khép lại trọn vẹn, ánh sáng mới luôn có cơ hội len vào cuộc sống của bạn."
+    },
+    {
+      "id": "swords-11",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Page of Swords",
+      "name_vi": "Tiểu Đồng Kiếm",
+      "keywords": [
+        "ham học hỏi",
+        "nhanh nhạy",
+        "tò mò tìm hiểu"
+      ],
+      "upright": "Bạn đang có tinh thần ham tìm hiểu, quan sát tinh tế và muốn khám phá sự thật đằng sau những điều mới mẻ. Đây là lúc tốt để đặt câu hỏi, học hỏi kỹ năng mới và giữ tâm trí cởi mở trước những thông tin thú vị.",
+      "reversed": "Sự tò mò quá mức hoặc lời nói thiếu cân nhắc có thể dễ dẫn đến hiểu lầm hay những phán xét vội vàng. Hãy lắng nghe kỹ trước khi kết luận và giữ cho lời nói của bạn thêm phần ôn hòa.",
+      "message": "Hãy giữ sự tò mò ham học hỏi của bạn, nhưng đừng quên lắng nghe bằng cả sự tinh tế và chừng mực."
+    },
+    {
+      "id": "swords-12",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Knight of Swords",
+      "name_vi": "Hiệp Sĩ Kiếm",
+      "keywords": [
+        "quyết liệt",
+        "thẳng thắn",
+        "hành động nhanh"
+      ],
+      "upright": "Bạn đang tràn đầy sự quyết tâm, sắc bén và muốn lao thẳng tới mục tiêu hoặc làm rõ vấn đề ngay lập tức. Tốc độ và sự dứt khoát giúp bạn giải quyết nhanh gọn, nhưng hãy chú ý giữ sự điềm tĩnh để không làm người khác chới với.",
+      "reversed": "Sự vội vàng hoặc lời lẽ quá gay gắt có thể khiến mọi việc trở nên căng thẳng và thiếu sự thấu cảm. Hãy hãm bớt tốc độ một nhịp để nhìn xem mình có đang bỏ sót cảm xúc của người xung quanh hay không.",
+      "message": "Sự thẳng thắn và quyết đoán rất quý, nhưng đi kèm với sự điềm tĩnh sẽ giúp bạn đi xa hơn."
+    },
+    {
+      "id": "swords-13",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "Queen of Swords",
+      "name_vi": "Nữ Hoàng Kiếm",
+      "keywords": [
+        "sắc sảo",
+        "độc lập",
+        "ranh giới rõ ràng"
+      ],
+      "upright": "Bạn đang thể hiện sự tỉnh táo, sáng suốt và khả năng nhìn nhận sự việc một cách công bằng, mạch lạc. Sự độc lập và những ranh giới rõ ràng giúp bạn tự bảo vệ mình tốt mà vẫn giữ được sự tôn trọng đối với người khác.",
+      "reversed": "Sự khắt khe quá mức hoặc nỗi buồn từng trải có thể khiến bạn trở nên lạnh lùng, phòng thủ cao hoặc khó mở lòng. Hãy cho phép sự mềm mại và lòng thấu cảm được hiện diện song hành cùng lý trí của bạn.",
+      "message": "Sự sáng suốt và ranh giới rõ ràng là chiếc khiên vững vàng, nhưng lòng ấm áp mới giữ cho bạn kết nối chân thật."
+    },
+    {
+      "id": "swords-14",
+      "arcana": "minor",
+      "suit": "swords",
+      "name_en": "King of Swords",
+      "name_vi": "Vua Kiếm",
+      "keywords": [
+        "trí tuệ",
+        "công tâm",
+        "nguyên tắc vững vàng"
+      ],
+      "upright": "Bạn đang ở trong trạng thái lý trí minh mẫn, điềm đạm và có khả năng đưa ra những nhận định công bằng, có chiều sâu. Khi bạn hành xử dựa trên sự trung thực, nguyên tắc rõ ràng và tầm nhìn xa, bạn sẽ tạo được sự tin cậy lớn.",
+      "reversed": "Sự cứng nhắc, quá đặt nặng lý trí hoặc phán xét khắt khe có thể khiến những cuộc trò chuyện trở nên khô khan và xa cách. Hãy lắng nghe thêm phần cảm xúc và sự linh hoạt để quyết định của bạn thêm trọn vẹn.",
+      "message": "Trí tuệ sáng suốt nhất là khi biết soi rọi sự thật bằng sự công tâm và một trái tim biết thấu hiểu."
+    },
+    {
+      "id": "pentacles-01",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Ace of Pentacles",
+      "name_vi": "Át Tiền",
+      "keywords": [
+        "cơ hội vật chất",
+        "khởi đầu vững chắc",
+        "thịnh vượng"
+      ],
+      "upright": "Một cơ hội thực tế, bền vững và mang lại giá trị lâu dài đang mở ra trước mắt bạn. Đây là thời điểm tốt để gieo những hạt giống đầu tiên cho công việc, tài chính hoặc một kế hoạch chăm sóc cuộc sống đời thường một cách chắc chắn.",
+      "reversed": "Có thể bạn đang do dự trước một cơ hội thực tế, thiếu sự chuẩn bị kỹ lưỡng hoặc lo lắng về nguồn lực hiện tại. Hãy đánh giá lại tính khả thi và giữ tâm thế bình tĩnh thay vì vội vàng chạy theo lợi ích trước mắt.",
+      "message": "Những điều bền vững nhất luôn bắt đầu từ một hạt giống nhỏ được chăm chút bằng sự kiên nhẫn."
+    },
+    {
+      "id": "pentacles-02",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Two of Pentacles",
+      "name_vi": "Hai Tiền",
+      "keywords": [
+        "linh hoạt",
+        "cân bằng bận rộn",
+        "thích nghi"
+      ],
+      "upright": "Bạn đang khéo léo xoay xở giữa nhiều đầu việc, trách nhiệm hoặc nhịp điệu khác nhau trong cuộc sống. Sự linh hoạt và giữ được nụ cười nhẹ nhàng sẽ giúp bạn duy trì sự cân bằng dù lịch trình có phần bận rộn.",
+      "reversed": "Bạn có thể đang cảm thấy chao đảo hoặc quá tải vì ôm đồm quá nhiều việc cùng một lúc mà thiếu sự sắp xếp. Hãy ưu tiên lại những điều thật sự quan trọng để tìm lại nhịp thở thoải mái cho mình.",
+      "message": "Giữa những nhịp xoay bận rộn, sự linh hoạt và bình tĩnh sẽ giúp bạn giữ vững thăng bằng."
+    },
+    {
+      "id": "pentacles-03",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Three of Pentacles",
+      "name_vi": "Ba Tiền",
+      "keywords": [
+        "hợp tác",
+        "tay nghề",
+        "xây dựng cùng nhau"
+      ],
+      "upright": "Sự chăm chỉ, tỉ mỉ và tinh thần hợp tác chân thành đang giúp bạn tạo ra những kết quả đáng trân trọng. Khi bạn lắng nghe đóng góp từ người khác và trau chuốt từng chi tiết nhỏ, chất lượng công việc sẽ ngày càng nâng cao.",
+      "reversed": "Có thể đang thiếu sự phối hợp nhịp nhàng trong nhóm hoặc bạn cảm thấy nỗ lực tỉ mỉ của mình chưa được nhìn nhận đúng mức. Hãy trao đổi rõ ràng hơn về vai trò và trân trọng giá trị học hỏi từ từng trải nghiệm.",
+      "message": "Mỗi chi tiết nhỏ bạn làm bằng cả tâm huyết đều góp phần tạo nên nền tảng vững chắc ngày mai."
+    },
+    {
+      "id": "pentacles-04",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Four of Pentacles",
+      "name_vi": "Bốn Tiền",
+      "keywords": [
+        "giữ gìn",
+        "an toàn",
+        "sợ mất mát"
+      ],
+      "upright": "Bạn đang có xu hướng giữ chặt những gì mình đang có, từ tài chính, sự ổn định cho đến cảm xúc cá nhân, để tìm cảm giác an toàn. Sự tiết chế này giúp bạn bảo vệ nguồn lực, nhưng đừng để nó biến thành sự khép kín khiến cuộc sống thiếu đi luồng lưu thông mới.",
+      "reversed": "Bạn bắt đầu nhận ra việc nắm giữ quá chặt đôi khi lại khiến lòng mình nặng nề và bỏ lỡ những cơ hội trao đổi lành mạnh. Học cách buông lỏng bớt nỗi sợ mất mát sẽ giúp bạn cảm thấy nhẹ nhõm và tự do hơn.",
+      "message": "Giữ gìn điều quý giá là cần thiết, nhưng biết mở lòng sẻ chia mới giúp dòng chảy cuộc sống thêm tươi mới."
+    },
+    {
+      "id": "pentacles-05",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Five of Pentacles",
+      "name_vi": "Năm Tiền",
+      "keywords": [
+        "thiếu hụt",
+        "chênh vênh",
+        "tìm sự nâng đỡ"
+      ],
+      "upright": "Bạn có thể đang trải qua giai đoạn khó khăn về vật chất, sức khỏe hoặc cảm giác chênh vênh, cô đơn giữa những lo toan. Đừng ngại ngẩng đầu lên nhìn quanh, vì sự giúp đỡ và lòng ấm áp vẫn luôn hiện diện ngay gần bạn khi bạn dám lên tiếng.",
+      "reversed": "Những ngày tháng chật vật và cảm giác thiếu thốn đang dần qua đi, nhường chỗ cho sự hồi phục và niềm hy vọng mới. Bạn đang tìm lại được điểm tựa vững vàng hơn và nhận ra giá trị của sự sẻ chia.",
+      "message": "Dù có lúc thấy lạnh lẽo và chênh vênh, bạn không hề đơn độc trên hành trình tìm lại sự ấm áp."
+    },
+    {
+      "id": "pentacles-06",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Six of Pentacles",
+      "name_vi": "Sáu Tiền",
+      "keywords": [
+        "cho và nhận",
+        "hào phóng",
+        "công bằng"
+      ],
+      "upright": "Sự hào phóng, sẻ chia và tinh thần tương trợ đang mang lại năng lượng tích cực cho cả bạn lẫn những người xung quanh. Khi cho đi bằng tấm lòng chân thành và nhận lại với sự biết ơn, mọi thứ sẽ vận hành hài hòa và công bằng.",
+      "reversed": "Có thể đang có sự mất cân bằng giữa cho và nhận, hoặc sự giúp đỡ đi kèm những kỳ vọng ngầm khiến lòng bạn thấy gượng gạo. Hãy cho đi trong khả năng và sự tự nguyện thật sự của mình.",
+      "message": "Sự sẻ chia chân thành luôn tạo nên vòng tròn ấm áp, nơi cả người cho lẫn người nhận đều được nâng đỡ."
+    },
+    {
+      "id": "pentacles-07",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Seven of Pentacles",
+      "name_vi": "Bảy Tiền",
+      "keywords": [
+        "kiên nhẫn chờ đợi",
+        "đánh giá hành trình",
+        "chín muồi"
+      ],
+      "upright": "Bạn đã bỏ ra nhiều công sức và giờ là lúc dừng lại một chút để quan sát những gì đang lớn dần theo thời gian. Không phải mọi kết quả đều đến ngay tức thì, sự kiên nhẫn và nhìn nhận khách quan sẽ giúp bạn quyết định bước tiếp theo thật khôn ngoan.",
+      "reversed": "Bạn có thể đang cảm thấy nôn nóng, thiếu kiên nhẫn hoặc nghi ngờ xem công sức mình bỏ ra có xứng đáng hay không. Hãy cho cây xanh thêm thời gian và ánh sáng thay vì vội vàng nhổ lên xem rễ.",
+      "message": "Những giá trị thật sự cần thời gian để lớn lên, hãy kiên nhẫn tin vào nhịp điệu trưởng thành của chính mình."
+    },
+    {
+      "id": "pentacles-08",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Eight of Pentacles",
+      "name_vi": "Tám Tiền",
+      "keywords": [
+        "rèn giũa",
+        "tập trung",
+        "tâm huyết với nghề"
+      ],
+      "upright": "Bạn đang dồn sự tập trung, tỉ mỉ và tinh thần học hỏi vào việc hoàn thiện kỹ năng hoặc công việc hiện tại. Từng bước làm chăm chỉ và nghiêm túc hôm nay đang âm thầm nâng tầm năng lực của bạn.",
+      "reversed": "Sự lặp lại hoặc áp lực công việc có thể khiến bạn thấy nhàm chán, làm việc qua loa hoặc tự đặt ra tiêu chuẩn quá khắt khe cho bản thân. Hãy tìm lại niềm vui nhỏ trong từng công đoạn và nhớ nghỉ ngơi hợp lý.",
+      "message": "Sự tận tâm với từng việc nhỏ hôm nay chính là cách bạn xây nên sự vững vàng cho tương lai."
+    },
+    {
+      "id": "pentacles-09",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Nine of Pentacles",
+      "name_vi": "Chín Tiền",
+      "keywords": [
+        "độc lập",
+        "sung túc",
+        "tự hào về bản thân"
+      ],
+      "upright": "Bạn đang tận hưởng thành quả của sự tự lập, chăm chỉ và những lựa chọn sáng suốt mà mình đã dày công vun đắp. Đây là cảm giác đủ đầy, thanh thản và tự hào khi bạn có thể tự chăm sóc tốt cho bản thân mình.",
+      "reversed": "Có thể bạn đang quá tập trung vào sự độc lập đến mức quên mất việc kết nối và sẻ chia niềm vui cùng người khác. Hoặc bạn đang cảm thấy chưa thật sự thoải mái với mức độ tự chủ hiện tại của mình.",
+      "message": "Hãy mỉm cười tự hào vì những gì bạn đã tự tay gây dựng và tận hưởng sự bình yên xứng đáng này."
+    },
+    {
+      "id": "pentacles-10",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Ten of Pentacles",
+      "name_vi": "Mười Tiền",
+      "keywords": [
+        "di sản",
+        "ổn định lâu dài",
+        "gắn kết gia đình"
+      ],
+      "upright": "Bạn đang hướng tới hoặc chạm đến sự ổn định vững bền, thịnh vượng lâu dài và sự gắn kết ấm áp trong gia đình, cộng đồng. Những giá trị bền vững được tích lũy qua thời gian đang tạo nên một điểm tựa đáng quý cho bạn.",
+      "reversed": "Có thể đang xuất hiện những bất đồng nhỏ liên quan đến tài chính, trách nhiệm gia đình hoặc những kỳ vọng truyền thống cũ kỹ. Hãy giữ sự bình tĩnh và tôn trọng lẫn nhau để tìm hướng giải quyết hài hòa.",
+      "message": "Sự giàu có bền vững nhất nằm ở nền tảng vững chắc và những mối gắn kết yêu thương theo năm tháng."
+    },
+    {
+      "id": "pentacles-11",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Page of Pentacles",
+      "name_vi": "Tiểu Đồng Tiền",
+      "keywords": [
+        "học hỏi thực tế",
+        "khởi đầu nhỏ",
+        "chăm chỉ"
+      ],
+      "upright": "Một cơ hội học tập, rèn luyện kỹ năng hoặc bắt đầu một dự án thực tế đang mở ra với tinh thần cầu thị và chăm chỉ. Bạn không cần phải đi quá nhanh, chỉ cần giữ sự ham học hỏi và đặt từng viên gạch nhỏ thật chắc chắn.",
+      "reversed": "Bạn có thể đang hơi thiếu tập trung, trì hoãn việc bắt tay vào thực tế hoặc mải mê với những ý tưởng chưa có kế hoạch cụ thể. Hãy chọn một việc đơn giản và làm đều đặn mỗi ngày.",
+      "message": "Một bước đi nhỏ nhưng thực tế và chăm chỉ hôm nay cũng đủ đưa bạn tiến xa hơn."
+    },
+    {
+      "id": "pentacles-12",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Knight of Pentacles",
+      "name_vi": "Hiệp Sĩ Tiền",
+      "keywords": [
+        "đáng tin cậy",
+        "bền bỉ",
+        "từng bước chắc chắn"
+      ],
+      "upright": "Bạn đang tiến bước theo cách chậm rãi nhưng vô cùng kiên định, có trách nhiệm và đáng tin cậy. Sự bền bỉ và tính thực tế giúp bạn hoàn thành tốt những cam kết của mình mà không cần phô trương ồn ào.",
+      "reversed": "Nhịp độ quá chậm hoặc sự dập khuôn có thể khiến bạn cảm thấy ì ạch, thiếu linh hoạt khi hoàn cảnh thay đổi. Hãy giữ sự kiên trì nhưng đừng ngại cập nhật cách làm mới cho phù hợp hơn.",
+      "message": "Đi chậm mà chắc chắn là một sức mạnh lớn, hãy cứ kiên trì với điều bạn tin là đúng."
+    },
+    {
+      "id": "pentacles-13",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "Queen of Pentacles",
+      "name_vi": "Nữ Hoàng Tiền",
+      "keywords": [
+        "chăm sóc thực tế",
+        "ấm áp",
+        "quản lý khéo léo"
+      ],
+      "upright": "Bạn đang tỏa ra sự ấm áp, thực tế và khả năng chăm lo chu đáo cho bản thân, gia đình cũng như công việc. Sự dịu dàng đi kèm với óc sắp xếp khéo léo giúp bạn tạo nên một không gian sống an toàn và nuôi dưỡng.",
+      "reversed": "Bạn có thể đang dồn quá nhiều sức lực lo cho người khác mà bỏ quên việc nghỉ ngơi và chăm sóc chính mình. Hãy nhớ rằng bạn cũng cần được nâng niu và nạp lại năng lượng đều đặn.",
+      "message": "Sự chăm sóc dịu dàng và thực tế của bạn mang lại bình yên cho nhiều người, hãy nhớ dành phần ấy cho cả chính mình."
+    },
+    {
+      "id": "pentacles-14",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "name_en": "King of Pentacles",
+      "name_vi": "Vua Tiền",
+      "keywords": [
+        "vững vàng",
+        "thành tựu thực tế",
+        "chỗ dựa tin cậy"
+      ],
+      "upright": "Bạn đang thể hiện sự chín chắn, vững chãi và khả năng xây dựng nền tảng thành công bền vững bằng sự kiên nhẫn và thực tế. Sự điềm đạm và hào phóng có chừng mực khiến bạn trở thành chỗ dựa đáng tin cậy cho những người xung quanh.",
+      "reversed": "Sự quá đặt nặng vật chất, bảo thủ hoặc kiểm soát quá mức có thể làm giảm đi sự ấm áp và linh hoạt trong các mối quan hệ. Hãy mở lòng hơn với những giá trị tinh thần và sự sẻ chia tự nhiên.",
+      "message": "Sự vững vàng thật sự là khi bạn biết gây dựng nền tảng chắc chắn mà vẫn giữ được tấm lòng ấm áp và bao dung."
+    }
+  ]
+}
