@@ -70,8 +70,8 @@
     const d = DECKS[deckId];
     return `<div class="fallback">
       <span class="fb-num">${esc(d.mark(c))}</span>
-      <span class="fb-name">${esc(c.name_vi || c.name_en)}</span>
-      <span class="fb-en">${esc(c.name_en)}</span></div>`;
+      <span class="fb-name">${esc(c.name_en)}</span>
+      <span class="fb-en">${esc(c.name_vi || '')}</span></div>`;
   }
   function artHtml(deckId, c, hd) {
     const [src, fb] = imgPair(deckId, c, hd);
@@ -155,7 +155,7 @@
         if (c.element) tags.push(c.element);
         else if (ex.suits && ex.suits[c.suit]) tags.push(ex.suits[c.suit].element.replace(/\s*\(.*\)/, ''));
         return {
-          sub: `${c.name_en} · ${major ? 'Ẩn Chính ' + roman(num) : (SUIT_VI[c.suit] || '')}`,
+          sub: `${c.name_vi || ''} · ${major ? 'Ẩn Chính ' + roman(num) : (SUIT_VI[c.suit] || '')}`,
           tags,
           kw: (rev ? c.kw_rev : c.kw_up) || c.keywords || [],
           sections,
@@ -195,7 +195,7 @@
           .map(([a, b]) => (a === c.number ? b : a)).sort((a, b) => a - b);
         const row = (n, on) => {
           const o = byNum.get(n);
-          return `<p class="ft-pair${on ? ' on' : ''}"><b>+ ${esc(o ? (o.name_vi || o.name_en) : n)}</b> — ${esc(pairs[this.pairKey(c.number, n)])}</p>`;
+          return `<p class="ft-pair${on ? ' on' : ''}"><b>+ ${esc(o ? o.name_en : n)}</b> — ${esc(pairs[this.pairKey(c.number, n)])}</p>`;
         };
         let ph = '';
         if (nearby.length) ph += '<p class="ft-note">Đang nằm cạnh lá này trên bàn</p>' + nearby.map(n => row(n, true)).join('');
@@ -203,7 +203,7 @@
         if (rest.length) ph += (nearby.length ? '<p class="ft-note">Các cặp khác trong sách</p>' : '') + rest.map(n => row(n, false)).join('');
         if (ph) sections.push({ id: 'pairs', label: 'Cặp bài', count: nearby.length, html: ph });
         const tags = [c.tone, c.playing ? 'Bài Tây ' + c.playing : '', c.timing ? '⏳ ' + c.timing : ''].filter(Boolean);
-        return { sub: `${c.number} · ${c.name_en}`, tags, kw: c.kw_full || c.keywords || [], sections, quote: c.message };
+        return { sub: `${c.number} · ${c.name_vi || ''}`, tags, kw: c.kw_full || c.keywords || [], sections, quote: c.message };
       }
     },
     tealeaf: {
@@ -219,7 +219,7 @@
           sections.push({ id: 'ctx', label: 'Ngữ cảnh', html: Object.entries(c.ctx).map(([k, v]) => `<p class="ft-body"><b>${esc(k)}</b> — ${esc(v)}</p>`).join('') });
         }
         return {
-          sub: `${c.name_en} · ${GROUP_VI[c.group] || ''}`,
+          sub: `${c.name_vi || ''} · ${GROUP_VI[c.group] || ''}`,
           tags: [c.tone].filter(t => t && !['Thời gian', 'Cung chiêm tinh'].includes(t)),
           kw: c.kw_core ? [c.kw_core] : (c.keywords || []),
           sections,
@@ -622,8 +622,8 @@
     if (sp.layout === 'anchors') {
       const out = [];
       anchorsFor(sp).forEach((a, g) => {
-        out.push({ card: a, anchor: true, group: g, label: a.name_vi || a.name_en, pos: a.name_vi || a.name_en });
-        for (let k = 0; k < S.per; k++) out.push({ card: null, group: g, pos: a.name_vi || a.name_en });
+        out.push({ card: a, anchor: true, group: g, label: a.name_en, pos: a.name_en });
+        for (let k = 0; k < S.per; k++) out.push({ card: null, group: g, pos: a.name_en });
       });
       return out;
     }
@@ -910,7 +910,7 @@
     const idx = Math.max(0, list.indexOf(item));
     openFocus(S.deck, list.map(it => ({
       card: it.card, rev: it.rev,
-      pos: it.anchor ? 'Lá neo · ' + (it.card.name_vi || '') : it.pos,
+      pos: it.anchor ? 'Lá neo' : it.pos,
       neighbors: neighborsOf(it).map(n => n.card)
     })), idx, i => list[i] && list[i].el);
   }
@@ -961,7 +961,7 @@
     if (!secs.some(s => s.id === focusTab)) focusTab = secs[0].id;
     $ft.innerHTML =
       (entry.pos ? `<p class="ft-pos">${esc(entry.pos)}</p>` : '') +
-      `<h2 class="ft-title">${esc(entry.card.name_vi || entry.card.name_en)}</h2>` +
+      `<h2 class="ft-title">${esc(entry.card.name_en)}</h2>` +
       `<p class="ft-sub">${esc(t.sub)}${entry.rev ? '<span class="rev">Ngược</span>' : ''}</p>` +
       (t.tags && t.tags.length ? `<p class="ft-tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : '') +
       (t.kw.length ? `<p class="ft-kw">${t.kw.map(esc).join(' · ')}</p>` : '') +
@@ -1178,8 +1178,8 @@
       const pi = picked.findIndex(p => p.id === c.id);
       return `<button type="button" class="thumb${pi >= 0 ? ' picked' : ''}" data-i="${i}" style="animation-delay:${Math.min(i * 14, 520)}ms">
         <div class="thumb-art">${artHtml(R.deck, c, false)}<span class="pick-no">${pi + 1}</span></div>
-        <p class="thumb-name">${esc(c.name_vi || c.name_en)}</p>
-        <p class="thumb-en">${esc(c.name_en)}</p></button>`;
+        <p class="thumb-name">${esc(c.name_en)}</p>
+        <p class="thumb-en">${esc(c.name_vi || '')}</p></button>`;
     }).join('');
     $grid.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
     renderTray();
@@ -1298,7 +1298,7 @@
     const list = S.manual[S.room.deck];
     $('trayChips').innerHTML = list.length ? list.map((p, i) => {
       const c = d.byId.get(p.id);
-      return `<span class="chip"><i>${i + 1}</i>${esc(c ? (c.name_vi || c.name_en) : p.id)}` +
+      return `<span class="chip"><i>${i + 1}</i>${esc(c ? c.name_en : p.id)}` +
         (d.reversible ? `<button type="button" class="chip-rev${p.rev ? ' on' : ''}" data-rev="${i}">Ngược</button>` : '') +
         `<button type="button" class="chip-x" data-x="${i}" aria-label="Bỏ lá này">✕</button></span>`;
     }).join('') : '<span class="tray-empty">Chưa chọn lá nào</span>';
@@ -1387,7 +1387,7 @@
         <p class="j-meta">${esc(j.time)} · ${esc(j.deckTitle)} · ${esc(j.spreadLabel)}</p>
         ${j.question ? `<p class="j-q">“${esc(j.question)}”</p>` : ''}
         <p class="j-cards">${(j.cards || []).filter(c => !c.anchor).map(c =>
-          esc(c.name_vi || c.name_en) + (c.reversed ? ' <span class="r">(ngược)</span>' : '')).join(' · ')}</p>
+          esc(c.name_en || c.name_vi) + (c.reversed ? ' <span class="r">(ngược)</span>' : '')).join(' · ')}</p>
         <div class="j-actions">
           <button type="button" class="gold-link" data-open="${i}">Mở lại</button>
           <button type="button" class="text-link j-del" data-del="${i}">Xoá</button>
@@ -1409,7 +1409,7 @@
     const items = (j.cards || []).map(c => {
       const card = d.byId.get(c.cardId);
       if (!card) return null;
-      if (c.anchor) return { card, anchor: true, group: c.group, label: card.name_vi || card.name_en, pos: card.name_vi || card.name_en };
+      if (c.anchor) return { card, anchor: true, group: c.group, label: card.name_en, pos: card.name_en };
       const pos = c.pos || (isAnchors ? '' : (sp.positions && sp.positions[k]) || '');
       k++;
       return { card, rev: !!c.reversed, group: c.group, pos, label: (!isAnchors && n > 1 && n <= 12) ? pos : '' };
@@ -1551,8 +1551,8 @@
     const one = short.length > 210 ? short.slice(0, short.lastIndexOf(' ', 205)) + '…' : short;
     return `<div class="fl-in">
       <p class="fl-mark">${esc(d.mark(c))}</p>
-      <h3 class="fl-name">${esc(c.name_vi || c.name_en)}</h3>
-      <p class="fl-en">${esc(c.name_en)}</p>
+      <h3 class="fl-name">${esc(c.name_en)}</h3>
+      <p class="fl-en">${esc(c.name_vi || '')}</p>
       <p class="fl-kw">${t.kw.slice(0, 5).map(esc).join(' · ')}</p>
       <p class="fl-text">${esc(one)}</p></div>`;
   }

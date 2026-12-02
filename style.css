@@ -496,7 +496,7 @@ body.scene-reading .card-label, body.scene-draw .card.anchor .card-label { opaci
 .thumb-art .fallback { --w: 124px; }
 .thumb:hover .thumb-art { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--gold-soft); }
 .thumb-name { margin-top: 12px; font-family: var(--serif); font-size: 16px; line-height: 1.2; color: var(--ink); opacity: 0.85; }
-.thumb-en { margin-top: 3px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
+.thumb-en { margin-top: 3px; font-family: var(--serif); font-style: italic; font-size: 14px; line-height: 1.25; color: var(--mute); }
 .thumb.picked .thumb-art { box-shadow: 0 0 0 2px var(--gold), 0 0 40px rgba(216, 184, 115, 0.35); }
 .thumb .pick-no {
   position: absolute; z-index: 3; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%;
@@ -675,7 +675,7 @@ body.scene-reading .card-label, body.scene-draw .card.anchor .card-label { opaci
   .room-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 22px 12px; }
   .room-grid.round { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
   .thumb-name { font-size: 14px; }
-  .thumb-en { display: none; }
+  .thumb-en { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
