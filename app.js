@@ -1276,6 +1276,19 @@
     renderRoom();
   });
   let searchTimer = null;
+  $('roomSearch').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || S.room.mode !== 'manual') return;
+    e.preventDefault();
+    const d = DECKS[S.room.deck];
+    const q = e.target.value.trim();
+    if (!q) return;
+    clearTimeout(searchTimer);
+    const hits = searchCards(S.room.deck, d.cards.filter(c => d.filter(c, S.room.filter)), q);
+    const list = S.manual[S.room.deck];
+    const first = hits.find(c => !list.some(p => p.id === c.id));
+    S.room.q = q;
+    if (first) togglePick(first);
+  });
   $('roomSearch').addEventListener('input', e => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { S.room.q = e.target.value.trim(); renderRoom(); }, 180);
@@ -1295,7 +1308,14 @@
   function togglePick(c) {
     const list = S.manual[S.room.deck];
     const at = list.findIndex(p => p.id === c.id);
-    if (at >= 0) list.splice(at, 1); else list.push({ id: c.id, rev: false });
+    if (at >= 0) list.splice(at, 1); else { list.push({ id: c.id, rev: false }); justAdded = true; }
+    if (S.room.q) {
+      // vừa chọn từ ô tìm kiếm: xoá ô để gõ lá tiếp theo
+      const box = $('roomSearch');
+      box.value = ''; S.room.q = '';
+      renderRoom();
+      return;
+    }
     refreshPicks();
   }
   function refreshPicks() {
@@ -1313,14 +1333,22 @@
     const list = S.manual[S.room.deck];
     $('trayChips').innerHTML = list.length ? list.map((p, i) => {
       const c = d.byId.get(p.id);
-      return `<span class="chip"><i>${i + 1}</i>${esc(c ? c.name_en : p.id)}` +
+      return `<span class="chip${i === list.length - 1 && justAdded ? ' new' : ''}"><i>${i + 1}</i>${esc(c ? c.name_en : p.id)}` +
         (d.reversible ? `<button type="button" class="chip-rev${p.rev ? ' on' : ''}" data-rev="${i}">Ngược</button>` : '') +
         `<button type="button" class="chip-x" data-x="${i}" aria-label="Bỏ lá này">✕</button></span>`;
     }).join('') : '<span class="tray-empty">Chưa chọn lá nào</span>';
     $('trayGo').style.visibility = list.length ? 'visible' : 'hidden';
     $('deckroom').classList.toggle('has-picks', list.length > 0);
     $('trayClear').style.visibility = list.length ? 'visible' : 'hidden';
+    $('trayCount').textContent = list.length ? `${list.length} / ${d.cards.length} lá đã chọn` : '';
+    const chips = $('trayChips');
+    if (justAdded) chips.scrollTop = chips.scrollHeight;
+    justAdded = false;
+    requestAnimationFrame(() => {
+      $('deckroom').querySelector('.room-scroll').style.paddingBottom = list.length ? ($('tray').offsetHeight + 40) + 'px' : '';
+    });
   }
+  let justAdded = false;
   $('trayChips').addEventListener('click', e => {
     const list = S.manual[S.room.deck];
     const r = e.target.closest('[data-rev]'), x = e.target.closest('[data-x]');
