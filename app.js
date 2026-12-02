@@ -1303,6 +1303,7 @@
         `<button type="button" class="chip-x" data-x="${i}" aria-label="Bỏ lá này">✕</button></span>`;
     }).join('') : '<span class="tray-empty">Chưa chọn lá nào</span>';
     $('trayGo').style.visibility = list.length ? 'visible' : 'hidden';
+    $('deckroom').classList.toggle('has-picks', list.length > 0);
     $('trayClear').style.visibility = list.length ? 'visible' : 'hidden';
   }
   $('trayChips').addEventListener('click', e => {
