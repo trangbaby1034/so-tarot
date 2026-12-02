@@ -89,18 +89,79 @@
       round: false, ratio: 1.72, reversible: true, cards: [],
       spreads: [
         { id: 'one', label: 'Một lá', hint: 'Một thông điệp cho hôm nay', count: 1, positions: [] },
-        { id: 'three', label: 'Ba lá', hint: 'Quá khứ · Hiện tại · Tương lai', count: 3, positions: ['Quá khứ', 'Hiện tại', 'Tương lai'] }
+        { id: 'three', label: 'Ba lá', hint: 'Quá khứ · Hiện tại · Tương lai', count: 3, positions: ['Quá khứ', 'Hiện tại', 'Tương lai'] },
+        {
+          id: 'decision', label: 'Ra quyết định', hint: 'Lựa chọn A và lựa chọn B · 5 lá', count: 5,
+          positions: ['Bản chất vấn đề hiện tại', 'Diễn biến nếu chọn A', 'Kết quả nếu chọn A', 'Diễn biến nếu chọn B', 'Kết quả nếu chọn B'],
+          labels: ['Vấn đề', 'A · Diễn biến', 'A · Kết quả', 'B · Diễn biến', 'B · Kết quả'],
+          layout: 'coords', coords: [[1, 0.5], [0, 0], [0, 1], [2, 0], [2, 1]]
+        },
+        {
+          id: 'love', label: 'Tình cảm', hint: 'Bạn · Đối phương · Kết nối · Thử thách · Hướng đi', count: 5,
+          positions: ['Năng lượng, cảm xúc của bạn', 'Năng lượng, cảm xúc của đối phương', 'Điểm kết nối chung', 'Thử thách cần tháo gỡ', 'Hướng phát triển sắp tới'],
+          labels: ['Bạn', 'Đối phương', 'Kết nối', 'Thử thách', 'Hướng đi'],
+          layout: 'coords', coords: [[0, 0], [2, 0], [1, 0], [0.5, 1], [1.5, 1]]
+        },
+        {
+          id: 'celtic', label: 'Celtic Cross', hint: 'Thập tự Celtic · 10 lá toàn diện', count: 10,
+          positions: ['Hiện tại — tâm điểm', 'Thử thách chắn ngang', 'Gốc rễ tiềm thức', 'Quá khứ vừa qua', 'Mục tiêu, suy nghĩ ý thức', 'Tương lai gần', 'Thái độ của bạn', 'Môi trường, người xung quanh', 'Hy vọng & nỗi sợ', 'Kết quả tổng hợp'],
+          labels: ['', '', '', '', '', '', '', '', '', ''],
+          layout: 'coords', rowStep: 'card',
+          coords: [[1, 1.5], [1, 1.5], [1, 2.5], [0, 1.5], [1, 0.5], [2, 1.5], [3.35, 3], [3.35, 2], [3.35, 1], [3.35, 0]],
+          rot: { 1: 90 }, gx: 0.62
+        }
       ],
       filters: [['all', 'Tất cả'], ['major', 'Ẩn Chính'], ['wands', 'Bộ Gậy'], ['cups', 'Bộ Cốc'], ['swords', 'Bộ Kiếm'], ['pentacles', 'Bộ Tiền']],
       filter: (c, f) => f === 'all' || (f === 'major' ? c.arcana === 'major' : c.suit === f),
       drawPool: cards => cards,
       mark: c => c.arcana === 'major' ? roman(parseInt(String(c.id).replace(/\D/g, ''), 10) || 0) : (SUIT_VI[c.suit] || ''),
-      text: (c, rev) => ({
-        sub: `${c.name_en} · ${c.arcana === 'major' ? 'Ẩn Chính ' + roman(parseInt(String(c.id).replace(/\D/g, ''), 10) || 0) : (SUIT_VI[c.suit] || '')}`,
-        kw: c.keywords || [],
-        paras: [esc(rev ? c.reversed : c.upright)],
-        quote: c.message
-      })
+      text(c, rev) {
+        const major = c.arcana === 'major';
+        const num = parseInt(String(c.id).replace(/\D/g, ''), 10) || 0;
+        const ex = this.extra || {};
+        const sections = [];
+        // Ý nghĩa
+        let mean = '';
+        const lead = rev ? c.rev_short : c.up_short;
+        if (lead) mean += `<p class="ft-lead">${esc(lead)}</p>`;
+        const long = major ? (rev ? c.rev_long : c.up_long) : '';
+        mean += `<p class="ft-body">${esc(long || (rev ? c.reversed : c.upright))}</p>`;
+        if (c.advice) mean += `<p class="ft-body"><b>Lời khuyên</b> — ${esc(c.advice)}</p>`;
+        sections.push({ id: 'mean', label: 'Ý nghĩa', html: mean });
+        // Ngữ cảnh
+        if (c.ctx && Object.keys(c.ctx).length) {
+          sections.push({
+            id: 'ctx', label: 'Ngữ cảnh',
+            html: Object.entries(c.ctx).map(([k, v]) =>
+              `<p class="ft-body"><b>${esc(k)}</b> — ${esc(rev ? (v.rev || v.up) : v.up)}</p>` +
+              (v.rev ? `<p class="ft-other">${rev ? 'Khi xuôi' : 'Khi ngược'}: ${esc(rev ? v.up : v.rev)}</p>` : '')).join('')
+          });
+        }
+        // Biểu tượng
+        let sym = '';
+        if (major && c.symbol) sym += `<p class="ft-body">${esc(c.symbol)}</p>`;
+        if (!major && ex.suits && ex.suits[c.suit]) {
+          const s = ex.suits[c.suit];
+          sym += `<p class="ft-body"><b>${esc(SUIT_VI[c.suit])}</b> — ${esc(s.element)}. ${esc(s.domain)}</p>` +
+            `<p class="ft-body"><b>Tốc độ</b> — ${esc(s.speed)}</p>`;
+        }
+        if (!major && ex.numbers) {
+          const keys = Object.keys(ex.numbers);
+          const k = keys[num - 1];
+          if (k) sym += `<p class="ft-body"><b>${esc(k)}</b> — ${esc(ex.numbers[k])}</p>`;
+        }
+        if (sym) sections.push({ id: 'sym', label: 'Biểu tượng', html: sym });
+        const tags = [];
+        if (c.element) tags.push(c.element);
+        else if (ex.suits && ex.suits[c.suit]) tags.push(ex.suits[c.suit].element.replace(/\s*\(.*\)/, ''));
+        return {
+          sub: `${c.name_en} · ${major ? 'Ẩn Chính ' + roman(num) : (SUIT_VI[c.suit] || '')}`,
+          tags,
+          kw: (rev ? c.kw_rev : c.kw_up) || c.keywords || [],
+          sections,
+          quote: c.message
+        };
+      }
     },
     lenormand: {
       id: 'lenormand', title: 'Lenormand', sub: '36 lá · Petit Lenormand', url: 'data/lenormand.json',
@@ -116,15 +177,34 @@
       filter: () => true,
       drawPool: cards => cards,
       mark: c => String(c.number),
-      text: c => ({
-        sub: `${c.number} · ${c.name_en}`,
-        kw: c.keywords || [],
-        paras: [esc(c.meaning),
-          `<b>Tình cảm</b> — ${esc(c.love)}`,
-          `<b>Công việc</b> — ${esc(c.work)}`,
-          `<b>Nếu là người</b> — ${esc(c.as_person)}`],
-        quote: c.message
-      })
+      pairKey: (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`,
+      text(c, rev, entry) {
+        const ex = this.extra || {};
+        const pairs = ex.pairs || {};
+        const sections = [];
+        sections.push({ id: 'mean', label: 'Ý nghĩa', html: `<p class="ft-body">${esc(c.overview || c.meaning)}</p>` });
+        const ctx = c.ctx || { 'Tình cảm': c.love, 'Công việc': c.work, 'Con người': c.as_person };
+        sections.push({
+          id: 'ctx', label: 'Ngữ cảnh',
+          html: Object.entries(ctx).filter(([, v]) => v).map(([k, v]) => `<p class="ft-body"><b>${esc(k)}</b> — ${esc(v)}</p>`).join('')
+        });
+        // Cặp bài: những lá đang nằm cạnh trên bàn trước, rồi toàn bộ cặp trong sách
+        const byNum = new Map(this.cards.map(x => [x.number, x]));
+        const nearby = (entry && entry.neighbors || []).map(n => n.number).filter(n => pairs[this.pairKey(c.number, n)]);
+        const all = Object.keys(pairs).map(k => k.split('-').map(Number)).filter(([a, b]) => a === c.number || b === c.number)
+          .map(([a, b]) => (a === c.number ? b : a)).sort((a, b) => a - b);
+        const row = (n, on) => {
+          const o = byNum.get(n);
+          return `<p class="ft-pair${on ? ' on' : ''}"><b>+ ${esc(o ? (o.name_vi || o.name_en) : n)}</b> — ${esc(pairs[this.pairKey(c.number, n)])}</p>`;
+        };
+        let ph = '';
+        if (nearby.length) ph += '<p class="ft-note">Đang nằm cạnh lá này trên bàn</p>' + nearby.map(n => row(n, true)).join('');
+        const rest = all.filter(n => !nearby.includes(n));
+        if (rest.length) ph += (nearby.length ? '<p class="ft-note">Các cặp khác trong sách</p>' : '') + rest.map(n => row(n, false)).join('');
+        if (ph) sections.push({ id: 'pairs', label: 'Cặp bài', count: nearby.length, html: ph });
+        const tags = [c.tone, c.playing ? 'Bài Tây ' + c.playing : '', c.timing ? '⏳ ' + c.timing : ''].filter(Boolean);
+        return { sub: `${c.number} · ${c.name_en}`, tags, kw: c.kw_full || c.keywords || [], sections, quote: c.message };
+      }
     },
     tealeaf: {
       id: 'tealeaf', title: 'Tea Leaf', sub: '200 lá · Lá trà', url: 'data/tealeaf.json',
@@ -133,12 +213,19 @@
       filter: (c, f) => f === 'all' || c.group === f,
       drawPool: cards => cards.filter(c => c.group === 'symbol'),
       mark: c => GROUP_VI[c.group] || '',
-      text: c => ({
-        sub: `${c.name_en} · ${GROUP_VI[c.group] || ''}`,
-        kw: c.keywords || [],
-        paras: [esc(c.meaning)],
-        quote: c.caption && c.group === 'symbol' ? c.caption : ''
-      }),
+      text: c => {
+        const sections = [{ id: 'mean', label: 'Ý nghĩa', html: `<p class="ft-body">${esc(c.interp || c.meaning)}</p>` }];
+        if (c.ctx && Object.keys(c.ctx).length) {
+          sections.push({ id: 'ctx', label: 'Ngữ cảnh', html: Object.entries(c.ctx).map(([k, v]) => `<p class="ft-body"><b>${esc(k)}</b> — ${esc(v)}</p>`).join('') });
+        }
+        return {
+          sub: `${c.name_en} · ${GROUP_VI[c.group] || ''}`,
+          tags: [c.tone].filter(t => t && !['Thời gian', 'Cung chiêm tinh'].includes(t)),
+          kw: c.kw_core ? [c.kw_core] : (c.keywords || []),
+          sections,
+          quote: c.caption && c.group === 'symbol' ? c.caption : ''
+        };
+      },
       onLoad(data) {
         this.spreads = (data.spreads || []).map(sp => {
           const parts = String(sp.name_vi || sp.id).split(' · ');
@@ -165,6 +252,7 @@
     const data = await res.json();
     d.cards = data.cards || [];
     d.byId = new Map(d.cards.map(c => [c.id, c]));
+    d.extra = { suits: data.suits, numbers: data.numbers, pairs: data.pairs };
     if (d.onLoad) d.onLoad(data);
     d.loaded = true;
     return d;
@@ -419,7 +507,25 @@
     return out;
   }
 
+  function coordsLayout(hand, sp, area) {
+    const R = deck().ratio;
+    const showLabels = hand.some(it => it.label);
+    const L = showLabels ? 0.34 : 0;
+    const gx = 0.3, gy = 0.34;
+    const cw = 1 + (sp.gx || gx), ch = sp.rowStep === 'card' ? R + 0.18 : R + L + gy;
+    const cs = sp.coords;
+    const maxX = Math.max(...cs.map(c => c[0])), maxY = Math.max(...cs.map(c => c[1]));
+    const W = maxX * cw + 1, H = maxY * ch + R + L;
+    const s = Math.min(area.w / W, area.h / H, area.maxW, (area.h * 0.86) / R);
+    const ox = area.left + (area.w - W * s) / 2, oy = area.top + (area.h - H * s) / 2;
+    return hand.map((it, i) => {
+      const c = cs[i] || [0, 0];
+      return { x: ox + c[0] * cw * s, y: oy + c[1] * ch * s, w: s, h: s * R };
+    });
+  }
+
   function computeLayout(hand, sp, area) {
+    if (sp && sp.layout === 'coords' && sp.coords && hand.length === sp.coords.length) return coordsLayout(hand, sp, area);
     const spec = buildBlocks(hand, sp);
     const gx = spec.type === 'groups' ? 0.42 : 0.3;
     const gy = 0.34;
@@ -497,8 +603,8 @@
     const area = S.scene === 'draw' ? drawArea() : readingArea();
     const pos = computeLayout(S.hand, S.spreadDef, area);
     S.hand.forEach((it, i) => {
-      if (it.el) place(it.el, pos[i]);
-      if (it.ghost) place(it.ghost, pos[i]);
+      if (it.el) place(it.el, pos[i], it.rot);
+      if (it.ghost) place(it.ghost, pos[i], it.rot);
     });
     return pos;
   }
@@ -523,7 +629,7 @@
     }
     return Array.from({ length: sp.count }, (_, i) => {
       const p = sp.positions[i] || '';
-      return { card: null, pos: p, label: sp.count > 1 ? p : '' };
+      return { card: null, pos: p, label: sp.labels ? (sp.labels[i] || '') : (sp.count > 1 ? p : ''), rot: (sp.rot && sp.rot[i]) || 0 };
     });
   }
 
@@ -582,7 +688,7 @@
       el.classList.remove('no-anim');
       el.style.transitionDelay = (i * stagger) + 'ms';
       el.style.opacity = 1;
-      place(el, pos[i]);
+      place(el, pos[i], it.rot);
     });
     await sleep(hand.length * stagger + 1050);
     hand.forEach(it => { it.el.style.transitionDelay = ''; });
@@ -642,7 +748,7 @@
       } else {
         const gh = document.createElement('div');
         gh.className = 'ghost' + (d.round ? ' round' : '');
-        place(gh, pos[i]);
+        place(gh, pos[i], it.rot);
         it.ghost = gh;
         $table.appendChild(gh);
       }
@@ -673,7 +779,7 @@
           it.el.classList.remove('no-anim');
           it.el.style.transitionDelay = (300 + i * 40) + 'ms';
           it.el.style.opacity = 1;
-          place(it.el, pos[i]);
+          place(it.el, pos[i], it.rot);
         }
         if (it.ghost) setTimeout(() => it.ghost.classList.add('show'), 500 + i * 30);
       });
@@ -721,7 +827,7 @@
     const target = computeLayout(S.hand, S.spreadDef, drawArea())[slotIdx];
     requestAnimationFrame(() => requestAnimationFrame(() => {
       el.classList.remove('no-anim');
-      place(el, target);
+      place(el, target, it.rot);
       if (it.ghost) { it.ghost.classList.remove('show'); const gh = it.ghost; it.ghost = null; setTimeout(() => gh.remove(), 900); }
     }));
     if (S.taken >= S.need) finishDraw();
@@ -793,7 +899,24 @@
   function openFocusFromHand(item) {
     const list = S.hand.filter(it => it.card && (it.anchor || it.flipped));
     const idx = Math.max(0, list.indexOf(item));
-    openFocus(S.deck, list.map(it => ({ card: it.card, rev: it.rev, pos: it.anchor ? 'Lá neo · ' + (it.card.name_vi || '') : it.pos })), idx, i => list[i] && list[i].el);
+    openFocus(S.deck, list.map(it => ({
+      card: it.card, rev: it.rev,
+      pos: it.anchor ? 'Lá neo · ' + (it.card.name_vi || '') : it.pos,
+      neighbors: neighborsOf(it).map(n => n.card)
+    })), idx, i => list[i] && list[i].el);
+  }
+
+  // Những lá nằm sát bên cạnh (trái/phải hoặc trên/dưới) trên bàn
+  function neighborsOf(item) {
+    if (!item.el) return [];
+    const a = item.el.getBoundingClientRect();
+    const ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    return S.hand.filter(o => o !== item && o.el && o.card && (o.flipped || o.anchor)).filter(o => {
+      const b = o.el.getBoundingClientRect();
+      const dx = Math.abs(b.left + b.width / 2 - ax), dy = Math.abs(b.top + b.height / 2 - ay);
+      const w = Math.min(a.width, b.width), h = Math.min(a.height, b.height);
+      return (dy < h * 0.3 && dx < w * 1.75) || (dx < w * 0.3 && dy < h * 1.6);
+    });
   }
 
   function focusTarget(round) {
@@ -821,19 +944,32 @@
     return layer;
   }
 
+  let focusTab = 'mean';
   function renderFocusText(entry) {
     const d = DECKS[F.deckId];
-    const t = d.text(entry.card, entry.rev);
+    const t = d.text(entry.card, entry.rev, entry);
+    const secs = t.sections;
+    if (!secs.some(s => s.id === focusTab)) focusTab = secs[0].id;
     $ft.innerHTML =
       (entry.pos ? `<p class="ft-pos">${esc(entry.pos)}</p>` : '') +
       `<h2 class="ft-title">${esc(entry.card.name_vi || entry.card.name_en)}</h2>` +
       `<p class="ft-sub">${esc(t.sub)}${entry.rev ? '<span class="rev">Ngược</span>' : ''}</p>` +
+      (t.tags && t.tags.length ? `<p class="ft-tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : '') +
       (t.kw.length ? `<p class="ft-kw">${t.kw.map(esc).join(' · ')}</p>` : '') +
-      '<div class="ft-rule"></div>' +
-      t.paras.map(p => `<p class="ft-body">${p}</p>`).join('') +
+      (secs.length > 1
+        ? `<div class="ft-tabs">${secs.map(s => `<button type="button" data-tab="${s.id}" class="${s.id === focusTab ? 'active' : ''}">${esc(s.label)}${s.count ? `<i>${s.count}</i>` : ''}</button>`).join('')}</div>`
+        : '<div class="ft-rule"></div>') +
+      secs.map(s => `<section class="ft-sec${s.id === focusTab ? ' show' : ''}" data-sec="${s.id}">${s.html}</section>`).join('') +
       (t.quote ? `<p class="ft-quote">“${esc(t.quote)}”</p>` : '');
     $ft.scrollTop = 0;
   }
+  $ft.addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    focusTab = b.dataset.tab;
+    $ft.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+    $ft.querySelectorAll('.ft-sec').forEach(x => x.classList.toggle('show', x.dataset.sec === focusTab));
+  });
 
   function updateNav() {
     const multi = F.list.length > 1;
@@ -970,6 +1106,7 @@
     const go = b.dataset.go;
     if (go === 'threshold') { closeOverlay('menu'); goThreshold(); }
     else if (go === 'library') openRoom('library');
+    else if (go === 'learn') openLearn();
     else if (go === 'manual') openRoom('manual');
     else if (go === 'journal') openJournal();
     else if (go === 'fullscreen') toggleFullscreen();
@@ -1217,6 +1354,177 @@
     }
     journal = []; writeJournal(); renderJournal();
   });
+
+  /* ---------------- Phòng học ---------------- */
+  const LEARN_KEY = 'chiem-nghiem-learn-v1';
+  const learn = (() => {
+    try { const v = JSON.parse(localStorage.getItem(LEARN_KEY) || '{}'); return { done: v.done || {}, known: v.known || {} }; }
+    catch (e) { return { done: {}, known: {} }; }
+  })();
+  const saveLearn = () => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learn)); } catch (e) {} };
+  let lessons = null;
+  const L = { deck: 'tarot', view: 'home', lesson: 0, flash: [], fi: 0, onlyNew: false, flipped: false };
+
+  async function loadLessons() {
+    if (lessons) return lessons;
+    const r = await fetch('data/lessons.json', { cache: 'no-cache' });
+    lessons = r.ok ? await r.json() : {};
+    return lessons;
+  }
+  function knownSet(deckId) { return new Set(learn.known[deckId] || []); }
+
+  async function openLearn() {
+    L.deck = S.deck;
+    openOverlay('learn');
+    await showLearn('home');
+  }
+  function setLearnView(v) {
+    L.view = v;
+    $('learnHome').classList.toggle('show', v === 'home');
+    $('learnReader').classList.toggle('show', v === 'reader');
+    $('learnFlash').classList.toggle('show', v === 'flash');
+    $('learnScroll').style.display = v === 'flash' ? 'none' : '';
+    $('learnScroll').scrollTop = 0;
+  }
+  async function showLearn(v) {
+    try { await Promise.all([loadLessons(), loadDeck(L.deck)]); } catch (e) { $('learnProgress').textContent = 'Chưa tải được dữ liệu.'; return; }
+    if (v === 'home') renderLearnHome();
+    setLearnView(v);
+  }
+  function renderLearnHome() {
+    const d = DECKS[L.deck];
+    const list = lessons[L.deck] || [];
+    const done = list.filter(l => learn.done[L.deck + ':' + l.id]).length;
+    const known = knownSet(L.deck).size;
+    $('learnDecks').innerHTML = DECK_ORDER.map(id =>
+      `<button type="button" data-deck="${id}" class="${id === L.deck ? 'active' : ''}">${DECKS[id].title}</button>`).join('');
+    $('learnProgress').textContent = `Đã học ${done}/${list.length} bài · Đã nhớ ${known}/${d.cards.length} lá`;
+    $('flashMeta').textContent = `${known}/${d.cards.length} lá đã nhớ`;
+    $('libMeta').textContent = `${d.cards.length} lá với đầy đủ diễn giải`;
+    $('lessonList').innerHTML = list.map((l, i) => `
+      <li><button type="button" class="lesson-item${learn.done[L.deck + ':' + l.id] ? ' done' : ''}" data-lesson="${i}" style="animation-delay:${i * 60}ms">
+        <span class="li-no">${two(i + 1)}</span><span class="li-title">${esc(l.title)}</span><span class="li-mark">${learn.done[L.deck + ':' + l.id] ? 'Đã học' : ''}</span>
+      </button></li>`).join('');
+  }
+  $('learnDecks').addEventListener('click', e => {
+    const b = e.target.closest('[data-deck]');
+    if (!b || b.dataset.deck === L.deck) return;
+    L.deck = b.dataset.deck;
+    showLearn('home');
+  });
+  $('lessonList').addEventListener('click', e => {
+    const b = e.target.closest('[data-lesson]');
+    if (b) openLesson(Number(b.dataset.lesson));
+  });
+  document.querySelector('.learn-paths').addEventListener('click', e => {
+    const b = e.target.closest('[data-learn]');
+    if (!b) return;
+    if (b.dataset.learn === 'flash') startFlash();
+    else { S.deck = L.deck; openRoom('library'); }
+  });
+
+  function openLesson(i) {
+    const list = lessons[L.deck] || [];
+    const l = list[i];
+    if (!l) return;
+    L.lesson = i;
+    const key = L.deck + ':' + l.id;
+    const isDone = !!learn.done[key];
+    $('learnReader').innerHTML = `
+      <button type="button" class="text-link lesson-back" data-back>‹ Phòng học</button>
+      <p class="eyebrow">${esc(DECKS[L.deck].title)} · Bài ${i + 1} / ${list.length}</p>
+      <h2 class="lesson-title">${esc(l.title)}</h2>
+      <div class="lesson-body">${l.html}</div>
+      <footer class="lesson-foot">
+        <button type="button" class="${isDone ? 'gold-link' : 'text-link'}" id="lessonDone">${isDone ? '✓ Đã học xong' : 'Đánh dấu đã học xong'}</button>
+        ${i < list.length - 1 ? `<button type="button" class="text-link" data-lesson-next>Bài tiếp theo ›</button>` : ''}
+      </footer>`;
+    setLearnView('reader');
+  }
+  $('learnReader').addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) { renderLearnHome(); setLearnView('home'); return; }
+    if (e.target.closest('[data-lesson-next]')) { openLesson(L.lesson + 1); return; }
+    if (e.target.closest('#lessonDone')) {
+      const l = lessons[L.deck][L.lesson];
+      const key = L.deck + ':' + l.id;
+      if (learn.done[key]) delete learn.done[key]; else learn.done[key] = true;
+      saveLearn();
+      const b = $('lessonDone');
+      b.className = learn.done[key] ? 'gold-link' : 'text-link';
+      b.textContent = learn.done[key] ? '✓ Đã học xong' : 'Đánh dấu đã học xong';
+    }
+  });
+
+  /* Thẻ ghi nhớ */
+  function flashSize() {
+    const R = DECKS[L.deck].round ? 1 : DECKS[L.deck].ratio;
+    let h = Math.min(vh() * (isNarrow() ? 0.52 : 0.56), (isNarrow() ? vw() * 0.8 : 380) * R);
+    return { w: h / R, h };
+  }
+  function startFlash() {
+    const d = DECKS[L.deck];
+    const known = knownSet(L.deck);
+    const pool = L.onlyNew ? d.cards.filter(c => !known.has(c.id)) : d.cards;
+    L.flash = shuffled(pool.length ? pool : d.cards);
+    L.fi = 0;
+    $('flashMode').classList.toggle('active', L.onlyNew);
+    setLearnView('flash');
+    showFlash(false);
+  }
+  function flashBackHtml(c) {
+    const d = DECKS[L.deck];
+    const t = d.text(c, false, null);
+    const short = c.up_short || c.overview || c.interp || c.upright || c.meaning || '';
+    const one = short.length > 210 ? short.slice(0, short.lastIndexOf(' ', 205)) + '…' : short;
+    return `<div class="fl-in">
+      <p class="fl-mark">${esc(d.mark(c))}</p>
+      <h3 class="fl-name">${esc(c.name_vi || c.name_en)}</h3>
+      <p class="fl-en">${esc(c.name_en)}</p>
+      <p class="fl-kw">${t.kw.slice(0, 5).map(esc).join(' · ')}</p>
+      <p class="fl-text">${esc(one)}</p></div>`;
+  }
+  async function showFlash(animate) {
+    const card = $('flashCard');
+    const c = L.flash[L.fi];
+    const d = DECKS[L.deck];
+    const known = knownSet(L.deck);
+    if (animate) {
+      card.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-60px) rotate(-4deg)' }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+      await sleep(360);
+    }
+    L.flipped = false;
+    card.classList.remove('flipped');
+    card.classList.toggle('round', d.round);
+    const sz = flashSize();
+    card.style.width = sz.w + 'px'; card.style.height = sz.h + 'px';
+    card.style.setProperty('--w', sz.w + 'px');
+    $('flashFront').innerHTML = artHtml(L.deck, c, true);
+    $('flashBack').innerHTML = flashBackHtml(c);
+    $('flashCount').textContent = `${L.fi + 1} / ${L.flash.length} · đã nhớ ${known.size}/${d.cards.length}`;
+    $('flashHint').textContent = 'Nhìn hình, nhớ lại ý nghĩa — rồi chạm để lật';
+    if (animate) card.animate([{ opacity: 0, transform: 'translateX(60px) rotate(4deg)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  $('flashCard').addEventListener('click', () => {
+    L.flipped = !L.flipped;
+    $('flashCard').classList.toggle('flipped', L.flipped);
+    $('flashHint').textContent = L.flipped ? 'Bạn đã nhớ lá này chưa?' : 'Nhìn hình, nhớ lại ý nghĩa — rồi chạm để lật';
+  });
+  function flashMark(yes) {
+    const c = L.flash[L.fi];
+    const set = knownSet(L.deck);
+    if (yes) set.add(c.id); else set.delete(c.id);
+    learn.known[L.deck] = [...set];
+    saveLearn();
+    if (L.fi < L.flash.length - 1) { L.fi++; showFlash(true); }
+    else {
+      $('flashHint').textContent = `Hết lượt ôn. Bạn đã nhớ ${set.size}/${DECKS[L.deck].cards.length} lá.`;
+      setTimeout(() => { if (L.view === 'flash') startFlash(); }, 1800);
+    }
+  }
+  $('flashYes').addEventListener('click', () => flashMark(true));
+  $('flashNo').addEventListener('click', () => flashMark(false));
+  $('flashMode').addEventListener('click', () => { L.onlyNew = !L.onlyNew; startFlash(); });
+  $('learnFlash').querySelector('[data-back]').addEventListener('click', () => { renderLearnHome(); setLearnView('home'); });
 
   /* ---------------- Bàn phím ---------------- */
   document.addEventListener('keydown', e => {

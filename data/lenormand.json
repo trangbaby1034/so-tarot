@@ -1,583 +1,1610 @@
 {
-  "deck": "lenormand",
-  "name_vi": "Lenormand",
-  "count": 36,
-  "cards": [
-    {
-      "id": "lenormand-01",
-      "number": 1,
-      "name_en": "Rider",
-      "name_vi": "Kỵ Sĩ",
-      "keywords": [
-        "tin tức",
-        "chuyển động",
-        "sự xuất hiện"
-      ],
-      "meaning": "Lá bài mang theo thông tin mới, lời nhắn hoặc một luồng chuyển động nhanh đang tiến đến gần bạn. Đây là tín hiệu cho thấy mọi thứ bắt đầu dịch chuyển sau khoảng thời gian đứng yên.",
-      "love": "Có thể xuất hiện một tin nhắn bất ngờ, một cuộc hẹn hoặc người mới mang đến năng lượng tươi vui cho chuyện tình cảm.",
-      "work": "Công việc đón nhận thông báo mới, cơ hội trao đổi nhanh hoặc bước khởi động cần sự nhanh nhạy.",
-      "as_person": "Đó là người năng động, thẳng thắn, thích dịch chuyển và thường mang tin tức đến cho bạn.",
-      "message": "Một làn gió mới đang gõ cửa, hãy giữ tâm thế cởi mở để đón nhận những điều sắp tới."
-    },
-    {
-      "id": "lenormand-02",
-      "number": 2,
-      "name_en": "Clover",
-      "name_vi": "Cỏ Bốn Lá",
-      "keywords": [
-        "may mắn nhỏ",
-        "cơ hội ngắn",
-        "lạc quan"
-      ],
-      "meaning": "Lá bài báo hiệu những niềm vui nhẹ nhàng, sự thuận lợi bất ngờ hoặc một cơ hội nhỏ nhưng đáng quý. Giá trị của lá này nằm ở sự nhanh chóng và nhẹ nhõm, nhắc bạn trân trọng những điều đẹp đẽ quanh mình.",
-      "love": "Chuyện tình cảm có những khoảnh khắc ngọt ngào, dễ thương và bớt đi sự nặng nề.",
-      "work": "Một thuận lợi nhỏ, sự suôn sẻ bất ngờ hoặc cơ hội ngắn hạn giúp bạn giải quyết việc nhẹ nhàng hơn.",
-      "as_person": "Đó là người vui vẻ, lạc quan, mang lại cảm giác nhẹ nhàng và dễ chịu mỗi khi ở gần.",
-      "message": "Đôi khi hạnh phúc nằm ở những điều nhỏ bé vừa vặn ngay trước mắt, hãy mỉm cười đón nhận nhé."
-    },
-    {
-      "id": "lenormand-03",
-      "number": 3,
-      "name_en": "Ship",
-      "name_vi": "Con Tàu",
-      "keywords": [
-        "hành trình",
-        "xa xôi",
-        "khám phá"
-      ],
-      "meaning": "Lá bài gợi mở về những chuyến đi, sự dịch chuyển sang môi trường mới hoặc hành trình mở rộng tầm nhìn. Nó cũng mang sắc thái của sự chờ đợi và khao khát vươn ra ngoài những giới hạn quen thuộc.",
-      "love": "Mối quan hệ có thể gắn với khoảng cách địa lý, những chuyến đi chung hoặc mong muốn khám phá sâu hơn về nhau.",
-      "work": "Công việc liên quan đến đi lại, đối tác xa, thương mại hoặc một dự án mở rộng hướng đi mới.",
-      "as_person": "Đó là người thích xê dịch, độc lập, có tầm nhìn rộng hoặc đến từ nơi xa.",
-      "message": "Mỗi hành trình đều mang lại cho bạn thêm góc nhìn mới, hãy vững vàng bước ra vùng trời rộng hơn."
-    },
-    {
-      "id": "lenormand-04",
-      "number": 4,
-      "name_en": "House",
-      "name_vi": "Ngôi Nhà",
-      "keywords": [
-        "nền tảng",
-        "an toàn",
-        "gia đình"
-      ],
-      "meaning": "Lá bài tượng trưng cho sự ổn định, không gian riêng tư và cảm giác được che chở, thuộc về. Nó nhắc bạn chú trọng đến gốc rễ, sự bình yên nội tâm và những gì tạo nên điểm tựa vững chắc.",
-      "love": "Chuyện tình cảm hướng tới sự gắn bó lâu dài, ấm áp và cảm giác an tâm khi ở bên nhau.",
-      "work": "Công việc có tính ổn định, gắn với gia đình, bất động sản hoặc việc xây dựng nền móng bền vững.",
-      "as_person": "Đó là người chân thành, có trách nhiệm, coi trọng gia đình và mang lại cảm giác an toàn cho bạn.",
-      "message": "Hãy dành thời gian vun đắp cho không gian bình yên của riêng bạn, vì đó là nơi bạn trở về sau mọi bộn bề."
-    },
-    {
-      "id": "lenormand-05",
-      "number": 5,
-      "name_en": "Tree",
-      "name_vi": "Cái Cây",
-      "keywords": [
-        "tăng trưởng",
-        "sức khỏe",
-        "bền bỉ"
-      ],
-      "meaning": "Lá bài nói về sự phát triển chậm rãi nhưng vững vàng theo thời gian, cũng như sức sống và sức khỏe của bạn. Nó nhắc rằng mọi sự lớn lên đều cần rễ bám sâu và nhịp điệu tự nhiên.",
-      "love": "Mối quan hệ phát triển dần theo năm tháng, sâu sắc và cần sự kiên nhẫn nuôi dưỡng mỗi ngày.",
-      "work": "Công việc tiến triển từ từ nhưng chắc chắn, phù hợp với những mục tiêu dài hạn và sức bền.",
-      "as_person": "Đó là người điềm đạm, kiên nhẫn, gắn bó lâu dài và có sức chịu đựng tốt.",
-      "message": "Cứ kiên trì chăm sóc gốc rễ của mình từng ngày, rồi bạn sẽ thấy mình lớn lên vững vàng lúc nào không hay."
-    },
-    {
-      "id": "lenormand-06",
-      "number": 6,
-      "name_en": "Clouds",
-      "name_vi": "Mây",
-      "keywords": [
-        "mơ hồ",
-        "bối rối",
-        "tạm thời"
-      ],
-      "meaning": "Lá bài phản ánh sự thiếu rõ ràng, tâm trạng bối rối hoặc những thông tin chưa đủ sáng tỏ ở hiện tại. Mây chỉ che khuất tầm nhìn trong chốc lát chứ không kéo dài mãi, nên bạn chưa cần vội kết luận.",
-      "love": "Đang có chút hiểu lầm hoặc cảm xúc chưa rõ ràng khiến cả hai cần thêm thời gian để lắng nghe nhau.",
-      "work": "Một vài chi tiết trong công việc còn mập mờ, hãy kiểm tra kỹ trước khi đưa ra quyết định lớn.",
-      "as_person": "Đó là người đôi khi khó đoán, dễ phân vân hoặc đang mang nhiều tâm sự chưa nói rõ.",
-      "message": "Khi bầu trời có mây, hãy chậm lại một nhịp và chờ gió nhẹ đi qua thay vì tự làm mình lo lắng thêm."
-    },
-    {
-      "id": "lenormand-07",
-      "number": 7,
-      "name_en": "Snake",
-      "name_vi": "Con Rắn",
-      "keywords": [
-        "rắc rối",
-        "khéo léo",
-        "cảnh giác"
-      ],
-      "meaning": "Lá bài cảnh báo về sự phức tạp, những đường vòng không thẳng thắn hoặc một tình huống cần sự tỉnh táo cao. Tuy nhiên, nó cũng gợi ý sự linh hoạt, nhạy bén và khả năng thích nghi khéo léo trước thử thách.",
-      "love": "Có thể tồn tại sự phức tạp, ghen tuông hoặc cảm giác chưa thật sự minh bạch cần được đối diện thẳng thắn.",
-      "work": "Cẩn trọng với những thỏa thuận vòng vo, sự cạnh tranh ngầm hoặc tình huống phát sinh rắc rối ngoài dự kiến.",
-      "as_person": "Đó là người sắc sảo, khéo léo, biết tính toán hoặc người khiến bạn cần giữ thêm chút cảnh giác.",
-      "message": "Sự tỉnh táo và chân thành sẽ giúp bạn đi qua những khúc quanh phức tạp một cách an toàn nhất."
-    },
-    {
-      "id": "lenormand-08",
-      "number": 8,
-      "name_en": "Coffin",
-      "name_vi": "Quan Tài",
-      "keywords": [
-        "kết thúc",
-        "khép lại",
-        "nghỉ ngơi sâu"
-      ],
-      "meaning": "Lá bài báo hiệu sự khép lại hoàn toàn của một giai đoạn, thói quen hoặc tình huống đã đi đến hồi kết. Khi một cánh cửa đóng lại, bạn có khoảng lặng cần thiết để buông bỏ và chuẩn bị cho sự đổi mới.",
-      "love": "Một chu kỳ cũ hoặc cách yêu thương cũ có thể khép lại để nhường chỗ cho sự thay đổi thật lòng hơn.",
-      "work": "Một dự án, vị trí hoặc giai đoạn công việc kết thúc, mở ra lúc nghỉ ngơi hoặc chuyển hướng mới.",
-      "as_person": "Đó là người sống khép kín, đang trải qua giai đoạn chuyển giao hoặc người mang đến một cái kết rõ ràng.",
-      "message": "Khép lại một điều đã cũ là cách nhẹ nhàng để lòng bạn được nghỉ ngơi và đón nhận điều mới."
-    },
-    {
-      "id": "lenormand-09",
-      "number": 9,
-      "name_en": "Bouquet",
-      "name_vi": "Bó Hoa",
-      "keywords": [
-        "món quà",
-        "duyên dáng",
-        "niềm vui"
-      ],
-      "meaning": "Lá bài mang đến sự dễ chịu, lời khen ngợi, món quà tinh thần hoặc một niềm vui ấm áp bất ngờ. Nó gợi nhắc về sự trân trọng, vẻ đẹp và những cử chỉ tử tế làm dịu đi ngày thường.",
-      "love": "Tình cảm thêm phần lãng mạn, ngọt ngào, dễ có sự quan tâm hoặc món quà nhỏ đầy yêu thương.",
-      "work": "Nhận được sự ghi nhận, lời đánh giá tích cực hoặc môi trường làm việc hài hòa, dễ chịu.",
-      "as_person": "Đó là người duyên dáng, tinh tế, hào phóng và thường mang lại niềm vui cho người xung quanh.",
-      "message": "Hãy đón nhận những lời dịu dàng và món quà nhỏ của cuộc sống với một trái tim biết ơn."
-    },
-    {
-      "id": "lenormand-10",
-      "number": 10,
-      "name_en": "Scythe",
-      "name_vi": "Lưỡi Hái",
-      "keywords": [
-        "cắt đứt",
-        "đột ngột",
-        "quyết đoán"
-      ],
-      "meaning": "Lá bài nói về sự cắt đứt dứt khoát, một thay đổi diễn ra nhanh chóng hoặc thời điểm cần loại bỏ điều không còn phù hợp. Đây là lời nhắc hành động gọn gàng và cẩn trọng để tránh những va chạm không đáng có.",
-      "love": "Cần sự rõ ràng và dứt khoát với những điều làm tổn thương, tránh kéo dài sự mập mờ gây đau lòng.",
-      "work": "Một quyết định cắt giảm, thay đổi kế hoạch đột ngột hoặc xử lý dứt điểm một đầu việc tồn đọng.",
-      "as_person": "Đó là người thẳng thắn, quyết liệt, hành động nhanh hoặc người đưa ra bước ngoặt bất ngờ.",
-      "message": "Dứt khoát buông bỏ điều không còn nâng đỡ bạn đôi khi là cách dịu dàng nhất để tự giải thoát."
-    },
-    {
-      "id": "lenormand-11",
-      "number": 11,
-      "name_en": "Whip",
-      "name_vi": "Roi",
-      "keywords": [
-        "tranh luận",
-        "lặp lại",
-        "năng lượng mạnh"
-      ],
-      "meaning": "Lá bài gợi lên những cuộc trao đổi gay gắt, sự căng thẳng hoặc một vòng lặp suy nghĩ, thói quen đang tái diễn. Nó nhắc bạn hạ nhiệt cảm xúc và chủ động phá vỡ những vòng lặp khiến mình mệt mỏi.",
-      "love": "Dễ xảy ra lời qua tiếng lại hoặc căng thẳng nếu cả hai nói chuyện lúc cảm xúc đang dâng cao.",
-      "work": "Áp lực tiến độ, tranh luận ý kiến hoặc khối lượng việc đòi hỏi nhiều sức lực và sự tập trung.",
-      "as_person": "Đó là người mạnh mẽ, thẳng tính, hay tranh luận hoặc có nguồn năng lượng sôi nổi, đôi khi hơi gắt.",
-      "message": "Khi lời nói trở nên nặng nề, hãy cho mình và người kia một khoảng lặng để dịu lại trước khi tiếp tục."
-    },
-    {
-      "id": "lenormand-12",
-      "number": 12,
-      "name_en": "Birds",
-      "name_vi": "Đôi Chim",
-      "keywords": [
-        "trò chuyện",
-        "tin đồn",
-        "kết nối"
-      ],
-      "meaning": "Lá bài gắn với giao tiếp, những cuộc trò chuyện rôm rả, tin tức truyền tai hoặc sự bồn chồn nho nhỏ. Nó khuyến khích bạn lắng nghe kỹ và giữ sự rõ ràng để lời nói mang lại sự kết nối thay vì xôn xao.",
-      "love": "Có nhiều cuộc trò chuyện, nhắn tin hoặc trao đổi qua lại giúp hai người hiểu nhau hơn hoặc làm rõ chuyện cũ.",
-      "work": "Họp hành, trao đổi thông tin liên tục, thương lượng hoặc làm việc nhóm sôi nổi.",
-      "as_person": "Đó là người hoạt ngôn, cởi mở, thích trò chuyện hoặc hai người thân thiết gắn bó với nhau.",
-      "message": "Một cuộc trò chuyện chân thành đúng lúc có thể gỡ rối nhiều điều mà im lặng không làm được."
-    },
-    {
-      "id": "lenormand-13",
-      "number": 13,
-      "name_en": "Child",
-      "name_vi": "Đứa Trẻ",
-      "keywords": [
-        "khởi đầu nhỏ",
-        "ngây thơ",
-        "mới mẻ"
-      ],
-      "meaning": "Lá bài tượng trưng cho sự khởi đầu còn non trẻ, tinh thần tò mò, giản dị hoặc một điều gì đó nhỏ bé mới chớm nở. Nó nhắc bạn giữ sự hồn nhiên nhưng cũng đừng quên chăm chút từng bước nhỏ để mọi thứ lớn dần.",
-      "love": "Mối quan hệ mang nét tươi mới, nhẹ nhàng, hồn nhiên hoặc cần được chăm sóc như một mầm non.",
-      "work": "Một dự án nhỏ, bước khởi đầu mới hoặc cơ hội học hỏi từ con số không với tinh thần cởi mở.",
-      "as_person": "Đó là người trẻ trung, hồn nhiên, thẳng thắn hoặc một em nhỏ, đứa trẻ trong gia đình.",
-      "message": "Hãy cho những khởi đầu nhỏ bé của mình thêm thời gian và sự dịu dàng để lớn lên thật tự nhiên."
-    },
-    {
-      "id": "lenormand-14",
-      "number": 14,
-      "name_en": "Fox",
-      "name_vi": "Con Cáo",
-      "keywords": [
-        "khôn khéo",
-        "thận trọng",
-        "lợi ích"
-      ],
-      "meaning": "Lá bài nhấn mạnh đến sự nhanh trí, óc quan sát và việc cân nhắc lợi ích thực tế trong từng tình huống. Nó nhắc bạn giữ sự tỉnh táo, đọc kỹ chi tiết và đừng vội tin mọi thứ chỉ qua bề ngoài.",
-      "love": "Cần sự chân thật và rõ ràng hơn, tránh những suy đoán phòng vệ hay tính toán làm xa cách.",
-      "work": "Đòi hỏi sự khéo léo, nắm bắt cơ hội thực tế, kiểm tra kỹ điều khoản và giữ sự tỉnh táo trong hợp tác.",
-      "as_person": "Đó là người thông minh, nhanh nhạy, thực tế hoặc người xử lý mọi việc rất khéo léo.",
-      "message": "Sự khôn khéo và tỉnh táo sẽ bảo vệ bạn, nhưng lòng chân thật mới giữ cho bạn sự an tâm lâu dài."
-    },
-    {
-      "id": "lenormand-15",
-      "number": 15,
-      "name_en": "Bear",
-      "name_vi": "Con Gấu",
-      "keywords": [
-        "che chở",
-        "quyền lực",
-        "tài chính"
-      ],
-      "meaning": "Lá bài đại diện cho sức mạnh, sự bảo vệ, vị thế vững vàng hoặc những vấn đề liên quan đến nguồn lực và tài chính. Nó gợi nhắc bạn tìm điểm tựa đáng tin cậy nhưng tránh để sự bảo bọc biến thành kiểm soát.",
-      "love": "Tình cảm mang sắc thái che chở, bao bọc hoặc gắn với sự ổn định, đôi khi cần giữ khoảng thở riêng.",
-      "work": "Liên quan đến quản lý tài chính, cấp trên, người có ảnh hưởng hoặc việc xây dựng vị thế vững chắc.",
-      "as_person": "Đó là người mạnh mẽ, có uy tín, hay che chở hoặc người có vị trí vững vàng trong cuộc sống.",
-      "message": "Bạn có thể dựa vào sức mạnh của mình, và hãy nhớ rằng bảo vệ không có nghĩa là nắm giữ quá chặt."
-    },
-    {
-      "id": "lenormand-16",
-      "number": 16,
-      "name_en": "Stars",
-      "name_vi": "Những Vì Sao",
-      "keywords": [
-        "hy vọng",
-        "định hướng",
-        "cảm hứng"
-      ],
-      "meaning": "Lá bài mang đến ánh sáng của hy vọng, sự rõ ràng trong mục tiêu và những cảm hứng tích cực dẫn đường. Khi lòng bạn hướng về điều tốt đẹp, con đường phía trước sẽ trở nên sáng tỏ và nhiều niềm tin hơn.",
-      "love": "Mối quan hệ có niềm tin, sự đồng cảm và những mong ước đẹp đẽ hướng về tương lai.",
-      "work": "Có định hướng rõ ràng, ý tưởng sáng tạo hoặc cơ hội tỏa sáng đúng với khả năng của bạn.",
-      "as_person": "Đó là người giàu lý tưởng, lạc quan, truyền cảm hứng hoặc người mang đến cho bạn niềm tin.",
-      "message": "Ngay cả trong những ngày tối nhất, ánh sao của hy vọng vẫn luôn ở đó để nhắc bạn không lạc lối."
-    },
-    {
-      "id": "lenormand-17",
-      "number": 17,
-      "name_en": "Stork",
-      "name_vi": "Con Cò",
-      "keywords": [
-        "thay đổi",
-        "chuyển dịch",
-        "cải thiện"
-      ],
-      "meaning": "Lá bài báo hiệu sự thay đổi mang tính nâng cấp, chuyển chỗ ở, đổi nhịp sống hoặc sự chuyển biến tích cực dần lên. Thay vì đứng yên, cuộc sống đang mời bạn đón nhận bước chuyển mình tự nhiên.",
-      "love": "Mối quan hệ có bước chuyển mới, gắn kết hơn hoặc cùng nhau bước sang giai đoạn khác.",
-      "work": "Thay đổi vị trí, môi trường, cách làm hoặc mang lại sự cải thiện đáng kể so với trước.",
-      "as_person": "Đó là người linh hoạt, dễ thích nghi hoặc người mang đến sự thay đổi trong cuộc sống của bạn.",
-      "message": "Mỗi sự thay đổi đều mở ra một nhịp sống mới, hãy đón nhận nó bằng sự nhẹ nhàng và tin tưởng."
-    },
-    {
-      "id": "lenormand-18",
-      "number": 18,
-      "name_en": "Dog",
-      "name_vi": "Con Chó",
-      "keywords": [
-        "trung thành",
-        "bạn bè",
-        "tin cậy"
-      ],
-      "meaning": "Lá bài tượng trưng cho sự thủy chung, tình bạn chân thành, lòng tin cậy và sự đồng hành bền bỉ. Nó nhắc bạn trân trọng những người luôn ở bên nâng đỡ bạn bằng sự tử tế không phô trương.",
-      "love": "Sự gắn bó chân thành, đáng tin cậy, ấm áp và đề cao lòng thủy chung giữa hai người.",
-      "work": "Có đồng đội, cộng sự hoặc người hỗ trợ đáng tin cậy giúp công việc thêm vững vàng.",
-      "as_person": "Đó là người bạn chân thành, trung thành, tử tế và luôn sẵn lòng ở bên khi bạn cần.",
-      "message": "Những người chân thành luôn là món quà quý giá, hãy trân trọng và giữ gìn sự tin cậy lẫn nhau."
-    },
-    {
-      "id": "lenormand-19",
-      "number": 19,
-      "name_en": "Tower",
-      "name_vi": "Tòa Tháp",
-      "keywords": [
-        "độc lập",
-        "tổ chức",
-        "ranh giới"
-      ],
-      "meaning": "Lá bài tượng trưng cho các cơ quan, tổ chức lớn, sự độc lập hoặc khoảng cách tạo nên ranh giới bảo vệ. Nó nhắc bạn giữ sự vững vàng, nhìn nhận mọi việc từ góc độ bao quát và tôn trọng không gian riêng.",
-      "love": "Có thể đang có khoảng cách nhất định hoặc mỗi người cần không gian riêng tư để suy ngẫm.",
-      "work": "Liên quan đến công ty lớn, cơ quan nhà nước, quy định hành chính hoặc vị trí làm việc độc lập.",
-      "as_person": "Đó là người điềm tĩnh, tự chủ, giữ ranh giới rõ ràng hoặc có vị trí cao trong tổ chức.",
-      "message": "Giữ cho mình một khoảng lặng và ranh giới vững vàng sẽ giúp bạn nhìn mọi thứ sáng suốt hơn."
-    },
-    {
-      "id": "lenormand-20",
-      "number": 20,
-      "name_en": "Garden",
-      "name_vi": "Khu Vườn",
-      "keywords": [
-        "cộng đồng",
-        "gặp gỡ",
-        "xã giao"
-      ],
-      "meaning": "Lá bài đại diện cho các mối quan hệ xã hội, sự kiện, cuộc gặp gỡ đông người hoặc không gian mở. Nó khuyến khích bạn bước ra ngoài, giao lưu cởi mở và kết nối với cộng đồng xung quanh.",
-      "love": "Dễ có những buổi hẹn hò nơi đông người, gặp gỡ qua bạn bè hoặc công khai mối quan hệ.",
-      "work": "Công việc gắn với sự kiện, truyền thông, khách hàng, mạng lưới quan hệ hoặc làm việc nhóm mở.",
-      "as_person": "Đó là người cởi mở, thân thiện, giao tiếp rộng và thích tham gia các hoạt động tập thể.",
-      "message": "Khi bạn mở lòng bước ra giao lưu với thế giới xung quanh, nhiều cơ hội kết nối ấm áp sẽ tự tìm đến."
-    },
-    {
-      "id": "lenormand-21",
-      "number": 21,
-      "name_en": "Mountain",
-      "name_vi": "Ngọn Núi",
-      "keywords": [
-        "trở ngại",
-        "chậm lại",
-        "kiên trì"
-      ],
-      "meaning": "Lá bài chỉ ra một rào cản, sự trì hoãn hoặc thử thách lớn đang nằm chắn ngang phía trước. Ngọn núi không phải để làm bạn bỏ cuộc, mà nhắc bạn tạm dừng, giữ sự kiên nhẫn và tìm đường đi phù hợp hơn.",
-      "love": "Mối quan hệ đang gặp rào cản về hoàn cảnh, khoảng cách hoặc sự im lặng khó tháo gỡ ngay.",
-      "work": "Tiến độ công việc bị chững lại, gặp thủ tục khó khăn hoặc đối thủ cạnh tranh nặng ký.",
-      "as_person": "Đó là người kín tiếng, cứng rắn, khó tiếp cận hoặc đang giữ thái độ phòng vệ cao.",
-      "message": "Trước những ngọn núi cao, sự kiên nhẫn và bền bỉ từng bước một luôn giúp bạn tìm thấy lối đi."
-    },
-    {
-      "id": "lenormand-22",
-      "number": 22,
-      "name_en": "Crossroads",
-      "name_vi": "Ngã Rẽ",
-      "keywords": [
-        "lựa chọn",
-        "quyết định",
-        "nhiều hướng"
-      ],
-      "meaning": "Lá bài đặt bạn đứng trước một ngã ba đường với hai hoặc nhiều lựa chọn khác nhau cần cân nhắc. Đây là lúc bạn nắm quyền chủ động chọn hướng đi phù hợp với giá trị của mình thay vì do dự mãi.",
-      "love": "Cần đưa ra quyết định rõ ràng về hướng đi của mối quan hệ hoặc cân nhắc giữa các lựa chọn tình cảm.",
-      "work": "Có nhiều phương án, lời mời hoặc hướng phát triển khác nhau đòi hỏi bạn chọn lọc kỹ lưỡng.",
-      "as_person": "Đó là người linh hoạt, đa nhiệm nhưng đôi khi hay phân vân trước nhiều ngã rẽ.",
-      "message": "Mỗi ngã rẽ đều mở ra một trải nghiệm riêng, hãy lắng nghe lòng mình để chọn hướng đi khiến bạn an tâm nhất."
-    },
-    {
-      "id": "lenormand-23",
-      "number": 23,
-      "name_en": "Mice",
-      "name_vi": "Lũ Chuột",
-      "keywords": [
-        "hao hụt",
-        "lo âu",
-        "gặm nhấm"
-      ],
-      "meaning": "Lá bài cảnh báo về sự tiêu hao năng lượng, những nỗi lo lắng âm ỉ hoặc sự thất thoát nhỏ diễn ra từng chút một. Nó nhắc bạn chú ý chăm sóc sức khỏe tinh thần và xử lý sớm những rò rỉ trước khi chúng lớn dần.",
-      "love": "Những bất an nhỏ nhặt hoặc sự thiếu tin tưởng âm thầm có thể làm bào mòn cảm xúc nếu không chia sẻ.",
-      "work": "Cẩn thận với chi phí phát sinh lặt vặt, sai sót nhỏ hoặc sự căng thẳng làm giảm hiệu suất.",
-      "as_person": "Đó là người hay lo nghĩ, bồn chồn hoặc đang chịu nhiều áp lực vụn vặt trong cuộc sống.",
-      "message": "Hãy nhẹ nhàng dọn dẹp những lo âu nhỏ nhặt mỗi ngày để tâm trí bạn không bị bào mòn thêm nữa."
-    },
-    {
-      "id": "lenormand-24",
-      "number": 24,
-      "name_en": "Heart",
-      "name_vi": "Trái Tim",
-      "keywords": [
-        "yêu thương",
-        "chân thành",
-        "cảm xúc ấm"
-      ],
-      "meaning": "Lá bài tượng trưng cho tình yêu, sự trắc ẩn, niềm đam mê và những rung động chân thành nhất từ nội tâm. Nó nhắc bạn đặt trái tim ấm áp vào điều mình làm và trân trọng những kết nối giàu tình cảm.",
-      "love": "Tình cảm nồng ấm, lãng mạn, chân thành và đầy sự quan tâm dành cho nhau.",
-      "work": "Làm việc bằng đam mê, môi trường thân thiện hoặc nhận được sự quý mến từ đồng nghiệp, khách hàng.",
-      "as_person": "Đó là người ấm áp, giàu tình cảm, tốt bụng và luôn đối xử với bạn bằng sự chân thành.",
-      "message": "Những gì xuất phát từ một trái tim chân thành sẽ luôn tìm được đường chạm đến trái tim khác."
-    },
-    {
-      "id": "lenormand-25",
-      "number": 25,
-      "name_en": "Ring",
-      "name_vi": "Chiếc Nhẫn",
-      "keywords": [
-        "cam kết",
-        "gắn kết",
-        "thỏa thuận"
-      ],
-      "meaning": "Lá bài đại diện cho sự cam kết, lời hứa, hợp đồng hoặc một vòng kết nối bền chặt có tính lặp lại. Nó nhấn mạnh đến trách nhiệm, sự đồng thuận và việc giữ chữ tín trong các mối quan hệ.",
-      "love": "Mối quan hệ tiến tới sự gắn bó nghiêm túc, lời hứa hẹn lâu dài hoặc sự hòa hợp bền vững.",
-      "work": "Ký kết hợp đồng, thỏa thuận hợp tác rõ ràng hoặc cam kết gắn bó với một dự án dài hạn.",
-      "as_person": "Đó là người giữ chữ tín, coi trọng lời hứa hoặc người có sự gắn kết ràng buộc với bạn.",
-      "message": "Sự trân trọng và giữ trọn lời hứa với chính mình lẫn người khác sẽ tạo nên những gắn kết bền lâu."
-    },
-    {
-      "id": "lenormand-26",
-      "number": 26,
-      "name_en": "Book",
-      "name_vi": "Cuốn Sách",
-      "keywords": [
-        "bí mật",
-        "tri thức",
-        "chưa hé lộ"
-      ],
-      "meaning": "Lá bài gợi mở về những thông tin chưa được tiết lộ, kiến thức chuyên sâu hoặc điều gì đó đang nằm sau bức màn bí ẩn. Nó khuyến khích bạn tiếp tục học hỏi, quan sát kỹ và kiên nhẫn chờ đúng lúc mọi thứ được mở ra.",
-      "love": "Có những tâm tư giấu kín chưa nói thành lời hoặc một khía cạnh mới của đối phương đang dần được khám phá.",
-      "work": "Liên quan đến học tập, nghiên cứu, tài liệu chuyên môn hoặc những kế hoạch còn đang giữ bí mật.",
-      "as_person": "Đó là người kín đáo, ham học hỏi, sâu sắc hoặc người đang giữ một bí mật riêng.",
-      "message": "Không phải trang sách nào cũng cần đọc vội, hãy kiên nhẫn khám phá từng chương khi thời điểm chín muồi."
-    },
-    {
-      "id": "lenormand-27",
-      "number": 27,
-      "name_en": "Letter",
-      "name_vi": "Lá Thư",
-      "keywords": [
-        "thông điệp",
-        "giấy tờ",
-        "liên lạc"
-      ],
-      "meaning": "Lá bài báo hiệu tin nhắn, email, văn bản, giấy tờ hoặc sự trao đổi thông tin trực tiếp bằng chữ viết. Nó nhắc bạn chú ý đến từng chi tiết được truyền đạt và chủ động phản hồi rõ ràng.",
-      "love": "Nhận được tin nhắn, lời bày tỏ hoặc cuộc trò chuyện qua chữ viết giúp kết nối hai người.",
-      "work": "Xử lý hồ sơ, giấy tờ, thư mời, hợp đồng văn bản hoặc nhận thông báo chính thức.",
-      "as_person": "Đó là người giỏi diễn đạt qua câu chữ, giữ liên lạc từ xa hoặc người gửi thông tin đến cho bạn.",
-      "message": "Một lời nhắn chân thành và rõ ràng đôi khi chính là chiếc cầu nối tuyệt vời nhất lúc này."
-    },
-    {
-      "id": "lenormand-28",
-      "number": 28,
-      "name_en": "Man",
-      "name_vi": "Người Đàn Ông",
-      "keywords": [
-        "nhân vật nam",
-        "chủ động",
-        "hiện diện"
-      ],
-      "meaning": "Lá bài này thường đại diện trực tiếp cho chính người hỏi nếu bạn là nam, hoặc chỉ người đàn ông quan trọng nhất trong câu chuyện của bạn. Ý nghĩa cụ thể của nhân vật này sẽ được làm rõ qua những lá bài nằm ngay bên cạnh.",
-      "love": "Đại diện cho người yêu nam, người bạn đang thầm thương hoặc chính bạn trong câu chuyện tình cảm.",
-      "work": "Chỉ đồng nghiệp nam, đối tác nam hoặc vai trò chủ động của bạn trong công việc.",
-      "as_person": "Đó là chính người hỏi nếu là nam, hoặc người đàn ông có vai trò trung tâm trong vấn đề đang xem.",
-      "message": "Hãy quan sát những điều đang vây quanh nhân vật trung tâm này để hiểu rõ vai trò và cảm xúc thật sự."
-    },
-    {
-      "id": "lenormand-29",
-      "number": 29,
-      "name_en": "Woman",
-      "name_vi": "Người Phụ Nữ",
-      "keywords": [
-        "nhân vật nữ",
-        "cảm nhận",
-        "hiện diện"
-      ],
-      "meaning": "Lá bài này thường đại diện trực tiếp cho chính người hỏi nếu bạn là nữ, hoặc chỉ người phụ nữ đóng vai trò trung tâm trong câu chuyện. Tính cách và hoàn cảnh của nhân vật này sẽ hiện lên rõ nét qua các lá bài đi kèm.",
-      "love": "Đại diện cho người yêu nữ, người thương hoặc chính bạn trong mối quan hệ đang quan tâm.",
-      "work": "Chỉ đồng nghiệp nữ, đối tác nữ hoặc vị trí của chính bạn trong môi trường làm việc.",
-      "as_person": "Đó là chính người hỏi nếu là nữ, hoặc người phụ nữ có ảnh hưởng trực tiếp đến câu chuyện.",
-      "message": "Hãy lắng nghe cảm nhận bên trong nhân vật trung tâm này và nhìn xem những lá bên cạnh đang nâng đỡ điều gì."
-    },
-    {
-      "id": "lenormand-30",
-      "number": 30,
-      "name_en": "Lily",
-      "name_vi": "Hoa Huệ",
-      "keywords": [
-        "bình yên",
-        "chín chắn",
-        "hài hòa"
-      ],
-      "meaning": "Lá bài mang đến cảm giác thanh thản, sự trưởng thành, kinh nghiệm sống và vẻ đẹp điềm đạm theo thời gian. Nó nhắc bạn giữ sự bình tĩnh, bao dung và tận hưởng sự tĩnh tại sau những giai đoạn vội vã.",
-      "love": "Tình cảm chín chắn, sâu lắng, bao dung và mang lại cảm giác bình yên, tôn trọng lẫn nhau.",
-      "work": "Sự ổn định lâu năm, kinh nghiệm dày dạn hoặc nhận được sự hỗ trợ từ người lớn tuổi, tiền bối.",
-      "as_person": "Đó là người điềm đạm, trưởng thành, từng trải, tử tế hoặc một người lớn tuổi đáng kính.",
-      "message": "Sự bình yên thật sự đến từ một tâm hồn điềm đạm và biết trân trọng những điều giản dị quanh mình."
-    },
-    {
-      "id": "lenormand-31",
-      "number": 31,
-      "name_en": "Sun",
-      "name_vi": "Mặt Trời",
-      "keywords": [
-        "thành công",
-        "rạng rỡ",
-        "năng lượng ấm"
-      ],
-      "meaning": "Lá bài tỏa ra nguồn năng lượng tích cực, sự rõ ràng, niềm vui lớn và thành công rực rỡ. Nó chiếu sáng những góc khuất trước đó, mang lại sự tự tin và ấm áp cho toàn bộ trải bài.",
-      "love": "Mối quan hệ tràn đầy niềm vui, sự ấm áp, cởi mở và những khoảnh khắc hạnh phúc rõ ràng.",
-      "work": "Thành tựu nổi bật, kết quả mỹ mãn, sự công nhận xứng đáng và nguồn năng lượng làm việc dồi dào.",
-      "as_person": "Đó là người rạng rỡ, ấm áp, tự tin, hào phóng và luôn lan tỏa năng lượng tích cực.",
-      "message": "Hãy mở lòng đón nhận ánh nắng ấm áp này, vì những nỗ lực chân thành của bạn đang tỏa sáng."
-    },
-    {
-      "id": "lenormand-32",
-      "number": 32,
-      "name_en": "Moon",
-      "name_vi": "Mặt Trăng",
-      "keywords": [
-        "trực giác",
-        "cảm xúc",
-        "sự ghi nhận"
-      ],
-      "meaning": "Lá bài gắn liền với chiều sâu cảm xúc, trực giác nhạy bén, sự lãng mạn và sức hút tự nhiên trong mắt người khác. Nó nhắc bạn lắng nghe những rung động tinh tế bên trong mình và tin vào cảm nhận nội tâm.",
-      "love": "Sự thu hút sâu sắc, cảm xúc lãng mạn, nhạy cảm và những kết nối chạm đến tâm hồn.",
-      "work": "Công việc liên quan đến sáng tạo, nghệ thuật, hình ảnh cá nhân hoặc nhận được sự yêu mến từ công chúng.",
-      "as_person": "Đó là người tinh tế, giàu cảm xúc, có trực giác tốt, mơ mộng hoặc có sức hút riêng.",
-      "message": "Hãy dịu dàng lắng nghe tiếng nói của trực giác, vì trái tim bạn luôn biết điều gì thật sự chạm đến mình."
-    },
-    {
-      "id": "lenormand-33",
-      "number": 33,
-      "name_en": "Key",
-      "name_vi": "Chìa Khóa",
-      "keywords": [
-        "giải pháp",
-        "mở khóa",
-        "quan trọng"
-      ],
-      "meaning": "Lá bài báo hiệu lời giải đáp, cơ hội mở ra cánh cửa mới hoặc một yếu tố then chốt giúp bạn tháo gỡ vấn đề. Nó khẳng định rằng bạn đang nắm giữ khả năng tự mở lối cho hành trình của mình.",
-      "love": "Tìm thấy cách tháo gỡ hiểu lầm, mở lòng đón nhận nhau hoặc bước sang trang mới ý nghĩa.",
-      "work": "Tìm ra giải pháp hiệu quả, nắm bắt đúng mấu chốt vấn đề hoặc mở ra cánh cửa cơ hội quan trọng.",
-      "as_person": "Đó là người đáng tin cậy, giải quyết vấn đề giỏi hoặc người giữ vai trò then chốt giúp bạn.",
-      "message": "Chiếc chìa khóa luôn nằm trong tay bạn, chỉ cần một chút bình tĩnh là bạn sẽ mở được cánh cửa phù hợp."
-    },
-    {
-      "id": "lenormand-34",
-      "number": 34,
-      "name_en": "Fish",
-      "name_vi": "Con Cá",
-      "keywords": [
-        "dồi dào",
-        "tài chính",
-        "dòng chảy"
-      ],
-      "meaning": "Lá bài tượng trưng cho sự sung túc, dòng chảy tài chính, sự tự do và những giá trị sinh sôi nảy nở. Nó nhắc bạn giữ cho nguồn lực và tâm thế của mình luôn lưu thông linh hoạt, cởi mở.",
-      "love": "Cảm xúc dồi dào, sâu lắng, phóng khoáng và mang lại cảm giác thoải mái, tự do cho cả hai.",
-      "work": "Thuận lợi về tiền bạc, kinh doanh, nguồn thu nhập mở rộng hoặc công việc tự do, độc lập.",
-      "as_person": "Đó là người phóng khoáng, độc lập, giỏi xoay xở tài chính hoặc có tâm hồn tự do.",
-      "message": "Khi bạn giữ cho lòng mình cởi mở và biết trân trọng giá trị bản thân, sự đủ đầy sẽ tự nhiên tìm đến."
-    },
-    {
-      "id": "lenormand-35",
-      "number": 35,
-      "name_en": "Anchor",
-      "name_vi": "Mỏ Neo",
-      "keywords": [
-        "vững chắc",
-        "bền bỉ",
-        "ổn định"
-      ],
-      "meaning": "Lá bài mang đến cảm giác an tâm, sự kiên định, bến đỗ bình yên và khả năng đứng vững trước sóng gió. Nó khuyến khích bạn bám rễ vào những giá trị cốt lõi và kiên trì theo đuổi mục tiêu dài hạn.",
-      "love": "Mối quan hệ bền chặt, thủy chung, mang lại cảm giác bình yên và là điểm tựa vững vàng.",
-      "work": "Công việc ổn định lâu dài, sự kiên trì mang lại kết quả chắc chắn và vị thế vững vàng.",
-      "as_person": "Đó là người đáng tin cậy, kiên định, bình tĩnh và luôn là chỗ dựa vững chãi cho người khác.",
-      "message": "Giữa những biến động của cuộc sống, sự kiên định và bình tâm bên trong chính là bến đỗ an toàn nhất của bạn."
-    },
-    {
-      "id": "lenormand-36",
-      "number": 36,
-      "name_en": "Cross",
-      "name_vi": "Thánh Giá",
-      "keywords": [
-        "bài học",
-        "trách nhiệm",
-        "niềm tin"
-      ],
-      "meaning": "Lá bài nhắc về một thử thách mang tính định mệnh, trách nhiệm quan trọng hoặc một bài học sâu sắc giúp tâm hồn bạn trưởng thành. Dù cảm giác ban đầu có phần nặng lòng, nhưng đi qua giai đoạn này bạn sẽ thấy mình vững vàng và thấu suốt hơn.",
-      "love": "Mối quan hệ trải qua thử thách để hiểu rõ giá trị của sự bao dung, trách nhiệm và lòng tin.",
-      "work": "Gánh vác trách nhiệm lớn, thử thách đòi hỏi sự bền lòng hoặc một bước ngoặt mang nhiều suy ngẫm.",
-      "as_person": "Đó là người sâu sắc, giàu đức hy sinh, sống có niềm tin hoặc đang mang nhiều trọng trách.",
-      "message": "Mỗi thử thách đi qua đều để lại cho bạn một bài học quý giá, hãy dịu dàng với chính mình trên chặng đường này."
-    }
-  ]
+ "deck": "lenormand",
+ "name_vi": "Lenormand",
+ "count": 36,
+ "cards": [
+  {
+   "id": "lenormand-01",
+   "number": 1,
+   "name_en": "Rider",
+   "name_vi": "Kỵ Sĩ",
+   "keywords": [
+    "tin tức",
+    "chuyển động",
+    "sự xuất hiện"
+   ],
+   "meaning": "Lá bài mang theo thông tin mới, lời nhắn hoặc một luồng chuyển động nhanh đang tiến đến gần bạn. Đây là tín hiệu cho thấy mọi thứ bắt đầu dịch chuyển sau khoảng thời gian đứng yên.",
+   "love": "Có thể xuất hiện một tin nhắn bất ngờ, một cuộc hẹn hoặc người mới mang đến năng lượng tươi vui cho chuyện tình cảm.",
+   "work": "Công việc đón nhận thông báo mới, cơ hội trao đổi nhanh hoặc bước khởi động cần sự nhanh nhạy.",
+   "as_person": "Đó là người năng động, thẳng thắn, thích dịch chuyển và thường mang tin tức đến cho bạn.",
+   "message": "Một làn gió mới đang gõ cửa, hãy giữ tâm thế cởi mở để đón nhận những điều sắp tới.",
+   "playing": "9 Cơ (9♥)",
+   "tone": "Tích cực",
+   "timing": "Rất nhanh (1–3 ngày, trong tuần này, sắp tới ngay)",
+   "kw_full": [
+    "Tin tức",
+    "thông điệp",
+    "người đưa tin",
+    "khách đến thăm",
+    "tốc độ",
+    "sự di chuyển",
+    "khởi đầu mới",
+    "cơ hội đang tới",
+    "phương tiện đi lại",
+    "chàng trai trẻ năng động"
+   ],
+   "overview": "Lá Kỵ Sĩ đại diện cho năng lượng chuyển động nhanh, tin tức sắp gõ cửa và những bước tiến chủ động. Khi lá bài này xuất hiện, sự trì trệ chấm dứt; một thông báo, cuộc gọi, email, bưu kiện hoặc một vị khách sẽ sớm xuất hiện mang theo thông tin quan trọng.",
+   "ctx": {
+    "Tình cảm": "Tin nhắn hoặc cuộc hẹn bất ngờ từ người thương; một người mới trẻ trung, nhiệt huyết bước vào đời sống tình cảm; mối quan hệ tiến triển nhanh chóng.",
+    "Công việc": "Nhận được phản hồi phỏng vấn, thư mời làm việc, dự án mới khởi động; công việc đòi hỏi di chuyển, giao tiếp hoặc xử lý tốc độ cao.",
+    "Tài chính": "Tiền đang trên đường về (chuyển khoản, thanh toán hóa đơn, tin vui tài chính); chi tiêu liên quan đến xe cộ, đi lại.",
+    "Sức khỏe": "Cơ thể tràn đầy năng lượng, phục hồi nhanh; chú ý vùng chân, khớp gối, mắt cá chân hoặc chấn thương nhẹ do vận động nhanh.",
+    "Con người": "Thanh niên trẻ tuổi (nam hoặc nữ cá tính mạnh), người giao hàng, nhân viên kinh doanh, người thích thể thao, năng động, bộc trực."
+   }
+  },
+  {
+   "id": "lenormand-02",
+   "number": 2,
+   "name_en": "Clover",
+   "name_vi": "Cỏ Bốn Lá",
+   "keywords": [
+    "may mắn nhỏ",
+    "cơ hội ngắn",
+    "lạc quan"
+   ],
+   "meaning": "Lá bài báo hiệu những niềm vui nhẹ nhàng, sự thuận lợi bất ngờ hoặc một cơ hội nhỏ nhưng đáng quý. Giá trị của lá này nằm ở sự nhanh chóng và nhẹ nhõm, nhắc bạn trân trọng những điều đẹp đẽ quanh mình.",
+   "love": "Chuyện tình cảm có những khoảnh khắc ngọt ngào, dễ thương và bớt đi sự nặng nề.",
+   "work": "Một thuận lợi nhỏ, sự suôn sẻ bất ngờ hoặc cơ hội ngắn hạn giúp bạn giải quyết việc nhẹ nhàng hơn.",
+   "as_person": "Đó là người vui vẻ, lạc quan, mang lại cảm giác nhẹ nhàng và dễ chịu mỗi khi ở gần.",
+   "message": "Đôi khi hạnh phúc nằm ở những điều nhỏ bé vừa vặn ngay trước mắt, hãy mỉm cười đón nhận nhé.",
+   "playing": "6 Rô (6♦)",
+   "tone": "Tích cực",
+   "timing": "Rất ngắn hạn (trong vòng 2–4 ngày, khoảnh khắc chớp nhoáng)",
+   "kw_full": [
+    "May mắn nhỏ",
+    "cơ hội bất ngờ",
+    "niềm vui ngắn hạn",
+    "sự nhẹ nhõm",
+    "hy vọng",
+    "rủi ro có lợi",
+    "sự trùng hợp tốt đẹp",
+    "lạc quan"
+   ],
+   "overview": "Cỏ Bốn Lá tượng trưng cho vận may bất ngờ, những niềm vui nhỏ nhưng kịp thời và sự giải tỏa áp lực. Tuy nhiên, đây là vận may mang tính tức thời, chớp nhoáng chứ không phải nền tảng dài hạn — bạn cần nhanh tay nắm bắt ngay khi nó xuất hiện.",
+   "ctx": {
+    "Tình cảm": "Cuộc gặp gỡ tình cờ đầy thú vị, khoảnh khắc lãng mạn bất ngờ, sự hòa giải nhẹ nhàng sau hiểu lầm nhỏ.",
+    "Công việc": "May mắn vượt qua thử thách phút chót, cơ hội nhỏ nhưng mở ra hướng đi tốt, không khí làm việc thoải mái.",
+    "Tài chính": "Khoản tiền bất ngờ (trúng thưởng nhỏ, được hoàn tiền, quà tặng tiền mặt), cơ hội đầu tư ngắn hạn sinh lời.",
+    "Sức khỏe": "Tình trạng sức khỏe cải thiện nhanh, tinh thần lạc quan, dùng thảo dược hoặc phương pháp nhẹ nhàng mang lại hiệu quả.",
+    "Con người": "Người vui vẻ, lạc quan, hay gặp may, dễ tính, không đặt nặng áp lực."
+   }
+  },
+  {
+   "id": "lenormand-03",
+   "number": 3,
+   "name_en": "Ship",
+   "name_vi": "Con Tàu",
+   "keywords": [
+    "hành trình",
+    "xa xôi",
+    "khám phá"
+   ],
+   "meaning": "Lá bài gợi mở về những chuyến đi, sự dịch chuyển sang môi trường mới hoặc hành trình mở rộng tầm nhìn. Nó cũng mang sắc thái của sự chờ đợi và khao khát vươn ra ngoài những giới hạn quen thuộc.",
+   "love": "Mối quan hệ có thể gắn với khoảng cách địa lý, những chuyến đi chung hoặc mong muốn khám phá sâu hơn về nhau.",
+   "work": "Công việc liên quan đến đi lại, đối tác xa, thương mại hoặc một dự án mở rộng hướng đi mới.",
+   "as_person": "Đó là người thích xê dịch, độc lập, có tầm nhìn rộng hoặc đến từ nơi xa.",
+   "message": "Mỗi hành trình đều mang lại cho bạn thêm góc nhìn mới, hãy vững vàng bước ra vùng trời rộng hơn.",
+   "playing": "10 Bích (10♠)",
+   "tone": "Tích cực",
+   "timing": "Trung hạn đến dài hạn (khoảng 3 tháng, một mùa hoặc hành trình dài)",
+   "kw_full": [
+    "Du lịch",
+    "di chuyển xa",
+    "xuất ngoại",
+    "thương mại",
+    "giao thương",
+    "khát vọng",
+    "sự rời đi",
+    "thay đổi môi trường",
+    "khoảng cách địa lý"
+   ],
+   "overview": "Con Tàu biểu trưng cho những hành trình dài cả về địa lý lẫn tâm hồn. Nó đại diện cho sự rời bỏ vùng an toàn để khám phá chân trời mới, các hoạt động xuất nhập khẩu, kinh doanh quy mô rộng hoặc khoảng cách xa cách giữa hai người.",
+   "ctx": {
+    "Tình cảm": "Yêu xa; cùng người yêu đi du lịch; một mối quan hệ đang tiến bước sang giai đoạn mới hoặc một người đang dần rời xa.",
+    "Công việc": "Công tác xa, làm việc với đối tác nước ngoài, mở rộng thị trường, chuyển công tác hoặc khởi đầu hành trình sự nghiệp mới.",
+    "Tài chính": "Lợi nhuận từ giao thương, buôn bán đường dài, xuất nhập khẩu, đầu tư quốc tế; chi phí cho du lịch và phương tiện.",
+    "Sức khỏe": "Cần nghỉ dưỡng, đi biển hoặc thay đổi môi trường sống để hồi phục; chú ý say tàu xe hoặc hệ tuần hoàn dịch cơ thể.",
+    "Con người": "Người nước ngoài, người hay đi công tác/du lịch, thương nhân, người có tầm nhìn xa và thích tự do."
+   }
+  },
+  {
+   "id": "lenormand-04",
+   "number": 4,
+   "name_en": "House",
+   "name_vi": "Ngôi Nhà",
+   "keywords": [
+    "nền tảng",
+    "an toàn",
+    "gia đình"
+   ],
+   "meaning": "Lá bài tượng trưng cho sự ổn định, không gian riêng tư và cảm giác được che chở, thuộc về. Nó nhắc bạn chú trọng đến gốc rễ, sự bình yên nội tâm và những gì tạo nên điểm tựa vững chắc.",
+   "love": "Chuyện tình cảm hướng tới sự gắn bó lâu dài, ấm áp và cảm giác an tâm khi ở bên nhau.",
+   "work": "Công việc có tính ổn định, gắn với gia đình, bất động sản hoặc việc xây dựng nền móng bền vững.",
+   "as_person": "Đó là người chân thành, có trách nhiệm, coi trọng gia đình và mang lại cảm giác an toàn cho bạn.",
+   "message": "Hãy dành thời gian vun đắp cho không gian bình yên của riêng bạn, vì đó là nơi bạn trở về sau mọi bộn bề.",
+   "playing": "K Cơ (K♥)",
+   "tone": "Tích cực",
+   "timing": "Ổn định, lâu dài (tính theo tháng hoặc năm)",
+   "kw_full": [
+    "Gia đình",
+    "tổ ấm",
+    "bất động sản",
+    "sự an toàn",
+    "ổn định",
+    "nền tảng vững chắc",
+    "truyền thống",
+    "đời sống riêng tư",
+    "nội bộ"
+   ],
+   "overview": "Ngôi Nhà là biểu tượng của sự bình yên, che chở, gia đình và nền tảng vững chắc. Trong trải bài, lá bài này hướng sự chú ý vào không gian sống, tài sản nhà đất, các thành viên trong gia đình hoặc cảm giác thuộc về một nơi chốn an toàn.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ nghiêm túc hướng tới hôn nhân, xây dựng tổ ấm, sống chung một nhà, sự gắn kết gia đình bền chặt.",
+    "Công việc": "Làm việc tại nhà (WFH), kinh doanh gia đình, lĩnh vực bất động sản/xây dựng/nội thất, môi trường làm việc thân thiện như gia đình.",
+    "Tài chính": "Đầu tư bất động sản, mua bán nhà đất, chi tiêu cho gia đình, nền tảng tài chính an toàn và tích lũy bền vững.",
+    "Sức khỏe": "Nghỉ ngơi dưỡng bệnh tại nhà, sức khỏe ổn định, chú ý các vấn đề mang tính di truyền gia đình.",
+    "Con người": "Người chủ gia đình, người sống nội tâm, truyền thống, đáng tin cậy, môi giới bất động sản hoặc người thân trong nhà."
+   }
+  },
+  {
+   "id": "lenormand-05",
+   "number": 5,
+   "name_en": "Tree",
+   "name_vi": "Cái Cây",
+   "keywords": [
+    "tăng trưởng",
+    "sức khỏe",
+    "bền bỉ"
+   ],
+   "meaning": "Lá bài nói về sự phát triển chậm rãi nhưng vững vàng theo thời gian, cũng như sức sống và sức khỏe của bạn. Nó nhắc rằng mọi sự lớn lên đều cần rễ bám sâu và nhịp điệu tự nhiên.",
+   "love": "Mối quan hệ phát triển dần theo năm tháng, sâu sắc và cần sự kiên nhẫn nuôi dưỡng mỗi ngày.",
+   "work": "Công việc tiến triển từ từ nhưng chắc chắn, phù hợp với những mục tiêu dài hạn và sức bền.",
+   "as_person": "Đó là người điềm đạm, kiên nhẫn, gắn bó lâu dài và có sức chịu đựng tốt.",
+   "message": "Cứ kiên trì chăm sóc gốc rễ của mình từng ngày, rồi bạn sẽ thấy mình lớn lên vững vàng lúc nào không hay.",
+   "playing": "7 Cơ (7♥)",
+   "tone": "Tích cực",
+   "timing": "Rất chậm rãi, bền bỉ (từ 9 tháng đến 1 năm hoặc nhiều năm)",
+   "kw_full": [
+    "Sức khỏe",
+    "sự trưởng thành",
+    "bền vững",
+    "cội nguồn",
+    "tổ tiên",
+    "kiên nhẫn",
+    "tâm linh",
+    "sự chữa lành",
+    "phát triển tự nhiên"
+   ],
+   "overview": "Cây Cổ Thụ đại diện cho sức sống bền bỉ, sự phát triển chậm mà chắc và kết nối sâu sắc với cội nguồn. Trong mọi trải bài, Cây Cổ Thụ luôn nhắc ta kiểm tra yếu tố sức khỏe thể chất lẫn tinh thần, đồng thời khuyên giữ sự kiên nhẫn vì mọi thứ cần thời gian bén rễ.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ sâu sắc, gắn bó lâu dài qua nhiều năm, tình cảm trưởng thành, đôi khi mang tính duyên nợ tiền kiếp.",
+    "Công việc": "Sự nghiệp ổn định lâu dài, phát triển chậm nhưng vững chắc; ngành y tế, môi trường, nông lâm nghiệp, giáo dục.",
+    "Tài chính": "Tích lũy dài hạn, đầu tư bền vững (như trồng cây lâu năm), tài chính tăng trưởng đều đặn theo thời gian.",
+    "Sức khỏe": "Lá bài đại diện trực tiếp cho SỨC KHỎE. Đứng cạnh lá tốt là sức khỏe dồi dào; đứng cạnh lá xấu cảnh báo bệnh tật cần điều trị.",
+    "Con người": "Bác sĩ, chuyên gia chữa lành, người trưởng thành điềm đạm, người lớn tuổi trong dòng họ, người kiên nhẫn."
+   }
+  },
+  {
+   "id": "lenormand-06",
+   "number": 6,
+   "name_en": "Clouds",
+   "name_vi": "Mây",
+   "keywords": [
+    "mơ hồ",
+    "bối rối",
+    "tạm thời"
+   ],
+   "meaning": "Lá bài phản ánh sự thiếu rõ ràng, tâm trạng bối rối hoặc những thông tin chưa đủ sáng tỏ ở hiện tại. Mây chỉ che khuất tầm nhìn trong chốc lát chứ không kéo dài mãi, nên bạn chưa cần vội kết luận.",
+   "love": "Đang có chút hiểu lầm hoặc cảm xúc chưa rõ ràng khiến cả hai cần thêm thời gian để lắng nghe nhau.",
+   "work": "Một vài chi tiết trong công việc còn mập mờ, hãy kiểm tra kỹ trước khi đưa ra quyết định lớn.",
+   "as_person": "Đó là người đôi khi khó đoán, dễ phân vân hoặc đang mang nhiều tâm sự chưa nói rõ.",
+   "message": "Khi bầu trời có mây, hãy chậm lại một nhịp và chờ gió nhẹ đi qua thay vì tự làm mình lo lắng thêm.",
+   "playing": "K Chuồn (K♣)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Tạm thời, ngắn hạn (vài ngày đến vài tuần cho tới khi mây tan)",
+   "kw_full": [
+    "Sự mơ hồ",
+    "bối rối",
+    "nghi ngờ",
+    "thiếu minh bạch",
+    "hiểu lầm",
+    "bất ổn tâm lý",
+    "giấu giếm",
+    "thời tiết xấu",
+    "rắc rối tạm thời"
+   ],
+   "overview": "Đám Mây mang đến sương mù che khuất tầm nhìn, khiến bạn không thấy rõ sự thật hoặc rơi vào trạng thái hoang mang, do dự. Điểm quan trọng khi đọc lá Đám Mây: phía mặt sáng của đám mây (thường bên trái) báo hiệu rắc rối đang tan dần; phía mặt tối (thường bên phải) cảnh báo mây đen đang kéo tới.",
+   "ctx": {
+    "Tình cảm": "Hiểu lầm, nghi kỵ lẫn nhau, tình cảm mập mờ không rõ ràng, cảm xúc thất thường khó đoán.",
+    "Công việc": "Thiếu thông tin rõ ràng, định hướng mù mờ, nội bộ rối ren, không nên ký kết hay quyết định lớn lúc này.",
+    "Tài chính": "Tình hình tài chính thiếu minh bạch, khoản chi phát sinh khó lường, rủi ro do thiếu thông tin.",
+    "Sức khỏe": "Rối loạn lo âu, mất ngủ, suy nghĩ quá nhiều, bệnh về đường hô hấp hoặc phổi, chẩn đoán chưa chính xác.",
+    "Con người": "Người khó đoán, hay thay đổi, thiếu trung thực hoặc đang che giấu điều gì đó; người đàn ông trung niên tóc muối tiêu (K Chuồn)."
+   }
+  },
+  {
+   "id": "lenormand-07",
+   "number": 7,
+   "name_en": "Snake",
+   "name_vi": "Con Rắn",
+   "keywords": [
+    "rắc rối",
+    "khéo léo",
+    "cảnh giác"
+   ],
+   "meaning": "Lá bài cảnh báo về sự phức tạp, những đường vòng không thẳng thắn hoặc một tình huống cần sự tỉnh táo cao. Tuy nhiên, nó cũng gợi ý sự linh hoạt, nhạy bén và khả năng thích nghi khéo léo trước thử thách.",
+   "love": "Có thể tồn tại sự phức tạp, ghen tuông hoặc cảm giác chưa thật sự minh bạch cần được đối diện thẳng thắn.",
+   "work": "Cẩn trọng với những thỏa thuận vòng vo, sự cạnh tranh ngầm hoặc tình huống phát sinh rắc rối ngoài dự kiến.",
+   "as_person": "Đó là người sắc sảo, khéo léo, biết tính toán hoặc người khiến bạn cần giữ thêm chút cảnh giác.",
+   "message": "Sự tỉnh táo và chân thành sẽ giúp bạn đi qua những khúc quanh phức tạp một cách an toàn nhất.",
+   "playing": "Q Chuồn (Q♣)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Chậm chạp, quanh co, kéo dài",
+   "kw_full": [
+    "Sự phản bội",
+    "lừa dối",
+    "đố kỵ",
+    "kẻ thứ ba",
+    "người phụ nữ xảo quyệt",
+    "đường vòng phức tạp",
+    "cám dỗ",
+    "sự khôn ngoan sắc sảo"
+   ],
+   "overview": "Con Rắn là lá bài cảnh báo mạnh mẽ nhất về sự thiếu trung thực, thao túng, đố kỵ và những rắc rối quanh co. Nó thường đại diện cho một đối thủ ngầm, người thứ ba chen vào mối quan hệ, hoặc một tình huống buộc bạn phải đi đường vòng mới giải quyết được. Ở khía cạnh trung tính, Rắn cũng chỉ sự sắc sảo, quyến rũ hoặc y học.",
+   "ctx": {
+    "Tình cảm": "Người thứ ba xuất hiện, sự ngoại tình, ghen tuông, cám dỗ thể xác hoặc đối phương đang che giấu sự thật.",
+    "Công việc": "Đồng nghiệp chơi xấu sau lưng, cạnh tranh không lành mạnh, hợp đồng có bẫy ngầm, dự án gặp trục trặc phức tạp.",
+    "Tài chính": "Bị lừa đảo tiền bạc, đầu tư rủi ro cao, thất thoát do tin nhầm người.",
+    "Sức khỏe": "Bệnh về đường tiêu hóa, ruột, ngộ độc, ký sinh trùng hoặc biến chứng phức tạp; đôi khi chỉ bác sĩ phẫu thuật.",
+    "Con người": "Người phụ nữ sắc sảo, quyến rũ nhưng toan tính (Q Chuồn); kẻ đố kỵ, hai mặt, người giỏi thao túng tâm lý."
+   }
+  },
+  {
+   "id": "lenormand-08",
+   "number": 8,
+   "name_en": "Coffin",
+   "name_vi": "Quan Tài",
+   "keywords": [
+    "kết thúc",
+    "khép lại",
+    "nghỉ ngơi sâu"
+   ],
+   "meaning": "Lá bài báo hiệu sự khép lại hoàn toàn của một giai đoạn, thói quen hoặc tình huống đã đi đến hồi kết. Khi một cánh cửa đóng lại, bạn có khoảng lặng cần thiết để buông bỏ và chuẩn bị cho sự đổi mới.",
+   "love": "Một chu kỳ cũ hoặc cách yêu thương cũ có thể khép lại để nhường chỗ cho sự thay đổi thật lòng hơn.",
+   "work": "Một dự án, vị trí hoặc giai đoạn công việc kết thúc, mở ra lúc nghỉ ngơi hoặc chuyển hướng mới.",
+   "as_person": "Đó là người sống khép kín, đang trải qua giai đoạn chuyển giao hoặc người mang đến một cái kết rõ ràng.",
+   "message": "Khép lại một điều đã cũ là cách nhẹ nhàng để lòng bạn được nghỉ ngơi và đón nhận điều mới.",
+   "playing": "9 Rô (9♦)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Kết thúc, trì trệ, không xác định hoặc chấm dứt hoàn toàn",
+   "kw_full": [
+    "Sự kết thúc",
+    "chấm dứt",
+    "mất mát",
+    "đau buồn",
+    "kiệt sức",
+    "biến đổi tận gốc",
+    "sự đóng lại để mở ra chu kỳ mới"
+   ],
+   "overview": "Quan Tài biểu thị sự kết thúc dứt khoát của một giai đoạn, một mối quan hệ, một công việc hoặc một thói quen cũ. Dù mang cảm giác nặng nề, buồn bã hay bế tắc ban đầu, Quan Tài tuân theo quy luật tự nhiên: cái cũ phải khép lại hoàn toàn thì cái mới mới có không gian sinh sôi.",
+   "ctx": {
+    "Tình cảm": "Chia tay, chấm dứt một mối quan hệ không còn sức sống, giai đoạn lạnh nhạt hoàn toàn để buông bỏ.",
+    "Công việc": "Nghỉ việc, đóng cửa dự án, chấm dứt hợp đồng, kết thúc một vai trò cũ để chuyển hướng mới.",
+    "Tài chính": "Mất mát tài chính, cạn kiệt nguồn thu cũ, đóng tài khoản hoặc khoản đầu tư thua lỗ phải cắt lỗ.",
+    "Sức khỏe": "Suy nhược cơ thể nghiêm trọng, trầm cảm, mệt mỏi kiệt sức, cần nghỉ ngơi tuyệt đối.",
+    "Con người": "Người đang chán nản, bế tắc, mất năng lượng, hoặc người làm nghề tang lễ/bảo hiểm."
+   }
+  },
+  {
+   "id": "lenormand-09",
+   "number": 9,
+   "name_en": "Bouquet",
+   "name_vi": "Bó Hoa",
+   "keywords": [
+    "món quà",
+    "duyên dáng",
+    "niềm vui"
+   ],
+   "meaning": "Lá bài mang đến sự dễ chịu, lời khen ngợi, món quà tinh thần hoặc một niềm vui ấm áp bất ngờ. Nó gợi nhắc về sự trân trọng, vẻ đẹp và những cử chỉ tử tế làm dịu đi ngày thường.",
+   "love": "Tình cảm thêm phần lãng mạn, ngọt ngào, dễ có sự quan tâm hoặc món quà nhỏ đầy yêu thương.",
+   "work": "Nhận được sự ghi nhận, lời đánh giá tích cực hoặc môi trường làm việc hài hòa, dễ chịu.",
+   "as_person": "Đó là người duyên dáng, tinh tế, hào phóng và thường mang lại niềm vui cho người xung quanh.",
+   "message": "Hãy đón nhận những lời dịu dàng và món quà nhỏ của cuộc sống với một trái tim biết ơn.",
+   "playing": "Q Bích (Q♠)",
+   "tone": "Tích cực",
+   "timing": "Mùa xuân, sớm (vài ngày đến vài tuần)",
+   "kw_full": [
+    "Quà tặng",
+    "lời mời",
+    "niềm vui",
+    "sắc đẹp",
+    "sự trân trọng",
+    "lòng biết ơn",
+    "thành công ngọt ngào",
+    "nghệ thuật",
+    "sự hài lòng"
+   ],
+   "overview": "Bó Hoa là một trong những lá bài mang năng lượng ngọt ngào và đáng yêu nhất bộ bài. Nó tượng trưng cho những món quà, lời khen ngợi, sự công nhận, các buổi gặp gỡ vui vẻ và vẻ đẹp thẩm mỹ. Bó Hoa xuất hiện giúp xoa dịu đáng kể năng lượng của các lá tiêu cực đứng cạnh.",
+   "ctx": {
+    "Tình cảm": "Được tỏ tình, nhận quà lãng mạn, buổi hẹn hò ngọt ngào, tình cảm thăng hoa và được trân trọng.",
+    "Công việc": "Được khen thưởng, thăng tiến nhẹ nhàng, nhận lời mời hợp tác hấp dẫn; ngành thẩm mỹ, thời trang, nghệ thuật, sự kiện.",
+    "Tài chính": "Nhận quà tặng giá trị, tiền thưởng, khoản thu làm bạn hài lòng và vui sướng.",
+    "Sức khỏe": "Sức khỏe tốt, hồi phục nhanh chóng, chăm sóc sắc đẹp và tinh thần thư thái.",
+    "Con người": "Người phụ nữ duyên dáng, tinh tế, có gu thẩm mỹ cao (Q Bích); người hào phóng, lịch thiệp."
+   }
+  },
+  {
+   "id": "lenormand-10",
+   "number": 10,
+   "name_en": "Scythe",
+   "name_vi": "Lưỡi Hái",
+   "keywords": [
+    "cắt đứt",
+    "đột ngột",
+    "quyết đoán"
+   ],
+   "meaning": "Lá bài nói về sự cắt đứt dứt khoát, một thay đổi diễn ra nhanh chóng hoặc thời điểm cần loại bỏ điều không còn phù hợp. Đây là lời nhắc hành động gọn gàng và cẩn trọng để tránh những va chạm không đáng có.",
+   "love": "Cần sự rõ ràng và dứt khoát với những điều làm tổn thương, tránh kéo dài sự mập mờ gây đau lòng.",
+   "work": "Một quyết định cắt giảm, thay đổi kế hoạch đột ngột hoặc xử lý dứt điểm một đầu việc tồn đọng.",
+   "as_person": "Đó là người thẳng thắn, quyết liệt, hành động nhanh hoặc người đưa ra bước ngoặt bất ngờ.",
+   "message": "Dứt khoát buông bỏ điều không còn nâng đỡ bạn đôi khi là cách dịu dàng nhất để tự giải thoát.",
+   "playing": "J Rô (J♦)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Bất ngờ, đột ngột, ngay lập tức (trong tích tắc)",
+   "kw_full": [
+    "Cắt đứt đột ngột",
+    "quyết định dứt khoát",
+    "nguy hiểm",
+    "tai nạn nhỏ",
+    "thu hoạch",
+    "phẫu thuật",
+    "sự chia cắt nhanh chóng"
+   ],
+   "overview": "Lưỡi Hái đại diện cho những sự kiện xảy ra bất ngờ, sắc bén và dứt khoát như một nhát cắt. Hãy chú ý hướng mũi nhọn của Lưỡi Hái trên lá bài: lá nằm phía mũi nhọn chỉ thứ bị cắt đứt hoặc chịu tổn thương đột ngột; lá nằm phía cán cầm chỉ nguyên nhân dẫn đến hành động cắt bỏ.",
+   "ctx": {
+    "Tình cảm": "Chia tay đột ngột, cắt đứt liên lạc ngay lập tức, lời nói làm tổn thương sâu sắc.",
+    "Công việc": "Sa thải bất ngờ, nghỉ việc ngang, hủy bỏ dự án tức thì, hoặc thu hoạch thành quả sau mùa vụ.",
+    "Tài chính": "Khoản chi đột xuất lớn, cắt giảm ngân sách, chốt lời hoặc cắt lỗ ngay lập tức.",
+    "Sức khỏe": "Phẫu thuật, nhổ răng, vết cắt/chấn thương sắc nhọn, tai nạn bất ngờ cần cẩn trọng.",
+    "Con người": "Người quyết đoán, nóng nảy, hành động nhanh gọn không khoan nhượng; bác sĩ phẫu thuật."
+   }
+  },
+  {
+   "id": "lenormand-11",
+   "number": 11,
+   "name_en": "Whip",
+   "name_vi": "Roi",
+   "keywords": [
+    "tranh luận",
+    "lặp lại",
+    "năng lượng mạnh"
+   ],
+   "meaning": "Lá bài gợi lên những cuộc trao đổi gay gắt, sự căng thẳng hoặc một vòng lặp suy nghĩ, thói quen đang tái diễn. Nó nhắc bạn hạ nhiệt cảm xúc và chủ động phá vỡ những vòng lặp khiến mình mệt mỏi.",
+   "love": "Dễ xảy ra lời qua tiếng lại hoặc căng thẳng nếu cả hai nói chuyện lúc cảm xúc đang dâng cao.",
+   "work": "Áp lực tiến độ, tranh luận ý kiến hoặc khối lượng việc đòi hỏi nhiều sức lực và sự tập trung.",
+   "as_person": "Đó là người mạnh mẽ, thẳng tính, hay tranh luận hoặc có nguồn năng lượng sôi nổi, đôi khi hơi gắt.",
+   "message": "Khi lời nói trở nên nặng nề, hãy cho mình và người kia một khoảng lặng để dịu lại trước khi tiếp tục.",
+   "playing": "J Chuồn (J♣)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Lặp đi lặp lại, thường xuyên",
+   "kw_full": [
+    "Tranh cãi",
+    "xung đột",
+    "mâu thuẫn",
+    "hành động lặp đi lặp lại",
+    "tập luyện thể thao",
+    "đam mê thể xác",
+    "tự trách bản thân",
+    "áp lực"
+   ],
+   "overview": "Cây Roi (thường đi kèm cây chổi) biểu thị sự ma sát, xung đột, tranh luận gay gắt và những hành động diễn ra lặp đi lặp lại nhiều lần. Bên cạnh mặt tiêu cực là cãi vã và căng thẳng, Cây Roi còn đại diện cho sự rèn luyện thể chất cường độ cao (gym, thể thao) và sức hút tình dục mãnh liệt.",
+   "ctx": {
+    "Tình cảm": "Cãi vã liên miên, bất đồng quan điểm gay gắt, hoặc sự cuốn hút thể xác/đam mê cuồng nhiệt.",
+    "Công việc": "Tranh luận căng thẳng nơi công sở, công việc lặp đi lặp lại nhàm chán, áp lực kỷ luật cao.",
+    "Tài chính": "Tranh chấp tiền bạc, chi tiêu lặp đi lặp lại gây hao hụt, áp lực nợ nần.",
+    "Sức khỏe": "Đau nhức cơ bắp, viêm nhiễm, bệnh tái phát nhiều lần, tập thể dục quá sức, căng thẳng thần kinh.",
+    "Con người": "Người nóng tính, hay tranh luận, huấn luyện viên thể hình, vận động viên, người khắt khe."
+   }
+  },
+  {
+   "id": "lenormand-12",
+   "number": 12,
+   "name_en": "Birds",
+   "name_vi": "Đôi Chim",
+   "keywords": [
+    "trò chuyện",
+    "tin đồn",
+    "kết nối"
+   ],
+   "meaning": "Lá bài gắn với giao tiếp, những cuộc trò chuyện rôm rả, tin tức truyền tai hoặc sự bồn chồn nho nhỏ. Nó khuyến khích bạn lắng nghe kỹ và giữ sự rõ ràng để lời nói mang lại sự kết nối thay vì xôn xao.",
+   "love": "Có nhiều cuộc trò chuyện, nhắn tin hoặc trao đổi qua lại giúp hai người hiểu nhau hơn hoặc làm rõ chuyện cũ.",
+   "work": "Họp hành, trao đổi thông tin liên tục, thương lượng hoặc làm việc nhóm sôi nổi.",
+   "as_person": "Đó là người hoạt ngôn, cởi mở, thích trò chuyện hoặc hai người thân thiết gắn bó với nhau.",
+   "message": "Một cuộc trò chuyện chân thành đúng lúc có thể gỡ rối nhiều điều mà im lặng không làm được.",
+   "playing": "7 Rô (7♦)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "Nhanh, trong ngày, ngắn hạn",
+   "kw_full": [
+    "Trò chuyện",
+    "giao tiếp",
+    "gọi điện",
+    "tin đồn",
+    "sự lo lắng bồn chồn",
+    "cặp đôi",
+    "mạng xã hội",
+    "họp hành",
+    "thảo luận"
+   ],
+   "overview": "Đàn Chim đại diện cho mọi hình thức giao tiếp bằng lời nói: gọi điện, nhắn tin, trò chuyện, phỏng vấn, họp hành và cả những lời đồn đại. Ngoài ra, hình ảnh đôi chim còn mang ý nghĩa về một cặp đôi hoặc sự bồn chồn, lo âu nhẹ.",
+   "ctx": {
+    "Tình cảm": "Những cuộc trò chuyện thâu đêm, tán tỉnh qua tin nhắn, hẹn hò đôi lứa, hoặc bị tác động bởi lời bàn tán xung quanh.",
+    "Công việc": "Họp nhóm, phỏng vấn, đàm phán trực tiếp, làm việc nhóm, truyền thông, tổng đài, giảng dạy.",
+    "Tài chính": "Thương lượng giá cả, bàn bạc kế hoạch tài chính, hai nguồn thu nhập nhỏ.",
+    "Sức khỏe": "Căng thẳng thần kinh nhẹ, bồn chồn mất ngủ, vấn đề về cổ họng hoặc dây thanh quản.",
+    "Con người": "Người hoạt ngôn, hay chia sẻ, người đưa tin đồn, một cặp đôi hoặc hai người đồng hành."
+   }
+  },
+  {
+   "id": "lenormand-13",
+   "number": 13,
+   "name_en": "Child",
+   "name_vi": "Đứa Trẻ",
+   "keywords": [
+    "khởi đầu nhỏ",
+    "ngây thơ",
+    "mới mẻ"
+   ],
+   "meaning": "Lá bài tượng trưng cho sự khởi đầu còn non trẻ, tinh thần tò mò, giản dị hoặc một điều gì đó nhỏ bé mới chớm nở. Nó nhắc bạn giữ sự hồn nhiên nhưng cũng đừng quên chăm chút từng bước nhỏ để mọi thứ lớn dần.",
+   "love": "Mối quan hệ mang nét tươi mới, nhẹ nhàng, hồn nhiên hoặc cần được chăm sóc như một mầm non.",
+   "work": "Một dự án nhỏ, bước khởi đầu mới hoặc cơ hội học hỏi từ con số không với tinh thần cởi mở.",
+   "as_person": "Đó là người trẻ trung, hồn nhiên, thẳng thắn hoặc một em nhỏ, đứa trẻ trong gia đình.",
+   "message": "Hãy cho những khởi đầu nhỏ bé của mình thêm thời gian và sự dịu dàng để lớn lên thật tự nhiên.",
+   "playing": "J Bích (J♠)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "Mới bắt đầu, giai đoạn sơ khai",
+   "kw_full": [
+    "Trẻ em",
+    "sự khởi đầu mới",
+    "ngây thơ",
+    "nhỏ bé",
+    "non nớt",
+    "sự tò mò",
+    "vui tươi",
+    "thiếu kinh nghiệm",
+    "mang thai/sinh nở"
+   ],
+   "overview": "Đứa Trẻ tượng trưng cho sự khởi đầu hoàn toàn mới, quy mô nhỏ bé, sự hồn nhiên trong sáng hoặc một đứa trẻ thực sự trong đời sống. Khi lá này xuất hiện, mọi việc mới chỉ ở vạch xuất phát và cần được nuôi dưỡng, bảo vệ.",
+   "ctx": {
+    "Tình cảm": "Tình yêu mới chớm nở đầy trong sáng, hẹn hò giai đoạn đầu, hoặc tin vui có con.",
+    "Công việc": "Dự án mới khởi động, công việc mới bắt đầu từ vị trí thực tập/nhân viên mới, ý tưởng mới mẻ.",
+    "Tài chính": "Khoản tiền nhỏ, nguồn thu nhập mới bắt đầu hình thành, chi tiêu cho con cái.",
+    "Sức khỏe": "Mang thai, sinh nở, sức khỏe của trẻ nhỏ, hoặc bắt đầu một chế độ chăm sóc sức khỏe mới.",
+    "Con người": "Trẻ em, người trẻ tuổi ngây thơ, người mới vào nghề, người có tâm hồn trẻ trung vô tư."
+   }
+  },
+  {
+   "id": "lenormand-14",
+   "number": 14,
+   "name_en": "Fox",
+   "name_vi": "Con Cáo",
+   "keywords": [
+    "khôn khéo",
+    "thận trọng",
+    "lợi ích"
+   ],
+   "meaning": "Lá bài nhấn mạnh đến sự nhanh trí, óc quan sát và việc cân nhắc lợi ích thực tế trong từng tình huống. Nó nhắc bạn giữ sự tỉnh táo, đọc kỹ chi tiết và đừng vội tin mọi thứ chỉ qua bề ngoài.",
+   "love": "Cần sự chân thật và rõ ràng hơn, tránh những suy đoán phòng vệ hay tính toán làm xa cách.",
+   "work": "Đòi hỏi sự khéo léo, nắm bắt cơ hội thực tế, kiểm tra kỹ điều khoản và giữ sự tỉnh táo trong hợp tác.",
+   "as_person": "Đó là người thông minh, nhanh nhạy, thực tế hoặc người xử lý mọi việc rất khéo léo.",
+   "message": "Sự khôn khéo và tỉnh táo sẽ bảo vệ bạn, nhưng lòng chân thật mới giữ cho bạn sự an tâm lâu dài.",
+   "playing": "9 Chuồn (9♣)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Lén lút, âm thầm, khó đoán",
+   "kw_full": [
+    "Sự khôn ngoan",
+    "mưu mẹo",
+    "lừa lọc",
+    "công việc/nghề nghiệp",
+    "cảnh giác",
+    "sự tự bảo vệ",
+    "thao túng",
+    "không đáng tin"
+   ],
+   "overview": "Con Cáo mang hai tầng nghĩa cực kỳ quan trọng: Thứ nhất, nó cảnh báo sự gian trá, mưu mô, lừa lọc và khuyên bạn phải cảnh giác cao độ ('đừng tin những gì bề ngoài'). Thứ hai, trong truyền thống Lenormand châu Âu, Con Cáo còn đại diện trực tiếp cho CÔNG VIỆC hằng ngày và kế sinh nhai của bạn.",
+   "ctx": {
+    "Tình cảm": "Đối phương không thành thật, mối quan hệ có sự tính toán vụ lợi, cần thận trọng kiểm tra sự thật.",
+    "Công việc": "Đại diện cho chính công việc/nghề nghiệp của bạn; môi trường cạnh tranh khốc liệt đòi hỏi sự khôn khéo; cẩn thận đồng nghiệp chơi xấu.",
+    "Tài chính": "Gian lận tài chính, lừa đảo tiền bạc, trốn thuế, cần kiểm tra kỹ từng con số hợp đồng.",
+    "Sức khỏe": "Chẩn đoán sai bệnh, triệu chứng đánh lừa, cần đi khám thêm bác sĩ thứ hai để xác minh.",
+    "Con người": "Người thông minh sắc sảo nhưng thực dụng, mưu mô; nhân viên, người làm công ăn lương, thám tử."
+   }
+  },
+  {
+   "id": "lenormand-15",
+   "number": 15,
+   "name_en": "Bear",
+   "name_vi": "Con Gấu",
+   "keywords": [
+    "che chở",
+    "quyền lực",
+    "tài chính"
+   ],
+   "meaning": "Lá bài đại diện cho sức mạnh, sự bảo vệ, vị thế vững vàng hoặc những vấn đề liên quan đến nguồn lực và tài chính. Nó gợi nhắc bạn tìm điểm tựa đáng tin cậy nhưng tránh để sự bảo bọc biến thành kiểm soát.",
+   "love": "Tình cảm mang sắc thái che chở, bao bọc hoặc gắn với sự ổn định, đôi khi cần giữ khoảng thở riêng.",
+   "work": "Liên quan đến quản lý tài chính, cấp trên, người có ảnh hưởng hoặc việc xây dựng vị thế vững chắc.",
+   "as_person": "Đó là người mạnh mẽ, có uy tín, hay che chở hoặc người có vị trí vững vàng trong cuộc sống.",
+   "message": "Bạn có thể dựa vào sức mạnh của mình, và hãy nhớ rằng bảo vệ không có nghĩa là nắm giữ quá chặt.",
+   "playing": "10 Chuồn (10♣)",
+   "tone": "Tích cực",
+   "timing": "Vững chắc, lâu dài",
+   "kw_full": [
+    "Quyền lực",
+    "sức mạnh",
+    "tài chính lớn",
+    "sếp/lãnh đạo",
+    "sự bảo vệ",
+    "người mẹ/người cha uy quyền",
+    "lòng ghen tuông chiếm hữu"
+   ],
+   "overview": "Con Gấu là biểu tượng của quyền lực, sức mạnh tài chính, sự bảo trợ vững chắc và vị thế lãnh đạo. Trong trải bài tiền bạc, Con Gấu đại diện cho nguồn vốn lớn, tài sản tích lũy và người quản lý tài chính. Ở mặt tiêu cực khi đi với lá xấu, Gấu thể hiện sự độc đoán, kiểm soát và ghen tuông.",
+   "ctx": {
+    "Tình cảm": "Người bạn đời mạnh mẽ, che chở tốt nhưng dễ ghen tuông và muốn kiểm soát; tình cảm nồng nhiệt bảo bọc.",
+    "Công việc": "Sếp lớn, giám đốc, nhà đầu tư, người có quyền quyết định; thăng tiến lên vị trí quản lý.",
+    "Tài chính": "Tài chính vững mạnh, nguồn vốn lớn, quản lý ngân sách, tài sản tích lũy, ngân hàng.",
+    "Sức khỏe": "Thể lực cường tráng; chú ý cân nặng, chế độ ăn uống (dễ tăng cân) hoặc gan/dạ dày.",
+    "Con người": "Sếp, lãnh đạo, người mẹ uy quyền, người có thân hình vạm vỡ, người giàu có và quyền thế."
+   }
+  },
+  {
+   "id": "lenormand-16",
+   "number": 16,
+   "name_en": "Stars",
+   "name_vi": "Những Vì Sao",
+   "keywords": [
+    "hy vọng",
+    "định hướng",
+    "cảm hứng"
+   ],
+   "meaning": "Lá bài mang đến ánh sáng của hy vọng, sự rõ ràng trong mục tiêu và những cảm hứng tích cực dẫn đường. Khi lòng bạn hướng về điều tốt đẹp, con đường phía trước sẽ trở nên sáng tỏ và nhiều niềm tin hơn.",
+   "love": "Mối quan hệ có niềm tin, sự đồng cảm và những mong ước đẹp đẽ hướng về tương lai.",
+   "work": "Có định hướng rõ ràng, ý tưởng sáng tạo hoặc cơ hội tỏa sáng đúng với khả năng của bạn.",
+   "as_person": "Đó là người giàu lý tưởng, lạc quan, truyền cảm hứng hoặc người mang đến cho bạn niềm tin.",
+   "message": "Ngay cả trong những ngày tối nhất, ánh sao của hy vọng vẫn luôn ở đó để nhắc bạn không lạc lối.",
+   "playing": "6 Cơ (6♥)",
+   "tone": "Tích cực",
+   "timing": "Ban đêm, tương lai gần, chu kỳ vũ trụ",
+   "kw_full": [
+    "Hy vọng",
+    "ước mơ",
+    "định hướng",
+    "cảm hứng",
+    "sự nổi tiếng",
+    "thành công",
+    "công nghệ/mạng lưới",
+    "tâm linh",
+    "sự sáng tỏ"
+   ],
+   "overview": "Ngôi Sao là ngọn hải đăng dẫn lối trong đêm tối, mang đến hy vọng, nguồn cảm hứng sáng tạo, sự định hướng rõ ràng và khả năng tỏa sáng trước công chúng. Trong thời đại hiện đại, Ngôi Sao còn đại diện cho Internet, mạng lưới kết nối và công nghệ.",
+   "ctx": {
+    "Tình cảm": "Tình yêu lý tưởng, tâm đầu ý hợp như định mệnh, tìm thấy hy vọng mới sau giông bão.",
+    "Công việc": "Được công nhận tài năng, nổi tiếng trong lĩnh vực, công việc liên quan đến nghệ thuật, truyền thông, IT/Internet.",
+    "Tài chính": "Triển vọng tài chính tươi sáng, đầu tư công nghệ, nguồn thu từ danh tiếng hoặc sáng tạo.",
+    "Sức khỏe": "Tinh thần lạc quan, hồi phục tốt, chú ý giấc ngủ ban đêm và hệ thần kinh.",
+    "Con người": "Người nổi tiếng, người truyền cảm hứng, nghệ sĩ, nhà chiêm tinh, người có tầm nhìn xa."
+   }
+  },
+  {
+   "id": "lenormand-17",
+   "number": 17,
+   "name_en": "Stork",
+   "name_vi": "Con Cò",
+   "keywords": [
+    "thay đổi",
+    "chuyển dịch",
+    "cải thiện"
+   ],
+   "meaning": "Lá bài báo hiệu sự thay đổi mang tính nâng cấp, chuyển chỗ ở, đổi nhịp sống hoặc sự chuyển biến tích cực dần lên. Thay vì đứng yên, cuộc sống đang mời bạn đón nhận bước chuyển mình tự nhiên.",
+   "love": "Mối quan hệ có bước chuyển mới, gắn kết hơn hoặc cùng nhau bước sang giai đoạn khác.",
+   "work": "Thay đổi vị trí, môi trường, cách làm hoặc mang lại sự cải thiện đáng kể so với trước.",
+   "as_person": "Đó là người linh hoạt, dễ thích nghi hoặc người mang đến sự thay đổi trong cuộc sống của bạn.",
+   "message": "Mỗi sự thay đổi đều mở ra một nhịp sống mới, hãy đón nhận nó bằng sự nhẹ nhàng và tin tưởng.",
+   "playing": "Q Cơ (Q♥)",
+   "tone": "Tích cực",
+   "timing": "Mùa xuân, giai đoạn chuyển giao (1–3 tháng)",
+   "kw_full": [
+    "Sự thay đổi tích cực",
+    "chuyển dịch",
+    "nâng cấp",
+    "chuyển nhà",
+    "sinh nở/mang thai",
+    "di cư",
+    "sự cải thiện"
+   ],
+   "overview": "Con Cò tượng trưng cho sự chuyển biến, di chuyển và nâng cấp cuộc sống theo hướng tốt đẹp hơn. Giống như loài cò di cư theo mùa, lá bài này báo hiệu một bước ngoặt chuyển giao: đổi nhà, đổi việc, cải thiện mối quan hệ hoặc đón chào một sinh linh mới.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ bước sang trang mới tích cực hơn, tiến tới sống chung, hoặc tin vui mang thai.",
+    "Công việc": "Thăng chức, chuyển sang vị trí/công ty tốt hơn, cải tiến quy trình làm việc.",
+    "Tài chính": "Tình hình tài chính khởi sắc, thay đổi cách quản lý tiền bạc hiệu quả hơn.",
+    "Sức khỏe": "Mang thai, sinh nở; sức khỏe chuyển biến tích cực, hồi phục sau bệnh.",
+    "Con người": "Người phụ nữ dịu dàng, nhân hậu (Q Cơ); người hay di chuyển, người mang lại sự đổi mới."
+   }
+  },
+  {
+   "id": "lenormand-18",
+   "number": 18,
+   "name_en": "Dog",
+   "name_vi": "Con Chó",
+   "keywords": [
+    "trung thành",
+    "bạn bè",
+    "tin cậy"
+   ],
+   "meaning": "Lá bài tượng trưng cho sự thủy chung, tình bạn chân thành, lòng tin cậy và sự đồng hành bền bỉ. Nó nhắc bạn trân trọng những người luôn ở bên nâng đỡ bạn bằng sự tử tế không phô trương.",
+   "love": "Sự gắn bó chân thành, đáng tin cậy, ấm áp và đề cao lòng thủy chung giữa hai người.",
+   "work": "Có đồng đội, cộng sự hoặc người hỗ trợ đáng tin cậy giúp công việc thêm vững vàng.",
+   "as_person": "Đó là người bạn chân thành, trung thành, tử tế và luôn sẵn lòng ở bên khi bạn cần.",
+   "message": "Những người chân thành luôn là món quà quý giá, hãy trân trọng và giữ gìn sự tin cậy lẫn nhau.",
+   "playing": "10 Cơ (10♥)",
+   "tone": "Tích cực",
+   "timing": "Lâu dài, bền bỉ, trung thành",
+   "kw_full": [
+    "Tình bạn",
+    "lòng trung thành",
+    "sự tin cậy",
+    "hỗ trợ",
+    "đồng minh",
+    "người bảo vệ",
+    "thú cưng",
+    "sự gắn bó"
+   ],
+   "overview": "Con Chó là biểu tượng của lòng trung thành tuyệt đối, tình bạn chân thành và sự hỗ trợ đáng tin cậy. Khi Con Chó xuất hiện cạnh lá Đại diện, bạn có những người bạn hoặc đồng minh thực sự đứng về phía mình.",
+   "ctx": {
+    "Tình cảm": "Tình yêu xuất phát từ tình bạn tri kỷ, sự chung thủy, gắn bó bền chặt và đáng tin cậy.",
+    "Công việc": "Đồng nghiệp tốt bụng, đối tác trung thực, làm việc nhóm ăn ý, được bạn bè giới thiệu cơ hội.",
+    "Tài chính": "Nhận được sự hỗ trợ tài chính từ bạn bè, đối tác uy tín.",
+    "Sức khỏe": "Sức khỏe ổn định, có người chăm sóc tận tình; chú ý cổ họng hoặc thú cưng trong nhà.",
+    "Con người": "Bạn thân, tri kỷ, người bảo vệ trung thành, đồng nghiệp đáng tin, bác sĩ/chuyên gia tư vấn tận tâm."
+   }
+  },
+  {
+   "id": "lenormand-19",
+   "number": 19,
+   "name_en": "Tower",
+   "name_vi": "Tòa Tháp",
+   "keywords": [
+    "độc lập",
+    "tổ chức",
+    "ranh giới"
+   ],
+   "meaning": "Lá bài tượng trưng cho các cơ quan, tổ chức lớn, sự độc lập hoặc khoảng cách tạo nên ranh giới bảo vệ. Nó nhắc bạn giữ sự vững vàng, nhìn nhận mọi việc từ góc độ bao quát và tôn trọng không gian riêng.",
+   "love": "Có thể đang có khoảng cách nhất định hoặc mỗi người cần không gian riêng tư để suy ngẫm.",
+   "work": "Liên quan đến công ty lớn, cơ quan nhà nước, quy định hành chính hoặc vị trí làm việc độc lập.",
+   "as_person": "Đó là người điềm tĩnh, tự chủ, giữ ranh giới rõ ràng hoặc có vị trí cao trong tổ chức.",
+   "message": "Giữ cho mình một khoảng lặng và ranh giới vững vàng sẽ giúp bạn nhìn mọi thứ sáng suốt hơn.",
+   "playing": "6 Bích (6♠)",
+   "tone": "Tiêu cực / Thử thách (hoặc Trung tính về tổ chức)",
+   "timing": "Lâu dài, nhiều năm, chậm chạp",
+   "kw_full": [
+    "Cơ quan nhà nước",
+    "tập đoàn lớn",
+    "tòa nhà cao tầng",
+    "sự cô độc",
+    "ranh giới",
+    "quyền lực hành chính",
+    "trường học/bệnh viện",
+    "tầm nhìn cao"
+   ],
+   "overview": "Khác với lá The Tower sụp đổ trong Tarot, Tòa Tháp trong Lenormand đứng vững chãi và đại diện cho các định chế lớn (chính phủ, công ty tập đoàn, ngân hàng, trường đại học, bệnh viện, tòa án) cũng như cảm giác cô độc, tách biệt và ranh giới cá nhân.",
+   "ctx": {
+    "Tình cảm": "Cảm giác cô đơn ngay trong mối quan hệ, xa cách về mặt cảm xúc, người yêu khép kín hoặc ly thân/ly hôn pháp lý.",
+    "Công việc": "Làm việc tại tập đoàn lớn, cơ quan nhà nước, tổ chức hành chính; vị trí cao nhưng cô độc.",
+    "Tài chính": "Ngân hàng, kho bạc, cơ quan thuế, các khoản bảo hiểm hoặc quỹ đầu tư tổ chức.",
+    "Sức khỏe": "Bệnh viện, phòng khám lớn; chú ý cột sống, chiều cao hoặc chứng trầm cảm do cô lập.",
+    "Con người": "Công chức, lãnh đạo cấp cao, người sống khép kín độc lập, người cao lớn."
+   }
+  },
+  {
+   "id": "lenormand-20",
+   "number": 20,
+   "name_en": "Garden",
+   "name_vi": "Khu Vườn",
+   "keywords": [
+    "cộng đồng",
+    "gặp gỡ",
+    "xã giao"
+   ],
+   "meaning": "Lá bài đại diện cho các mối quan hệ xã hội, sự kiện, cuộc gặp gỡ đông người hoặc không gian mở. Nó khuyến khích bạn bước ra ngoài, giao lưu cởi mở và kết nối với cộng đồng xung quanh.",
+   "love": "Dễ có những buổi hẹn hò nơi đông người, gặp gỡ qua bạn bè hoặc công khai mối quan hệ.",
+   "work": "Công việc gắn với sự kiện, truyền thông, khách hàng, mạng lưới quan hệ hoặc làm việc nhóm mở.",
+   "as_person": "Đó là người cởi mở, thân thiện, giao tiếp rộng và thích tham gia các hoạt động tập thể.",
+   "message": "Khi bạn mở lòng bước ra giao lưu với thế giới xung quanh, nhiều cơ hội kết nối ấm áp sẽ tự tìm đến.",
+   "playing": "8 Bích (8♠)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "Thời điểm diễn ra sự kiện, tụ họp",
+   "kw_full": [
+    "Xã hội",
+    "công chúng",
+    "sự kiện",
+    "tiệc tùng",
+    "mạng lưới quan hệ",
+    "khách hàng",
+    "nơi công cộng",
+    "danh tiếng xã hội"
+   ],
+   "overview": "Khu Vườn đại diện cho thế giới bên ngoài, cộng đồng, đám đông, các buổi tiệc tùng, hội thảo và đời sống xã hội. Nếu Ngôi Nhà là không gian riêng tư bên trong, thì Khu Vườn là không gian công cộng rộng mở nơi bạn giao lưu và kết nối với nhiều người.",
+   "ctx": {
+    "Tình cảm": "Gặp gỡ người yêu tại sự kiện/tiệc tùng, công khai mối quan hệ với bạn bè xã hội, hẹn hò nơi đông người.",
+    "Công việc": "Sự kiện, hội nghị, marketing, quan hệ công chúng (PR), tệp khách hàng, làm việc nhóm quy mô lớn.",
+    "Tài chính": "Huy động vốn cộng đồng, doanh thu từ khách hàng đại chúng, chi phí giao际 tiệc tùng.",
+    "Sức khỏe": "Đi dạo công viên, thư giãn ngoài trời, hồi phục nhờ hòa mình với thiên nhiên và cộng đồng.",
+    "Con người": "Người hướng ngoại, người tổ chức sự kiện, đám đông, khách hàng, cộng đồng mạng."
+   }
+  },
+  {
+   "id": "lenormand-21",
+   "number": 21,
+   "name_en": "Mountain",
+   "name_vi": "Ngọn Núi",
+   "keywords": [
+    "trở ngại",
+    "chậm lại",
+    "kiên trì"
+   ],
+   "meaning": "Lá bài chỉ ra một rào cản, sự trì hoãn hoặc thử thách lớn đang nằm chắn ngang phía trước. Ngọn núi không phải để làm bạn bỏ cuộc, mà nhắc bạn tạm dừng, giữ sự kiên nhẫn và tìm đường đi phù hợp hơn.",
+   "love": "Mối quan hệ đang gặp rào cản về hoàn cảnh, khoảng cách hoặc sự im lặng khó tháo gỡ ngay.",
+   "work": "Tiến độ công việc bị chững lại, gặp thủ tục khó khăn hoặc đối thủ cạnh tranh nặng ký.",
+   "as_person": "Đó là người kín tiếng, cứng rắn, khó tiếp cận hoặc đang giữ thái độ phòng vệ cao.",
+   "message": "Trước những ngọn núi cao, sự kiên nhẫn và bền bỉ từng bước một luôn giúp bạn tìm thấy lối đi.",
+   "playing": "8 Chuồn (8♣)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Rất chậm, bị trì hoãn lâu dài",
+   "kw_full": [
+    "Trở ngại lớn",
+    "trì hoãn",
+    "bế tắc",
+    "thử thách nặng nề",
+    "sự lạnh lùng xa cách",
+    "kẻ thù mạnh",
+    "mục tiêu cao khó đạt"
+   ],
+   "overview": "Ngọn Núi là bức tường đá khổng lồ chắn ngang con đường của bạn. Nó biểu thị sự trì hoãn kéo dài, những trở ngại khó vượt qua ngay lập tức và sự lạnh lùng, xa cách. Ngọn Núi khuyên bạn không nên húc đầu vào đá mà cần kiên nhẫn tìm đường vòng hoặc chờ thời cơ.",
+   "ctx": {
+    "Tình cảm": "Sự lạnh nhạt, bức tường ngăn cách giữa hai người, đối phương khép lòng, mối quan hệ dậm chân tại chỗ.",
+    "Công việc": "Dự án bị đình trệ, gặp rào cản lớn từ cấp trên hoặc quy định, tiến độ chậm chạp.",
+    "Tài chính": "Tiền bị kẹt, thanh toán chậm trễ, khó khăn tài chính kéo dài.",
+    "Sức khỏe": "Tắc nghẽn trong cơ thể (sỏi thận, nghẽn mạch, táo bón), bệnh mãn tính khó dứt, vấn đề về xương khớp/đầu.",
+    "Con người": "Người cứng đầu, lạnh lùng, bảo thủ, đối thủ khó nhằn."
+   }
+  },
+  {
+   "id": "lenormand-22",
+   "number": 22,
+   "name_en": "Crossroads",
+   "name_vi": "Ngã Rẽ",
+   "keywords": [
+    "lựa chọn",
+    "quyết định",
+    "nhiều hướng"
+   ],
+   "meaning": "Lá bài đặt bạn đứng trước một ngã ba đường với hai hoặc nhiều lựa chọn khác nhau cần cân nhắc. Đây là lúc bạn nắm quyền chủ động chọn hướng đi phù hợp với giá trị của mình thay vì do dự mãi.",
+   "love": "Cần đưa ra quyết định rõ ràng về hướng đi của mối quan hệ hoặc cân nhắc giữa các lựa chọn tình cảm.",
+   "work": "Có nhiều phương án, lời mời hoặc hướng phát triển khác nhau đòi hỏi bạn chọn lọc kỹ lưỡng.",
+   "as_person": "Đó là người linh hoạt, đa nhiệm nhưng đôi khi hay phân vân trước nhiều ngã rẽ.",
+   "message": "Mỗi ngã rẽ đều mở ra một trải nghiệm riêng, hãy lắng nghe lòng mình để chọn hướng đi khiến bạn an tâm nhất.",
+   "playing": "Q Rô (Q♦)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "Khoảng 2 tuần, hoặc thời điểm phải ra quyết định",
+   "kw_full": [
+    "Sự lựa chọn",
+    "quyết định",
+    "ngã rẽ",
+    "nhiều phương án",
+    "sự do dự",
+    "tự do",
+    "con đường đi",
+    "số 2 (hai hướng)"
+   ],
+   "overview": "Ngã Ba Đường đặt bạn đứng trước một ngã rẽ quan trọng của cuộc đời, nơi bạn buộc phải đưa ra lựa chọn giữa hai hoặc nhiều hướng đi. Lá bài này nhấn mạnh quyền tự do ý chí: tương lai không cố định mà phụ thuộc vào quyết định của chính bạn.",
+   "ctx": {
+    "Tình cảm": "Đứng giữa hai sự lựa chọn (hai người hoặc đi tiếp hay dừng lại), mối quan hệ cần một quyết định rõ ràng.",
+    "Công việc": "Cân nhắc giữa hai lời mời làm việc, đổi hướng nghề nghiệp, đa dạng hóa nguồn thu.",
+    "Tài chính": "Phân bổ nguồn vốn vào nhiều kênh, cân nhắc quyết định đầu tư.",
+    "Sức khỏe": "Lựa chọn phương pháp điều trị; chú ý hệ tuần hoàn máu, mạch máu hoặc đôi chân.",
+    "Con người": "Người hay do dự, người phụ nữ độc lập thích tự do (Q Rô), người đứng trước ngã rẽ."
+   }
+  },
+  {
+   "id": "lenormand-23",
+   "number": 23,
+   "name_en": "Mice",
+   "name_vi": "Lũ Chuột",
+   "keywords": [
+    "hao hụt",
+    "lo âu",
+    "gặm nhấm"
+   ],
+   "meaning": "Lá bài cảnh báo về sự tiêu hao năng lượng, những nỗi lo lắng âm ỉ hoặc sự thất thoát nhỏ diễn ra từng chút một. Nó nhắc bạn chú ý chăm sóc sức khỏe tinh thần và xử lý sớm những rò rỉ trước khi chúng lớn dần.",
+   "love": "Những bất an nhỏ nhặt hoặc sự thiếu tin tưởng âm thầm có thể làm bào mòn cảm xúc nếu không chia sẻ.",
+   "work": "Cẩn thận với chi phí phát sinh lặt vặt, sai sót nhỏ hoặc sự căng thẳng làm giảm hiệu suất.",
+   "as_person": "Đó là người hay lo nghĩ, bồn chồn hoặc đang chịu nhiều áp lực vụn vặt trong cuộc sống.",
+   "message": "Hãy nhẹ nhàng dọn dẹp những lo âu nhỏ nhặt mỗi ngày để tâm trí bạn không bị bào mòn thêm nữa.",
+   "playing": "7 Chuồn (7♣)",
+   "tone": "Tiêu cực / Thử thách",
+   "timing": "Dần dần, từng chút một theo thời gian",
+   "kw_full": [
+    "Hao hụt",
+    "mất mát dần dần",
+    "căng thẳng lo âu",
+    "trộm cắp",
+    "hư hỏng",
+    "sự gặm nhấm",
+    "suy giảm năng lượng"
+   ],
+   "overview": "Đàn Chuột biểu trưng cho sự hao mòn âm thầm nhưng liên tục — giống như đàn chuột gặm nhấm từng chút một cho đến khi kho lương trống rỗng. Nó cảnh báo mất mát tiền bạc, hư hỏng đồ đạc, căng thẳng tâm lý kéo dài hoặc sự suy giảm tình cảm từng ngày.",
+   "ctx": {
+    "Tình cảm": "Tình cảm phai nhạt dần do những bất mãn nhỏ nhặt tích tụ, sự lo âu bất an trong mối quan hệ.",
+    "Công việc": "Áp lực công việc bào mòn tinh thần, thất thoát nguồn lực, môi trường làm việc nhiều stress.",
+    "Tài chính": "Tiền bạc đội nón ra đi từng khoản nhỏ, trộm cắp, chi phí sửa chữa phát sinh liên tục.",
+    "Sức khỏe": "Căng thẳng thần kinh (stress), mất ngủ, suy nhược cơ thể, bệnh nhiễm trùng/ký sinh trùng.",
+    "Con người": "Người hay lo âu bất an, kẻ trộm vặt, người bòn rút lợi ích của người khác."
+   }
+  },
+  {
+   "id": "lenormand-24",
+   "number": 24,
+   "name_en": "Heart",
+   "name_vi": "Trái Tim",
+   "keywords": [
+    "yêu thương",
+    "chân thành",
+    "cảm xúc ấm"
+   ],
+   "meaning": "Lá bài tượng trưng cho tình yêu, sự trắc ẩn, niềm đam mê và những rung động chân thành nhất từ nội tâm. Nó nhắc bạn đặt trái tim ấm áp vào điều mình làm và trân trọng những kết nối giàu tình cảm.",
+   "love": "Tình cảm nồng ấm, lãng mạn, chân thành và đầy sự quan tâm dành cho nhau.",
+   "work": "Làm việc bằng đam mê, môi trường thân thiện hoặc nhận được sự quý mến từ đồng nghiệp, khách hàng.",
+   "as_person": "Đó là người ấm áp, giàu tình cảm, tốt bụng và luôn đối xử với bạn bằng sự chân thành.",
+   "message": "Những gì xuất phát từ một trái tim chân thành sẽ luôn tìm được đường chạm đến trái tim khác.",
+   "playing": "J Cơ (J♥)",
+   "tone": "Tích cực",
+   "timing": "Nhanh, ấm áp, cảm xúc dâng trào",
+   "kw_full": [
+    "Tình yêu",
+    "cảm xúc chân thành",
+    "đam mê",
+    "sự hòa hợp",
+    "lòng trắc ẩn",
+    "hạnh phúc",
+    "sự gắn kết",
+    "điều bạn yêu thích"
+   ],
+   "overview": "Trái Tim là lá bài chủ quản của tình yêu, sự lãng mạn, lòng nhân ái và những gì bạn thực sự đam mê. Không chỉ giới hạn ở tình yêu đôi lứa, Trái Tim còn cho thấy bạn đang đặt trọn tâm huyết và cảm xúc vào một công việc hay dự án nào đó.",
+   "ctx": {
+    "Tình cảm": "Tình yêu đích thực, lãng mạn, sự rung động sâu sắc, hạnh phúc viên mãn trong tình cảm.",
+    "Công việc": "Làm công việc đúng đam mê, môi trường làm việc tràn đầy tình cảm và sự hỗ trợ.",
+    "Tài chính": "Hào phóng trong chi tiêu vì người thân yêu, tài chính thuận lợi nhờ làm điều mình yêu thích.",
+    "Sức khỏe": "Sức khỏe tim mạch, huyết áp; tinh thần vui vẻ hạnh phúc giúp cơ thể khỏe mạnh.",
+    "Con người": "Người đang yêu, người sống tình cảm ấm áp, lãng mạn, tốt bụng (J Cơ)."
+   }
+  },
+  {
+   "id": "lenormand-25",
+   "number": 25,
+   "name_en": "Ring",
+   "name_vi": "Chiếc Nhẫn",
+   "keywords": [
+    "cam kết",
+    "gắn kết",
+    "thỏa thuận"
+   ],
+   "meaning": "Lá bài đại diện cho sự cam kết, lời hứa, hợp đồng hoặc một vòng kết nối bền chặt có tính lặp lại. Nó nhấn mạnh đến trách nhiệm, sự đồng thuận và việc giữ chữ tín trong các mối quan hệ.",
+   "love": "Mối quan hệ tiến tới sự gắn bó nghiêm túc, lời hứa hẹn lâu dài hoặc sự hòa hợp bền vững.",
+   "work": "Ký kết hợp đồng, thỏa thuận hợp tác rõ ràng hoặc cam kết gắn bó với một dự án dài hạn.",
+   "as_person": "Đó là người giữ chữ tín, coi trọng lời hứa hoặc người có sự gắn kết ràng buộc với bạn.",
+   "message": "Sự trân trọng và giữ trọn lời hứa với chính mình lẫn người khác sẽ tạo nên những gắn kết bền lâu.",
+   "playing": "Át Chuồn (A♣)",
+   "tone": "Tích cực",
+   "timing": "Chu kỳ lặp lại, cam kết lâu dài",
+   "kw_full": [
+    "Hôn nhân",
+    "cam kết",
+    "hợp đồng",
+    "thỏa thuận",
+    "hợp tác",
+    "lời hứa",
+    "sự gắn kết",
+    "chu kỳ khép kín",
+    "trang sức"
+   ],
+   "overview": "Chiếc Nhẫn biểu tượng cho sự ràng buộc chính thức, lời hứa danh dự, hợp đồng pháp lý và hôn nhân. Hình tròn khép kín của chiếc nhẫn cũng ám chỉ một chu kỳ lặp lại liên tục trong cuộc sống.",
+   "ctx": {
+    "Tình cảm": "Đính hôn, kết hôn, cam kết gắn bó nghiêm túc lâu dài, mối quan hệ chính thức.",
+    "Công việc": "Ký kết hợp đồng lao động, hợp tác kinh doanh chính thức, thỏa thuận đối tác thành công.",
+    "Tài chính": "Hợp đồng tài chính, giao dịch mua bán có giá trị pháp lý, đầu tư trang sức/vàng bạc.",
+    "Sức khỏe": "Bệnh mãn tính theo chu kỳ, hoặc cam kết tuân thủ phác đồ điều trị dài hạn.",
+    "Con người": "Vợ/chồng, hôn phu/hôn thê, đối tác kinh doanh chính thức, người giữ chữ tín."
+   }
+  },
+  {
+   "id": "lenormand-26",
+   "number": 26,
+   "name_en": "Book",
+   "name_vi": "Cuốn Sách",
+   "keywords": [
+    "bí mật",
+    "tri thức",
+    "chưa hé lộ"
+   ],
+   "meaning": "Lá bài gợi mở về những thông tin chưa được tiết lộ, kiến thức chuyên sâu hoặc điều gì đó đang nằm sau bức màn bí ẩn. Nó khuyến khích bạn tiếp tục học hỏi, quan sát kỹ và kiên nhẫn chờ đúng lúc mọi thứ được mở ra.",
+   "love": "Có những tâm tư giấu kín chưa nói thành lời hoặc một khía cạnh mới của đối phương đang dần được khám phá.",
+   "work": "Liên quan đến học tập, nghiên cứu, tài liệu chuyên môn hoặc những kế hoạch còn đang giữ bí mật.",
+   "as_person": "Đó là người kín đáo, ham học hỏi, sâu sắc hoặc người đang giữ một bí mật riêng.",
+   "message": "Không phải trang sách nào cũng cần đọc vội, hãy kiên nhẫn khám phá từng chương khi thời điểm chín muồi.",
+   "playing": "10 Rô (10♦)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "Chưa xác định, chờ được tiết lộ",
+   "kw_full": [
+    "Bí mật",
+    "kiến thức",
+    "học tập",
+    "nghiên cứu",
+    "điều chưa biết",
+    "sổ sách kế toán",
+    "sách vở",
+    "sự ẩn giấu"
+   ],
+   "overview": "Cuốn Sách mang hai ý nghĩa song hành: một là tri thức, học vấn, nghiên cứu và sổ sách chuyên môn; hai là những bí mật đang được giữ kín chưa tiết lộ. Nếu cuốn sách mở ra hướng về lá Đại diện, bí mật sắp được bật mí; nếu quay lưng lại, điều đó vẫn còn bị che giấu.",
+   "ctx": {
+    "Tình cảm": "Người yêu bí mật, cảm xúc thầm kín chưa thổ lộ, hoặc đối phương đang giữ bí mật riêng.",
+    "Công việc": "Học tập nâng cao nghiệp vụ, nghiên cứu dự án, kế toán/kiểm toán, xuất bản, giáo dục.",
+    "Tài chính": "Sổ sách kế toán, báo cáo tài chính, khoản tiền/tài sản bí mật chưa công khai.",
+    "Sức khỏe": "Cần xét nghiệm chuyên sâu để tìm ra nguyên nhân bệnh ẩn giấu; đọc tài liệu y khoa.",
+    "Con người": "Học giả, giáo viên, kế toán viên, nhà nghiên cứu, người sống nội tâm kín đáo."
+   }
+  },
+  {
+   "id": "lenormand-27",
+   "number": 27,
+   "name_en": "Letter",
+   "name_vi": "Lá Thư",
+   "keywords": [
+    "thông điệp",
+    "giấy tờ",
+    "liên lạc"
+   ],
+   "meaning": "Lá bài báo hiệu tin nhắn, email, văn bản, giấy tờ hoặc sự trao đổi thông tin trực tiếp bằng chữ viết. Nó nhắc bạn chú ý đến từng chi tiết được truyền đạt và chủ động phản hồi rõ ràng.",
+   "love": "Nhận được tin nhắn, lời bày tỏ hoặc cuộc trò chuyện qua chữ viết giúp kết nối hai người.",
+   "work": "Xử lý hồ sơ, giấy tờ, thư mời, hợp đồng văn bản hoặc nhận thông báo chính thức.",
+   "as_person": "Đó là người giỏi diễn đạt qua câu chữ, giữ liên lạc từ xa hoặc người gửi thông tin đến cho bạn.",
+   "message": "Một lời nhắn chân thành và rõ ràng đôi khi chính là chiếc cầu nối tuyệt vời nhất lúc này.",
+   "playing": "7 Bích (7♠)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "Nhanh (trong vài ngày)",
+   "kw_full": [
+    "Tài liệu",
+    "email",
+    "tin nhắn",
+    "hợp đồng giấy tờ",
+    "hóa đơn",
+    "thông báo chính thức",
+    "chứng chỉ",
+    "bưu phẩm"
+   ],
+   "overview": "Bức Thư đại diện cho mọi hình thức thông tin bằng văn bản: email, tin nhắn văn bản, hợp đồng, hóa đơn, giấy chứng nhận, thư mời hay báo cáo. Khác với Đàn Chim là giao tiếp lời nói, Bức Thư nhấn mạnh vào giấy trắng mực đen và dữ liệu được ghi lại.",
+   "ctx": {
+    "Tình cảm": "Nhắn tin qua lại, thư tình, thiệp mời cưới, trao đổi cảm xúc qua mạng xã hội.",
+    "Công việc": "Gửi/nhận CV, thư mời nhận việc, công văn, báo cáo, tài liệu hành chính.",
+    "Tài chính": "Hóa đơn, sao kê ngân hàng, chứng từ thanh toán, giấy báo nợ hoặc xác nhận chuyển tiền.",
+    "Sức khỏe": "Đơn thuốc, kết quả xét nghiệm trên giấy, hồ sơ bệnh án.",
+    "Con người": "Nhà văn, biên tập viên, nhân viên hành chính văn thư, người đưa thư."
+   }
+  },
+  {
+   "id": "lenormand-28",
+   "number": 28,
+   "name_en": "Man",
+   "name_vi": "Người Đàn Ông",
+   "keywords": [
+    "nhân vật nam",
+    "chủ động",
+    "hiện diện"
+   ],
+   "meaning": "Lá bài này thường đại diện trực tiếp cho chính người hỏi nếu bạn là nam, hoặc chỉ người đàn ông quan trọng nhất trong câu chuyện của bạn. Ý nghĩa cụ thể của nhân vật này sẽ được làm rõ qua những lá bài nằm ngay bên cạnh.",
+   "love": "Đại diện cho người yêu nam, người bạn đang thầm thương hoặc chính bạn trong câu chuyện tình cảm.",
+   "work": "Chỉ đồng nghiệp nam, đối tác nam hoặc vai trò chủ động của bạn trong công việc.",
+   "as_person": "Đó là chính người hỏi nếu là nam, hoặc người đàn ông có vai trò trung tâm trong vấn đề đang xem.",
+   "message": "Hãy quan sát những điều đang vây quanh nhân vật trung tâm này để hiểu rõ vai trò và cảm xúc thật sự.",
+   "playing": "Át Cơ (A♥)",
+   "tone": "Trung tính (Lá Đại diện)",
+   "timing": "Hiện tại",
+   "kw_full": [
+    "Người hỏi bài nam",
+    "người chồng/bạn trai",
+    "người cha/anh trai",
+    "nhân vật nam chính trong câu hỏi"
+   ],
+   "overview": "Quý Ông là lá bài Đại diện (Significator) cho người hỏi bài nếu người hỏi là nam giới, hoặc đại diện cho người đàn ông quan trọng nhất trong câu hỏi của người nữ (người yêu, chồng, đối tác nam). Các lá bài xung quanh Quý Ông mô tả tính cách, suy nghĩ, hành động và hoàn cảnh hiện tại của người đàn ông này.",
+   "ctx": {
+    "Tình cảm": "Người bạn trai, chồng, người đàn ông bạn đang thầm thương hoặc đối tượng tình cảm chính.",
+    "Công việc": "Đối tác nam, khách hàng nam, đồng nghiệp nam giữ vai trò then chốt.",
+    "Tài chính": "Người đàn ông liên quan đến giao dịch tiền bạc của bạn.",
+    "Sức khỏe": "Sức khỏe tổng quát của người hỏi nam (xem các lá kế cận để luận bệnh).",
+    "Con người": "Nam giới nói chung, người mang năng lượng dương tính, chủ động."
+   }
+  },
+  {
+   "id": "lenormand-29",
+   "number": 29,
+   "name_en": "Woman",
+   "name_vi": "Người Phụ Nữ",
+   "keywords": [
+    "nhân vật nữ",
+    "cảm nhận",
+    "hiện diện"
+   ],
+   "meaning": "Lá bài này thường đại diện trực tiếp cho chính người hỏi nếu bạn là nữ, hoặc chỉ người phụ nữ đóng vai trò trung tâm trong câu chuyện. Tính cách và hoàn cảnh của nhân vật này sẽ hiện lên rõ nét qua các lá bài đi kèm.",
+   "love": "Đại diện cho người yêu nữ, người thương hoặc chính bạn trong mối quan hệ đang quan tâm.",
+   "work": "Chỉ đồng nghiệp nữ, đối tác nữ hoặc vị trí của chính bạn trong môi trường làm việc.",
+   "as_person": "Đó là chính người hỏi nếu là nữ, hoặc người phụ nữ có ảnh hưởng trực tiếp đến câu chuyện.",
+   "message": "Hãy lắng nghe cảm nhận bên trong nhân vật trung tâm này và nhìn xem những lá bên cạnh đang nâng đỡ điều gì.",
+   "playing": "Át Bích (A♠)",
+   "tone": "Trung tính (Lá Đại diện)",
+   "timing": "Hiện tại",
+   "kw_full": [
+    "Người hỏi bài nữ",
+    "người vợ/bạn gái",
+    "người mẹ/chị gái",
+    "nhân vật nữ chính trong câu hỏi"
+   ],
+   "overview": "Quý Bà là lá bài Đại diện (Significator) cho người hỏi bài nếu người hỏi là nữ giới, hoặc đại diện cho người phụ nữ quan trọng nhất trong câu hỏi của người nam (người yêu, vợ, mẹ, đối tác nữ). Các lá bài bao quanh Quý Bà phản ánh tâm tư, trạng thái và các sự kiện xoay quanh cô ấy.",
+   "ctx": {
+    "Tình cảm": "Người bạn gái, vợ, người phụ nữ trong lòng người hỏi nam.",
+    "Công việc": "Đối tác nữ, khách hàng nữ, đồng nghiệp nữ đóng vai trò chính.",
+    "Tài chính": "Người phụ nữ liên quan đến các vấn đề tài chính của bạn.",
+    "Sức khỏe": "Sức khỏe tổng quát của người hỏi nữ (xem các lá kế cận để luận chi tiết).",
+    "Con người": "Nữ giới nói chung, người mang năng lượng âm tính, trực giác và tinh tế."
+   }
+  },
+  {
+   "id": "lenormand-30",
+   "number": 30,
+   "name_en": "Lily",
+   "name_vi": "Hoa Huệ",
+   "keywords": [
+    "bình yên",
+    "chín chắn",
+    "hài hòa"
+   ],
+   "meaning": "Lá bài mang đến cảm giác thanh thản, sự trưởng thành, kinh nghiệm sống và vẻ đẹp điềm đạm theo thời gian. Nó nhắc bạn giữ sự bình tĩnh, bao dung và tận hưởng sự tĩnh tại sau những giai đoạn vội vã.",
+   "love": "Tình cảm chín chắn, sâu lắng, bao dung và mang lại cảm giác bình yên, tôn trọng lẫn nhau.",
+   "work": "Sự ổn định lâu năm, kinh nghiệm dày dạn hoặc nhận được sự hỗ trợ từ người lớn tuổi, tiền bối.",
+   "as_person": "Đó là người điềm đạm, trưởng thành, từng trải, tử tế hoặc một người lớn tuổi đáng kính.",
+   "message": "Sự bình yên thật sự đến từ một tâm hồn điềm đạm và biết trân trọng những điều giản dị quanh mình.",
+   "playing": "K Bích (K♠)",
+   "tone": "Tích cực / Trung tính",
+   "timing": "Mùa đông, lâu dài, tuổi xế chiều",
+   "kw_full": [
+    "Sự bình yên",
+    "thuần khiết",
+    "đạo đức",
+    "sự trưởng thành chín chắn",
+    "người lớn tuổi/cố vấn",
+    "hòa bình",
+    "sự hài lòng nội tâm"
+   ],
+   "overview": "Hoa Huệ biểu tượng cho sự thanh thản, phẩm giá đạo đức, sự chín chắn theo năm tháng và hòa bình sau giông bão. Ngoài ra, Hoa Huệ còn đại diện cho người lớn tuổi đáng kính, người cố vấn thông thái hoặc khoảng thời gian mùa đông.",
+   "ctx": {
+    "Tình cảm": "Tình yêu trưởng thành, bình yên, chung thủy và tôn trọng lẫn nhau; tình cảm lâu năm không ồn ào.",
+    "Công việc": "Vị trí cố vấn, chuyên gia lâu năm, làm việc trong môi trường đạo đức chuẩn mực; nghỉ hưu an nhàn.",
+    "Tài chính": "Tài chính ổn định, tích lũy bền vững cho tuổi già, sự hài lòng với những gì đang có.",
+    "Sức khỏe": "Sức khỏe tuổi già, các vấn đề về mắt/thị lực, bệnh tuổi tác, hoặc sự phục hồi bình an.",
+    "Con người": "Người đàn ông lớn tuổi thông thái (K Bích), ông/bà, người cố vấn, người sống đạo đức điềm đạm."
+   }
+  },
+  {
+   "id": "lenormand-31",
+   "number": 31,
+   "name_en": "Sun",
+   "name_vi": "Mặt Trời",
+   "keywords": [
+    "thành công",
+    "rạng rỡ",
+    "năng lượng ấm"
+   ],
+   "meaning": "Lá bài tỏa ra nguồn năng lượng tích cực, sự rõ ràng, niềm vui lớn và thành công rực rỡ. Nó chiếu sáng những góc khuất trước đó, mang lại sự tự tin và ấm áp cho toàn bộ trải bài.",
+   "love": "Mối quan hệ tràn đầy niềm vui, sự ấm áp, cởi mở và những khoảnh khắc hạnh phúc rõ ràng.",
+   "work": "Thành tựu nổi bật, kết quả mỹ mãn, sự công nhận xứng đáng và nguồn năng lượng làm việc dồi dào.",
+   "as_person": "Đó là người rạng rỡ, ấm áp, tự tin, hào phóng và luôn lan tỏa năng lượng tích cực.",
+   "message": "Hãy mở lòng đón nhận ánh nắng ấm áp này, vì những nỗ lực chân thành của bạn đang tỏa sáng.",
+   "playing": "Át Rô (A♦)",
+   "tone": "Tích cực (Mạnh nhất bộ bài)",
+   "timing": "Mùa hè, ban ngày, nhanh chóng và rực rỡ",
+   "kw_full": [
+    "Thành công rực rỡ",
+    "chiến thắng",
+    "hạnh phúc",
+    "năng lượng dồi dào",
+    "sự rõ ràng",
+    "vinh quang",
+    "sự ấm áp",
+    "may mắn lớn"
+   ],
+   "overview": "Mặt Trời là lá bài mang năng lượng tích cực mạnh mẽ nhất trong toàn bộ 36 lá Lenormand. Nó chiếu rọi ánh sáng rực rỡ làm tan biến mọi bóng tối của các lá bài xấu đứng cạnh, đảm bảo cho chiến thắng, thành công vang dội, niềm vui trọn vẹn và sinh lực tràn trề.",
+   "ctx": {
+    "Tình cảm": "Tình yêu rực rỡ hạnh phúc, mối quan hệ tràn ngập niềm vui và sự ấm áp, kết thúc có hậu.",
+    "Công việc": "Thành công vang dội, thăng tiến vượt bậc, dự án thắng lợi lớn, được vinh danh.",
+    "Tài chính": "Thịnh vượng, lợi nhuận cao, tiền bạc dồi dào, thành công tài chính rõ rệt.",
+    "Sức khỏe": "Sức khỏe tuyệt vời, hồi phục hoàn toàn, năng lượng tràn đầy sức sống.",
+    "Con người": "Người lạc quan, tỏa sáng, thành đạt, hào phóng và truyền năng lượng tích cực."
+   }
+  },
+  {
+   "id": "lenormand-32",
+   "number": 32,
+   "name_en": "Moon",
+   "name_vi": "Mặt Trăng",
+   "keywords": [
+    "trực giác",
+    "cảm xúc",
+    "sự ghi nhận"
+   ],
+   "meaning": "Lá bài gắn liền với chiều sâu cảm xúc, trực giác nhạy bén, sự lãng mạn và sức hút tự nhiên trong mắt người khác. Nó nhắc bạn lắng nghe những rung động tinh tế bên trong mình và tin vào cảm nhận nội tâm.",
+   "love": "Sự thu hút sâu sắc, cảm xúc lãng mạn, nhạy cảm và những kết nối chạm đến tâm hồn.",
+   "work": "Công việc liên quan đến sáng tạo, nghệ thuật, hình ảnh cá nhân hoặc nhận được sự yêu mến từ công chúng.",
+   "as_person": "Đó là người tinh tế, giàu cảm xúc, có trực giác tốt, mơ mộng hoặc có sức hút riêng.",
+   "message": "Hãy dịu dàng lắng nghe tiếng nói của trực giác, vì trái tim bạn luôn biết điều gì thật sự chạm đến mình.",
+   "playing": "8 Cơ (8♥)",
+   "tone": "Trung tính / Linh hoạt",
+   "timing": "1 tháng (chu kỳ trăng), buổi tối",
+   "kw_full": [
+    "Cảm xúc sâu lắng",
+    "trực giác",
+    "sự lãng mạn",
+    "danh tiếng/sự công nhận",
+    "sáng tạo nghệ thuật",
+    "giấc mơ",
+    "chu kỳ tâm lý"
+   ],
+   "overview": "Mặt Trăng trong Lenormand không mang nét u tối như Tarot mà đại diện cho hai khía cạnh: thứ nhất là chiều sâu cảm xúc, sự lãng mạn, trực giác và sáng tạo nghệ thuật; thứ hai là sự công nhận, danh tiếng và vị thế trong mắt người khác (tỏa sáng như ánh trăng trên bầu trời đêm).",
+   "ctx": {
+    "Tình cảm": "Sự lãng mạn sâu sắc, nỗi nhớ nhung da diết, kết nối tâm hồn nhạy cảm và quyến rũ.",
+    "Công việc": "Được công nhận năng lực, danh tiếng nghề nghiệp tăng cao; ngành nghệ thuật, tâm lý học, sáng tạo, làm việc ca đêm.",
+    "Tài chính": "Thu nhập theo chu kỳ hàng tháng, lợi nhuận từ các dự án sáng tạo hoặc danh tiếng.",
+    "Sức khỏe": "Chu kỳ sinh học (đặc biệt chu kỳ phụ nữ), giấc ngủ, tâm trạng lên xuống theo cảm xúc.",
+    "Con người": "Người nhạy cảm, giàu trí tưởng tượng, nghệ sĩ, người có trực giác mạnh hoặc được nhiều người ngưỡng mộ."
+   }
+  },
+  {
+   "id": "lenormand-33",
+   "number": 33,
+   "name_en": "Key",
+   "name_vi": "Chìa Khóa",
+   "keywords": [
+    "giải pháp",
+    "mở khóa",
+    "quan trọng"
+   ],
+   "meaning": "Lá bài báo hiệu lời giải đáp, cơ hội mở ra cánh cửa mới hoặc một yếu tố then chốt giúp bạn tháo gỡ vấn đề. Nó khẳng định rằng bạn đang nắm giữ khả năng tự mở lối cho hành trình của mình.",
+   "love": "Tìm thấy cách tháo gỡ hiểu lầm, mở lòng đón nhận nhau hoặc bước sang trang mới ý nghĩa.",
+   "work": "Tìm ra giải pháp hiệu quả, nắm bắt đúng mấu chốt vấn đề hoặc mở ra cánh cửa cơ hội quan trọng.",
+   "as_person": "Đó là người đáng tin cậy, giải quyết vấn đề giỏi hoặc người giữ vai trò then chốt giúp bạn.",
+   "message": "Chiếc chìa khóa luôn nằm trong tay bạn, chỉ cần một chút bình tĩnh là bạn sẽ mở được cánh cửa phù hợp.",
+   "playing": "8 Rô (8♦)",
+   "tone": "Tích cực",
+   "timing": "Ngay thời điểm then chốt, chắc chắn xảy ra",
+   "kw_full": [
+    "Giải pháp",
+    "câu trả lời",
+    "bước ngoặt quan trọng",
+    "sự mở cửa",
+    "chắc chắn thành công",
+    "định mệnh",
+    "quyền truy cập"
+   ],
+   "overview": "Chìa Khóa là lá bài của giải pháp, sự mở khóa và tính chắc chắn. Bất cứ lá bài nào đứng bên cạnh Chìa Khóa đều trở thành yếu tố then chốt, quan trọng bậc nhất của trải bài — đồng thời báo hiệu cánh cửa cơ hội đang mở ra và bạn nắm trong tay quyền quyết định.",
+   "ctx": {
+    "Tình cảm": "Mở lòng đón nhận tình yêu, tìm ra chìa khóa hóa giải mâu thuẫn, mối quan hệ mang tính định mệnh.",
+    "Công việc": "Tìm ra giải pháp đột phá cho dự án, mở ra cơ hội nghề nghiệp mới, nắm giữ vị trí then chốt.",
+    "Tài chính": "Mở khóa nguồn tiền, giải quyết được nút thắt tài chính, đầu tư đúng trọng tâm.",
+    "Sức khỏe": "Tìm đúng thầy đúng thuốc, chẩn đoán chính xác và hồi phục.",
+    "Con người": "Người nắm giữ giải pháp, người mở đường, nhân vật then chốt quyết định cục diện."
+   }
+  },
+  {
+   "id": "lenormand-34",
+   "number": 34,
+   "name_en": "Fish",
+   "name_vi": "Con Cá",
+   "keywords": [
+    "dồi dào",
+    "tài chính",
+    "dòng chảy"
+   ],
+   "meaning": "Lá bài tượng trưng cho sự sung túc, dòng chảy tài chính, sự tự do và những giá trị sinh sôi nảy nở. Nó nhắc bạn giữ cho nguồn lực và tâm thế của mình luôn lưu thông linh hoạt, cởi mở.",
+   "love": "Cảm xúc dồi dào, sâu lắng, phóng khoáng và mang lại cảm giác thoải mái, tự do cho cả hai.",
+   "work": "Thuận lợi về tiền bạc, kinh doanh, nguồn thu nhập mở rộng hoặc công việc tự do, độc lập.",
+   "as_person": "Đó là người phóng khoáng, độc lập, giỏi xoay xở tài chính hoặc có tâm hồn tự do.",
+   "message": "Khi bạn giữ cho lòng mình cởi mở và biết trân trọng giá trị bản thân, sự đủ đầy sẽ tự nhiên tìm đến.",
+   "playing": "K Rô (K♦)",
+   "tone": "Tích cực",
+   "timing": "Linh hoạt, lưu thông liên tục",
+   "kw_full": [
+    "Tiền bạc",
+    "kinh doanh",
+    "dòng tiền",
+    "sự dồi dào",
+    "độc lập tài chính",
+    "thương mại",
+    "tự do",
+    "sự trôi chảy"
+   ],
+   "overview": "Đàn Cá là lá bài chủ quản của TIỀN BẠC, kinh doanh, thương mại và dòng chảy tài chính. Giống như đàn cá bơi lội tự do dưới nước, Đàn Cá biểu thị nguồn tiền lưu thông dồi dào, sự tự chủ kinh tế và khả năng sinh sôi nảy nở trong làm ăn.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ thoải mái tự do không ràng buộc gò bó, hoặc hai người cùng chung chí hướng kinh doanh.",
+    "Công việc": "Kinh doanh tự do (freelance/chủ doanh nghiệp), thương mại, tài chính ngân hàng, bán hàng doanh số cao.",
+    "Tài chính": "Tiền bạc dồi dào, dòng tiền chảy mạnh, lợi nhuận kinh doanh cao, nhiều nguồn thu nhập.",
+    "Sức khỏe": "Hệ bài tiết, thận, bàng quang, lưu thông dịch cơ thể; uống đủ nước; chú ý đồ uống có cồn nếu đi với lá xấu.",
+    "Con người": "Doanh nhân, người giàu có, người làm tài chính/thương mại (K Rô), người yêu thích sự tự do."
+   }
+  },
+  {
+   "id": "lenormand-35",
+   "number": 35,
+   "name_en": "Anchor",
+   "name_vi": "Mỏ Neo",
+   "keywords": [
+    "vững chắc",
+    "bền bỉ",
+    "ổn định"
+   ],
+   "meaning": "Lá bài mang đến cảm giác an tâm, sự kiên định, bến đỗ bình yên và khả năng đứng vững trước sóng gió. Nó khuyến khích bạn bám rễ vào những giá trị cốt lõi và kiên trì theo đuổi mục tiêu dài hạn.",
+   "love": "Mối quan hệ bền chặt, thủy chung, mang lại cảm giác bình yên và là điểm tựa vững vàng.",
+   "work": "Công việc ổn định lâu dài, sự kiên trì mang lại kết quả chắc chắn và vị thế vững vàng.",
+   "as_person": "Đó là người đáng tin cậy, kiên định, bình tĩnh và luôn là chỗ dựa vững chãi cho người khác.",
+   "message": "Giữa những biến động của cuộc sống, sự kiên định và bình tâm bên trong chính là bến đỗ an toàn nhất của bạn.",
+   "playing": "9 Bích (9♠)",
+   "tone": "Tích cực",
+   "timing": "Lâu dài, ổn định, bền vững theo năm tháng",
+   "kw_full": [
+    "Sự ổn định",
+    "an toàn",
+    "kiên định",
+    "bến đỗ bình yên",
+    "công việc lâu dài",
+    "sự gắn bó",
+    "mục tiêu đạt được"
+   ],
+   "overview": "Mỏ Neo giúp con tàu đứng vững giữa sóng gió đại dương. Trong Lenormand, Mỏ Neo đại diện cho sự ổn định lâu dài, sự an toàn vững chắc, lòng kiên định và sự gắn bó bền bỉ với một công việc, một nơi chốn hoặc một con người.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ bền chặt, đáng tin cậy, tìm thấy bến đỗ bình yên lâu dài bên nhau.",
+    "Công việc": "Công việc ổn định lâu dài, vị trí vững chắc khó lay chuyển, đạt được mục tiêu nghề nghiệp.",
+    "Tài chính": "Tài chính vững vàng, thu nhập ổn định đều đặn, an toàn vốn.",
+    "Sức khỏe": "Sức khỏe ổn định, thể trạng vững vàng; chú ý vùng hông, xương chậu hoặc cân nặng.",
+    "Con người": "Người đáng tin cậy, kiên định, chung thủy, người mang lại cảm giác an toàn."
+   }
+  },
+  {
+   "id": "lenormand-36",
+   "number": 36,
+   "name_en": "Cross",
+   "name_vi": "Thánh Giá",
+   "keywords": [
+    "bài học",
+    "trách nhiệm",
+    "niềm tin"
+   ],
+   "meaning": "Lá bài nhắc về một thử thách mang tính định mệnh, trách nhiệm quan trọng hoặc một bài học sâu sắc giúp tâm hồn bạn trưởng thành. Dù cảm giác ban đầu có phần nặng lòng, nhưng đi qua giai đoạn này bạn sẽ thấy mình vững vàng và thấu suốt hơn.",
+   "love": "Mối quan hệ trải qua thử thách để hiểu rõ giá trị của sự bao dung, trách nhiệm và lòng tin.",
+   "work": "Gánh vác trách nhiệm lớn, thử thách đòi hỏi sự bền lòng hoặc một bước ngoặt mang nhiều suy ngẫm.",
+   "as_person": "Đó là người sâu sắc, giàu đức hy sinh, sống có niềm tin hoặc đang mang nhiều trọng trách.",
+   "message": "Mỗi thử thách đi qua đều để lại cho bạn một bài học quý giá, hãy dịu dàng với chính mình trên chặng đường này.",
+   "playing": "6 Chuồn (6♣)",
+   "tone": "Tiêu cực / Thử thách (mang tính Nghiệp quả)",
+   "timing": "Nặng nề, kéo dài cho tới khi hoàn thành bài học",
+   "kw_full": [
+    "Gánh nặng",
+    "trách nhiệm nặng nề",
+    "nỗi đau",
+    "thử thách định mệnh",
+    "nghiệp quả",
+    "đức tin",
+    "tôn giáo",
+    "sự hy sinh"
+   ],
+   "overview": "Cây Thập Giá là lá bài cuối cùng khép lại bộ bài 36 lá, mang sức nặng của trách nhiệm, thử thách định mệnh, nỗi buồn và đức tin. Khi Cây Thập Giá xuất hiện, bạn đang phải gánh vác một trọng trách lớn hoặc trải qua một bài học nghiệp quả không thể né tránh — đòi hỏi sự kiên cường và niềm tin tâm linh để vượt qua.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ mang nặng duyên nợ/nghiệp quả, nhiều thử thách đau lòng hoặc trách nhiệm ràng buộc nặng nề.",
+    "Công việc": "Áp lực trách nhiệm quá lớn, công việc vất vả hy sinh nhiều; lĩnh vực từ thiện, tôn giáo, công tác xã hội.",
+    "Tài chính": "Gánh nặng nợ nần, áp lực chi tiêu bắt buộc, khó khăn tài chính mang tính thử thách.",
+    "Sức khỏe": "Đau lưng, cột sống, xương khớp; nỗi đau tinh thần sâu sắc cần chữa lành bằng đức tin.",
+    "Con người": "Người đang gánh vác trọng trách lớn, người sùng đạo, nhà hoạt động thiện nguyện."
+   }
+  }
+ ],
+ "pairs": {
+  "1-2": "Tin vui bất ngờ, cơ hội may mắn đến rất nhanh.",
+  "1-10": "Tin tức gây sốc, quyết định chớp nhoáng, tai nạn giao thông nhỏ cần đề phòng.",
+  "1-3": "Tin tức từ phương xa, chuyến đi sắp khởi hành, cơ hội quốc tế.",
+  "1-24": "Tình yêu mới đang đến, tin nhắn tỏ tình ngọt ngào.",
+  "1-6": "Tin tức gây hoang mang, thông tin mập mờ chưa rõ thực hư.",
+  "1-25": "Lời cầu hôn, hợp đồng được gửi đến để ký kết, cam kết mới.",
+  "1-7": "Tin tức mang tính lừa dối, người đưa tin không trung thực, rắc rối bất ngờ.",
+  "1-27": "Email/tin nhắn quan trọng đang tới ngay lập tức.",
+  "1-9": "Lời mời bất ngờ, món quà được giao đến tận tay.",
+  "1-34": "Tiền đang chuyển về, tin vui tài chính đến nhanh.",
+  "2-3": "Chuyến đi suôn sẻ, may mắn khi đi xa hoặc giao thương.",
+  "2-15": "May mắn về tài chính lớn, được quý nhân có quyền lực nâng đỡ.",
+  "2-4": "Gia đạo bình an, niềm vui nhỏ trong gia đình, may mắn về nhà cửa.",
+  "2-21": "Vượt qua trở ngại lớn nhờ một chút may mắn bất ngờ.",
+  "2-6": "May mắn bị che khuất tạm thời, niềm vui ngắn chẳng tày gang.",
+  "2-24": "Hạnh phúc ngọt ngào, tình yêu chớm nở đầy tươi vui.",
+  "2-8": "Vận may chấm dứt, cơ hội vụt mất nếu chần chừ.",
+  "2-31": "Thành công rực rỡ, vận may nhân đôi, mọi việc đại cát.",
+  "2-10": "May mắn bất ngờ nhưng kết thúc đột ngột; quyết định mạo hiểm.",
+  "2-34": "Trúng mánh kinh doanh, tiền bạc rủng rỉnh bất ngờ.",
+  "3-4": "Chuyển nhà đi xa, định cư nước ngoài, nhớ nhà khi đi xa.",
+  "3-19": "Đại sứ quán, cơ quan xuất nhập cảnh, tập đoàn đa quốc gia.",
+  "3-5": "Hành trình dài ngày, chuyến đi chữa lành hoặc tìm về cội nguồn.",
+  "3-21": "Chuyến đi bị hoãn lại, vùng núi cao/nước ngoài xa xôi.",
+  "3-8": "Chuyến đi bị hủy bỏ, kết thúc một hành trình, chia ly xa cách.",
+  "3-24": "Tình yêu nơi phương xa, tuần trăng mật, nhớ nhung người ở xa.",
+  "3-14": "Gian lận trong giao thương, cảnh giác khi đi du lịch hoặc làm ăn xa.",
+  "3-34": "Kinh doanh xuất nhập khẩu, buôn bán đường dài phát đạt.",
+  "3-17": "Chuyển đi xa, di cư sang vùng đất mới, du lịch dài ngày.",
+  "3-35": "Định cư nơi xa, chuyến đi cập bến an toàn.",
+  "4-5": "Nhà truyền thống lâu đời, sức khỏe gia đình vững vàng, cây gia phả.",
+  "4-17": "Chuyển nhà, sửa sang nâng cấp nhà cửa, thay đổi cuộc sống gia đình.",
+  "4-6": "Bầu không khí gia đình căng thẳng, bất ổn hoặc thiếu minh bạch về nhà đất.",
+  "4-19": "Tòa nhà chung cư cao tầng, cơ quan hành chính nhà đất, sống khép kín.",
+  "4-7": "Rắc rối trong gia đình, hàng xóm/người thân không trung thực, đường ống nước hỏng.",
+  "4-23": "Hư hỏng trong nhà, mất trộm, bất an trong gia đình.",
+  "4-10": "Rời khỏi nhà đột ngột, tai nạn nhỏ trong nhà, bán nhà nhanh.",
+  "4-25": "Hợp đồng mua bán/thuê nhà, hôn nhân xây dựng tổ ấm.",
+  "4-15": "Chủ nhà quyền uy, tài sản bất động sản lớn, gia đình giàu có.",
+  "4-35": "An cư lạc nghiệp, gắn bó lâu dài với ngôi nhà hiện tại.",
+  "5-6": "Sức khỏe suy giảm, mệt mỏi tinh thần, chẩn đoán bệnh chưa rõ ràng.",
+  "5-19": "Bệnh viện, viện dưỡng lão, sức khỏe bền bỉ/tuổi thọ cao.",
+  "5-8": "Bệnh nặng, suy kiệt năng lượng, cần nghỉ ngơi nghiêm túc để hồi phục.",
+  "5-23": "Sức khỏe bị bào mòn, suy nhược cơ thể do stress kéo dài.",
+  "5-9": "Sức khỏe hồi phục tốt đẹp, liệu pháp thiên nhiên hiệu quả.",
+  "5-24": "Tình yêu sâu đậm bền lâu, hoặc cần chú ý sức khỏe tim mạch.",
+  "5-11": "Đau nhức cơ thể, bệnh mãn tính tái phát, căng thẳng thần kinh.",
+  "5-31": "Sinh lực dồi dào, khỏi bệnh hoàn toàn, phát triển rực rỡ.",
+  "5-13": "Sức khỏe của trẻ nhỏ, mầm non mới nảy chồi, sự khởi đầu chậm rãi.",
+  "5-36": "Đau cột sống/lưng, bài học tâm linh sâu sắc, bệnh mãn tính.",
+  "6-7": "Sự lừa dối tinh vi, âm mưu giấu kín, rắc rối chồng chất.",
+  "6-24": "Hoang mang trong tình yêu, hiểu lầm gây đau lòng.",
+  "6-11": "Cãi vã vì hiểu lầm, xung đột căng thẳng không lối thoát.",
+  "6-26": "Thông tin mập mờ gây hoang mang, bí mật khó hiểu.",
+  "6-14": "Thủ đoạn mập mờ, bẫy rập trong công việc hoặc lời nói dối.",
+  "6-27": "Tin tức mập mờ, giấy tờ sai sót hoặc thiếu thông tin.",
+  "6-16": "Tầm nhìn rõ ràng xua tan mọi nghi ngờ, tìm thấy lối ra.",
+  "6-31": "Nắng lên xua tan mây mù, mọi rắc rối được giải quyết triệt để.",
+  "6-22": "Do dự tột độ, hoang mang không biết chọn hướng nào.",
+  "6-34": "Tài chính bất ổn, dòng tiền mập mờ không rõ nguồn gốc.",
+  "7-8": "Chấm dứt sự lừa dối, loại bỏ kẻ tiểu nhân khỏi cuộc sống.",
+  "7-24": "Tình yêu có kẻ thứ ba, sự phản bội trong tình cảm.",
+  "7-9": "Lời khen giả tạo, món quà có ẩn ý, phụ nữ xinh đẹp nhưng nguy hiểm.",
+  "7-25": "Hợp đồng có bẫy lừa dối, hôn nhân bị kẻ thứ ba phá hoại.",
+  "7-12": "Nói xấu sau lưng, tin đồn độc hại, lời dối trá.",
+  "7-27": "Tài liệu giả mạo, tin nhắn lừa đảo, thông tin sai sự thật.",
+  "7-14": "Cạm bẫy lừa đảo cực kỳ nguy hiểm, đồng minh phản bội.",
+  "7-28": "Người đàn ông không trung thực, hoặc đang vướng vào người phụ nữ khác.",
+  "7-18": "Bạn bè phản bội, người tưởng là bạn nhưng lại đâm sau lưng.",
+  "7-34": "Lừa đảo tiền bạc, gian lận tài chính, thất thoát do tin người.",
+  "1-8": "Tin buồn, hoặc tin tức khép lại một sự việc; sau kết thúc là khởi đầu mới.",
+  "8-24": "Tan vỡ trái tim, kết thúc một mối tình.",
+  "4-8": "Bán/rời bỏ ngôi nhà, sự trống trải trong gia đình, sửa sang toàn bộ nhà.",
+  "8-25": "Ly hôn, hủy bỏ hợp đồng, chấm dứt cam kết.",
+  "8-10": "Kết thúc đột ngột và đau đớn, cắt đứt hoàn toàn không báo trước.",
+  "8-31": "Tái sinh rực rỡ sau giai đoạn khó khăn nhất.",
+  "8-13": "Kết thúc cái cũ để tái sinh cái mới hoàn toàn.",
+  "8-34": "Cạn kiệt nguồn tiền, thua lỗ, đóng cửa kinh doanh.",
+  "8-17": "Thay đổi kết thúc một chu kỳ, biến đổi hoàn toàn sau mất mát.",
+  "8-36": "Nỗi đau tột cùng nhưng cũng khép lại món nợ nghiệp quả.",
+  "9-25": "Lễ đính hôn, lời cầu hôn kèm nhẫn/hoa, hợp đồng mỹ mãn.",
+  "9-12": "Cuộc trò chuyện vui vẻ, nhận lời khen ngợi trực tiếp.",
+  "9-27": "Thiệp mời vui vẻ, thư khen thưởng, kết quả mỹ mãn.",
+  "9-16": "Thành công rực rỡ được công nhận, ước mơ thành hiện thực.",
+  "9-31": "Hạnh phúc viên mãn, niềm vui lớn lao, tỏa sáng.",
+  "9-20": "Bữa tiệc vui vẻ, lễ cưới, sự kiện kỷ niệm thành công.",
+  "9-34": "Quà tặng bằng tiền, tài chính dồi dào, kinh doanh làm đẹp phát đạt.",
+  "9-24": "Hạnh phúc ngọt ngào, hẹn hò lãng mạn, quà tặng yêu thương.",
+  "9-35": "Hạnh phúc bền vững, sự hài lòng lâu dài trong công việc.",
+  "10-22": "Quyết định dứt khoát và đột ngột, cắt bỏ một lựa chọn.",
+  "5-10": "Phẫu thuật y tế, cắt bỏ khối u/bệnh tật để hồi phục.",
+  "10-24": "Tan vỡ tình cảm đột ngột, nỗi đau nhói ở tim.",
+  "10-11": "Xung đột bùng phát dữ dội, bạo lực lời nói hoặc hành động.",
+  "10-25": "Cắt đứt hợp đồng đột ngột, chia tay/ly hôn chớp nhoáng.",
+  "10-15": "Cắt giảm tài chính lớn, mất nguồn bảo trợ đột ngột.",
+  "10-34": "Thu hoạch tiền bạc bất ngờ hoặc mất tiền chớp nhoáng.",
+  "10-18": "Cắt đứt tình bạn đột ngột, bạn bè gặp nguy hiểm.",
+  "10-35": "Mất việc đột ngột, phá vỡ sự ổn định đang có.",
+  "4-11": "Cãi vã trong gia đình, bất hòa giữa các thành viên trong nhà.",
+  "11-24": "Tình yêu đầy sóng gió, vừa cãi vã vừa đam mê mãnh liệt.",
+  "11-12": "Tranh cãi ồn ào, đấu khẩu dữ dội, bàn tán thị phi.",
+  "11-25": "Mâu thuẫn lặp đi lặp lại trong hôn nhân hoặc điều khoản hợp đồng.",
+  "11-14": "Tranh chấp công việc, đấu trí căng thẳng với kẻ gian trá.",
+  "11-27": "Tin nhắn/email tranh cãi, lời qua tiếng lại trên văn bản.",
+  "11-19": "Tòa án, tranh chấp pháp lý, mâu thuẫn với cấp trên/chính quyền.",
+  "11-34": "Tranh chấp tài chính, cãi nhau vì tiền bạc.",
+  "11-20": "Xung đột công khai nơi đông người, phòng tập gym/sân vận động.",
+  "11-36": "Tự dằn vặt bản thân, nỗi đau tinh thần kéo dài.",
+  "1-12": "Cuộc gọi điện thoại bất ngờ, tin tức lan truyền nhanh chóng.",
+  "12-24": "Lời tỏ tình ngọt ngào, tâm sự chuyện tình cảm.",
+  "12-25": "Đàm phán hợp đồng, bàn chuyện cưới hỏi.",
+  "12-27": "Trao đổi qua email và điện thoại liên tục.",
+  "12-15": "Cuộc họp với sếp/quản lý, thảo luận về tài chính.",
+  "12-31": "Cuộc phỏng vấn/thuyết trình thành công rực rỡ.",
+  "12-20": "Hội thảo sôi nổi, mạng xã hội bàn tán, giao lưu rộng rãi.",
+  "12-34": "Đàm phán kinh doanh, bàn bạc chuyện tiền bạc.",
+  "3-13": "Khởi đầu hành trình mới, đưa trẻ đi du lịch.",
+  "13-18": "Bạn thời thơ ấu, tình bạn mới, chú chó con.",
+  "4-13": "Gia đình có thêm thành viên mới, nhà có trẻ nhỏ, dọn vào nhà mới.",
+  "13-24": "Tình yêu đầu đời, rung động mới mẻ ngọt ngào.",
+  "6-13": "Sự ngây thơ dẫn đến bối rối, thiếu kinh nghiệm nên hoang mang.",
+  "13-26": "Học sinh, bắt đầu học một môn mới, kiến thức cơ bản.",
+  "13-14": "Người trẻ ranh mãnh, ngây thơ nên dễ bị lợi dụng.",
+  "13-31": "Khởi đầu mới thành công rực rỡ, đứa trẻ thông minh rạng rỡ.",
+  "13-17": "Mang thai, sinh con, khởi đầu mới mẻ hoàn toàn.",
+  "13-34": "Khởi nghiệp quy mô nhỏ, khoản lợi nhuận ban đầu.",
+  "4-14": "Làm việc tại nhà, hoặc có kẻ không trung thực trong gia đình.",
+  "14-24": "Tình yêu giả dối vì vụ lợi, tán tỉnh thiếu chân thành.",
+  "14-25": "Hợp đồng lao động, hoặc thỏa thuận có sự gian lận.",
+  "14-15": "Sếp không minh bạch, gian lận tài chính lớn, công việc lương cao.",
+  "14-27": "Hồ sơ xin việc, giấy tờ có sai sót hoặc gian lận.",
+  "14-18": "Bạn bè không trung thực, đồng nghiệp lợi dụng lòng tin.",
+  "14-31": "Thành công lớn trong công việc nhờ trí thông minh sắc sảo.",
+  "14-19": "Công việc ở cơ quan nhà nước/tập đoàn, hoặc gian lận hành chính.",
+  "14-34": "Kiếm tiền từ nghề nghiệp chính, hoặc gian lận thương mại.",
+  "15-23": "Thất thoát khoản tiền lớn, giảm sút quyền lực/ngân sách.",
+  "7-15": "Sếp độc đoán/xảo quyệt, đối thủ quyền lực gây khó dễ.",
+  "15-24": "Tình yêu sâu đậm nhưng chiếm hữu cao, yêu người có địa vị.",
+  "11-15": "Xung đột với cấp trên, sự kiểm soát gắt gao gây áp lực.",
+  "15-25": "Hợp đồng tài chính lớn, kết hôn với người giàu có/quyền lực.",
+  "15-18": "Bạn có quyền thế, sếp hỗ trợ như bạn thân.",
+  "15-31": "Quyền lực và giàu sang tột bậc, thành công vang dội.",
+  "15-19": "Ngân hàng, cơ quan thuế, lãnh đạo tối cao của tổ chức.",
+  "15-34": "Khối tài sản lớn, nguồn vốn mạnh, quản lý tài chính cấp cao.",
+  "1-16": "Tin vui truyền cảm hứng, thông tin lan tỏa rộng rãi trên mạng.",
+  "16-22": "Chọn đúng con đường dẫn tới ước mơ và thành công.",
+  "3-16": "Du hành theo định hướng, danh tiếng vươn ra quốc tế.",
+  "16-24": "Tình yêu như mơ, gặp đúng người tri kỷ hằng mong ước.",
+  "16-27": "Tin nhắn/email mang lại hy vọng, chứng chỉ hoặc giải thưởng.",
+  "12-16": "Mạng xã hội, giao tiếp trực tuyến, danh tiếng được bàn tán.",
+  "16-31": "Vinh quang tột đỉnh, danh tiếng và thành công vượt mong đợi.",
+  "16-20": "Nổi tiếng trước công chúng, sự kiện tỏa sáng.",
+  "16-33": "Thành công chắc chắn, mở ra cánh cửa ước mơ.",
+  "17-22": "Quyết định thay đổi hướng đi, chuyển sang lựa chọn mới.",
+  "17-24": "Tình cảm chuyển biến sâu sắc hơn, làm mới mối quan hệ.",
+  "17-25": "Thay đổi cam kết, nâng cấp mối quan hệ lên hôn nhân.",
+  "17-34": "Thu nhập tăng lên, thay đổi nguồn tài chính tích cực.",
+  "14-17": "Thay đổi công việc, chuyển chỗ làm mới.",
+  "17-35": "Thay đổi công việc ổn định, định cư tại nơi ở mới.",
+  "4-18": "Bạn đến chơi nhà, bạn cùng phòng, nuôi thú cưng trong nhà.",
+  "18-20": "Nhóm bạn bè đông vui, cộng đồng thân thiện.",
+  "8-18": "Mất đi một tình bạn, bạn bè gặp khó khăn/bệnh tật.",
+  "18-24": "Tình yêu thủy chung, người yêu cũng là người bạn tri kỷ.",
+  "18-25": "Cam kết tình bạn bền lâu, hợp tác làm ăn với bạn thân.",
+  "18-35": "Tình bạn trọn đời, đồng nghiệp gắn bó lâu dài.",
+  "19-24": "Tình yêu cô đơn, giữ khoảng cách trong tình cảm, yêu người lớn tuổi/địa vị.",
+  "19-25": "Hợp đồng pháp lý chính thức, đăng ký kết hôn hoặc thủ tục ly hôn.",
+  "19-26": "Trường đại học, thư viện, hồ sơ lưu trữ cơ quan nhà nước.",
+  "19-27": "Công văn nhà nước, giấy tờ pháp lý, bằng cấp đại học.",
+  "19-20": "Công viên công cộng, cơ quan nhà nước, trường học.",
+  "19-35": "Làm việc bền vững trong cơ quan nhà nước/tập đoàn lớn.",
+  "4-20": "Nhà có sân vườn, tổ chức tiệc tại gia, đón tiếp nhiều khách.",
+  "7-20": "Thị phi nơi công cộng, kẻ xấu trà trộn trong đám đông.",
+  "20-24": "Công khai tình yêu, gặp gỡ tình yêu giữa đám đông.",
+  "20-25": "Lễ cưới linh đình, ký kết hợp tác công khai.",
+  "20-27": "Thiệp mời sự kiện, thông báo công khai trên truyền thông.",
+  "20-34": "Kinh doanh đông khách, mạng lưới khách hàng mang lại lợi nhuận lớn.",
+  "1-21": "Tin tức bị trì hoãn, người đến muộn, vượt qua rào cản.",
+  "21-22": "Tìm đường vòng để tránh chướng ngại vật.",
+  "21-24": "Trái tim băng giá, tình cảm gặp trở ngại lớn từ bên ngoài.",
+  "6-21": "Bế tắc và hoang mang tột độ, không thấy lối ra.",
+  "21-27": "Giấy tờ bị ách tắc, phản hồi văn bản đến chậm.",
+  "10-21": "Phá vỡ rào cản đột ngột, quyết định bỏ cuộc trước khó khăn.",
+  "21-31": "Vượt qua đỉnh núi khó khăn để chạm tới thành công lớn.",
+  "16-21": "Tìm thấy hy vọng và hướng đi mới để vượt qua trở ngại.",
+  "21-34": "Dòng tiền bị đóng băng, chậm thanh toán.",
+  "3-22": "Lựa chọn hành trình mới, quyết định đi xa hay ở lại.",
+  "22-24": "Lựa chọn theo tiếng gọi trái tim, phân vân giữa hai người.",
+  "22-25": "Quyết định cam kết/kết hôn hoặc ký kết hợp đồng.",
+  "22-27": "Nhận được nhiều thông tin/lời mời để cân nhắc.",
+  "14-22": "Quyết định liên quan đến công việc, hoặc lựa chọn khôn ngoan.",
+  "22-33": "Quyết định mang tính bước ngoặt mở ra cánh cửa thành công.",
+  "22-34": "Nhiều nguồn thu nhập, quyết định tài chính quan trọng.",
+  "23-25": "Hợp đồng bị vi phạm, cam kết lỏng lẻo dần.",
+  "23-27": "Thất lạc giấy tờ, thông tin quan trọng bị rò rỉ/mất.",
+  "8-23": "Chấm dứt sự hao hụt, thoát khỏi nỗi lo âu kéo dài.",
+  "23-31": "Vượt qua căng thẳng, lấy lại năng lượng và bù đắp tổn thất.",
+  "23-34": "Hao hụt tiền bạc, chi tiêu lặt vặt làm thâm hụt ngân sách.",
+  "23-24": "Tình yêu bị bào mòn bởi lo âu, ghen tuông và mệt mỏi.",
+  "23-35": "Sự ổn định đang bị bào mòn dần, lo âu về công việc.",
+  "24-25": "Hôn nhân xuất phát từ tình yêu chân thành.",
+  "24-27": "Tin nhắn yêu thương, thư tỏ tình.",
+  "24-31": "Tình yêu hạnh phúc viên mãn nhất.",
+  "24-35": "Tình yêu bền vững trọn đời, bến đỗ hạnh phúc.",
+  "25-27": "Văn bản hợp đồng chính thức, giấy đăng ký kết hôn.",
+  "25-31": "Hợp đồng đại thành công, hôn nhân viên mãn.",
+  "25-34": "Hợp đồng kinh doanh béo bở, thỏa thuận tài chính.",
+  "1-26": "Bí mật sắp được tiết lộ, tin tức về việc học hành/thi cử.",
+  "24-26": "Tình yêu thầm kín, người thương bí mật.",
+  "26-27": "Bí mật được viết ra giấy/email, tài liệu học thuật.",
+  "7-26": "Bí mật đen tối, sự lừa dối được che giấu tinh vi.",
+  "26-31": "Bí mật được phơi bày ra ánh sáng, thi cử đỗ đạt rực rỡ.",
+  "26-33": "Giải mã được bí mật, tìm ra kiến thức cốt lõi.",
+  "26-34": "Sổ sách tài chính, kế toán, học về đầu tư kinh doanh.",
+  "27-31": "Tin vui trên văn bản, đỗ kỳ thi, thông báo thành công.",
+  "27-34": "Hóa đơn tài chính, chứng từ chuyển khoản, hợp đồng kinh tế.",
+  "28-29": "Sự kết nối trực tiếp giữa hai nhân vật chính trong trải bài.",
+  "24-28": "Người đàn ông đang yêu say đắm, ấm áp và tình cảm.",
+  "25-28": "Người đàn ông đã kết hôn hoặc sẵn sàng cam kết nghiêm túc.",
+  "14-28": "Người đàn ông khôn ngoan, mưu mẹo hoặc đang tập trung cao độ vào công việc.",
+  "26-28": "Người đàn ông kín tiếng, có bí mật riêng hoặc ham học hỏi.",
+  "15-28": "Người đàn ông quyền lực, giàu có, trưởng thành hoặc có tính chiếm hữu.",
+  "28-31": "Người đàn ông thành đạt, lạc quan, tỏa sáng.",
+  "18-28": "Người đàn ông trung thành, đáng tin cậy, người bạn tốt.",
+  "28-34": "Người đàn ông kinh doanh giỏi, tài chính dồi dào.",
+  "24-29": "Người phụ nữ đang yêu chân thành, giàu lòng trắc ẩn.",
+  "6-29": "Người phụ nữ đang bối rối, lo âu hoặc che giấu tâm sự.",
+  "25-29": "Người phụ nữ đã có gia đình hoặc sắp kết hôn/ký hợp đồng.",
+  "9-29": "Người phụ nữ xinh đẹp, duyên dáng, đang đón nhận niềm vui.",
+  "26-29": "Người phụ nữ bí ẩn, trí thức, nội tâm sâu sắc.",
+  "14-29": "Người phụ nữ sắc sảo, tính toán hoặc bận rộn với công việc.",
+  "29-32": "Người phụ nữ nhạy cảm, lãng mạn, giàu trực giác và sáng tạo.",
+  "17-29": "Người phụ nữ đang thay đổi tích cực hoặc đang mang thai.",
+  "29-34": "Người phụ nữ độc lập tài chính, làm kinh doanh giỏi.",
+  "4-30": "Gia đình bình yên hòa thuận, nhà của ông bà/cha mẹ.",
+  "24-30": "Tình yêu thuần khiết, sâu lắng và bền bỉ theo năm tháng.",
+  "5-30": "Sống thọ, sức khỏe bình an, sự trưởng thành tâm linh sâu sắc.",
+  "25-30": "Hôn nhân lâu năm (đám cưới bạc/vàng), cam kết đạo đức.",
+  "7-30": "Sự giả tạo đạo đức, người lớn tuổi nhưng không trung thực.",
+  "30-31": "Cuộc sống viên mãn, thanh thản và hạnh phúc trọn vẹn.",
+  "11-30": "Phá vỡ sự bình yên, xung đột kéo dài nhiều năm.",
+  "30-34": "Tài chính vững vàng khi về hưu, thu nhập ổn định lâu dài.",
+  "15-30": "Người cố vấn quyền lực, lãnh đạo lớn tuổi đáng kính.",
+  "30-35": "Sự bình yên vững chắc trọn đời.",
+  "1-31": "Tin vui đại thắng, cơ hội thành công đến rất nhanh.",
+  "31-33": "Thành công vang dội và chắc chắn 100%.",
+  "31-34": "Thành công tài chính rực rỡ, giàu sang phú quý.",
+  "31-35": "Thành công vững chắc và rực rỡ lâu dài.",
+  "3-32": "Du lịch lãng mạn, hành trình tìm cảm hứng sáng tạo.",
+  "25-32": "Cam kết đầy cảm xúc, lễ đính hôn/cưới lãng mạn.",
+  "6-32": "Cảm xúc bất ổn, tâm trạng u uất, ảo tưởng.",
+  "26-32": "Nghiên cứu tâm lý/huyền học, viết lách sáng tạo, cảm xúc giấu kín.",
+  "16-32": "Danh tiếng tỏa sáng, nguồn cảm hứng nghệ thuật dạt dào.",
+  "31-32": "Sự hòa hợp âm dương trọn vẹn, thành công cả lý trí lẫn cảm xúc.",
+  "20-32": "Sự kiện buổi tối, danh tiếng vang xa trong cộng đồng.",
+  "32-34": "Thu nhập hàng tháng ổn định, kiếm tiền từ nghệ thuật/sáng tạo.",
+  "24-32": "Tình yêu cực kỳ lãng mạn, sâu đậm và say đắm.",
+  "32-35": "Sự công nhận bền vững trong sự nghiệp.",
+  "1-33": "Tin tức mang tính bước ngoặt, câu trả lời đến ngay lập tức.",
+  "24-33": "Chìa khóa mở cửa trái tim, tình yêu định mệnh.",
+  "4-33": "Mua được nhà, nhận chìa khóa nhà mới, giải pháp cho gia đình.",
+  "25-33": "Hợp đồng chắc chắn được ký kết, cam kết then chốt.",
+  "6-33": "Giải tỏa mọi nghi ngờ, tìm thấy ánh sáng sau hoang mang.",
+  "21-33": "Tìm ra cách vượt qua trở ngại tưởng chừng bất khả thi.",
+  "33-34": "Mở khóa dòng tiền, bí quyết làm giàu thành công.",
+  "34-35": "Tài chính ổn định vững vàng, kinh doanh bền bỉ.",
+  "6-35": "Sự ổn định bị lung lay bởi nghi ngờ và bất an.",
+  "14-35": "Công việc ổn định lâu dài nhưng cần sự khôn khéo.",
+  "1-36": "Tin tức nặng nề, thông báo về một trách nhiệm/thử thách sắp tới.",
+  "24-36": "Tình yêu đầy hy sinh và thử thách, duyên nợ sâu nặng.",
+  "4-36": "Gánh nặng gia đình, trách nhiệm lớn với người thân, nhà thờ.",
+  "25-36": "Cam kết nặng nề trách nhiệm, hôn nhân nhiều thử thách.",
+  "31-36": "Vượt qua thử thách nghiệt ngã để chạm tới ánh sáng vinh quang.",
+  "33-36": "Tìm ra chìa khóa giải thoát khỏi gánh nặng định mệnh.",
+  "16-36": "Đức tin soi sáng bóng tối, hy vọng giúp vượt qua nghịch cảnh.",
+  "34-36": "Gánh nặng tài chính, nợ nần hoặc đóng góp tiền bạc cho từ thiện."
+ }
 }
