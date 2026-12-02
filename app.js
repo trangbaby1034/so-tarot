@@ -230,7 +230,7 @@
         this.spreads = (data.spreads || []).map(sp => {
           const parts = String(sp.name_vi || sp.id).split(' · ');
           const label = parts[1] || parts[0];
-          const out = { id: sp.id, label, hint: parts[1] ? parts[0] + (sp.note ? ' — ' + sp.note : '') : (sp.note || ''), positions: sp.positions || [], count: sp.count || 0 };
+          const out = { id: sp.id, label, hint: parts[1] ? parts[0] + (sp.note ? ' — ' + sp.note : '') : (sp.note || ''), positions: (sp.positions || []).map(p => typeof p === 'string' ? p : (p && p.label) || ''), count: sp.count || 0 };
           if (sp.layout === 'pyramid' && sp.rows) { out.layout = 'pyramid'; out.rows = sp.rows; }
           if (sp.anchors) {
             out.layout = 'anchors'; out.anchors = sp.anchors; out.anchorOrder = sp.anchor_order; out.start = sp.start;
@@ -473,7 +473,7 @@
   /* ---------------- Bố cục bàn trải ---------------- */
   // Khối = một lá hoặc một nhóm (lá neo + các lá biểu tượng)
   function buildBlocks(hand, sp) {
-    const showLabels = hand.some(it => it.pos) && hand.length <= 12;
+    const showLabels = hand.some(it => it.label);
     const L = showLabels ? 0.34 : 0;
     const R = deck().ratio;
     if (sp && sp.layout === 'anchors') {
@@ -528,7 +528,7 @@
     if (sp && sp.layout === 'coords' && sp.coords && hand.length === sp.coords.length) return coordsLayout(hand, sp, area);
     const spec = buildBlocks(hand, sp);
     const gx = spec.type === 'groups' ? 0.42 : 0.3;
-    const gy = 0.34;
+    const gy = sp && sp.layout === 'pyramid' ? 0.2 : 0.34;
     let best = null;
     candidates(spec, sp).forEach(rows => {
       const rw = rows.map(r => r.reduce((s, b) => s + b.w, 0) + gx * (r.length - 1));
@@ -627,10 +627,19 @@
       });
       return out;
     }
-    return Array.from({ length: sp.count }, (_, i) => {
+    const hand = Array.from({ length: sp.count }, (_, i) => {
       const p = sp.positions[i] || '';
       return { card: null, pos: p, label: sp.labels ? (sp.labels[i] || '') : (sp.count > 1 ? p : ''), rot: (sp.rot && sp.rot[i]) || 0 };
     });
+    trimLabels(hand);
+    return hand;
+  }
+
+  // Bỏ chữ dưới lá nếu nhiều lá mà chữ dài (tránh chồng chữ, để lá to hơn)
+  function trimLabels(hand) {
+    const labels = hand.filter(it => !it.anchor).map(it => it.label || '');
+    const longest = Math.max(0, ...labels.map(l => l.length));
+    if (labels.length > 5 && longest > 10) hand.forEach(it => { if (!it.anchor) it.label = ''; });
   }
 
   /* ---------------- Bắt đầu một lần trải ---------------- */
@@ -1158,9 +1167,8 @@
       `<button type="button" data-deck="${id}" class="${id === R.deck ? 'active' : ''}">${DECKS[id].title}</button>`).join('');
     $('roomFilters').innerHTML = d.filters.length > 1 ? d.filters.map(([id, label]) =>
       `<button type="button" data-f="${id}" class="${id === R.filter ? 'active' : ''}">${label}</button>`).join('') : '';
-    const q = R.q.toLowerCase();
-    roomList = d.cards.filter(c => d.filter(c, R.filter)).filter(c => !q ||
-      [c.name_en, c.name_vi, ...(c.keywords || [])].join(' ').toLowerCase().includes(q));
+    roomList = searchCards(R.deck, d.cards.filter(c => d.filter(c, R.filter)), R.q);
+    $('roomSearch').placeholder = SEARCH_HINT[R.deck];
     $('roomNote').textContent = R.mode === 'manual'
       ? 'Chạm vào đúng những lá bạn đã rút, theo thứ tự.'
       : `${roomList.length} lá`;
@@ -1175,6 +1183,69 @@
     }).join('');
     $grid.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
     renderTray();
+  }
+
+  /* Tìm kiếm thông minh: số Lenormand, cách gọi bộ Tarot, số La Mã */
+  const SEARCH_HINT = {
+    tarot: 'Tìm: 5 cốc, page kiếm, át tiền, XVI, The Moon…',
+    lenormand: 'Tìm theo số hoặc tên: 5, 28, Cây, Nhẫn…',
+    tealeaf: 'Tìm theo tên hoặc từ khoá…'
+  };
+  const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+  const SUIT_WORDS = {
+    wands: ['wands', 'wand', 'gay', 'bo gay'],
+    cups: ['cups', 'cup', 'coc', 'chen', 'bo coc'],
+    swords: ['swords', 'sword', 'kiem', 'bo kiem'],
+    pentacles: ['pentacles', 'pentacle', 'pents', 'pent', 'coins', 'coin', 'tien', 'xu', 'bo tien']
+  };
+  const RANK_WORDS = {
+    1: ['ace', 'at', '1', 'mot'], 2: ['2', 'two', 'hai'], 3: ['3', 'three', 'ba'], 4: ['4', 'four', 'bon', 'tu'],
+    5: ['5', 'five', 'nam'], 6: ['6', 'six', 'sau'], 7: ['7', 'seven', 'bay'], 8: ['8', 'eight', 'tam'],
+    9: ['9', 'nine', 'chin'], 10: ['10', 'ten', 'muoi'],
+    11: ['page', 'tieu dong', 'thi dong', 'tieu dong', '11'], 12: ['knight', 'hiep si', 'ky si', '12'],
+    13: ['queen', 'hoang hau', 'nu hoang', '13'], 14: ['king', 'vua', 'quoc vuong', '14']
+  };
+  const ROMAN_RE = /^(x{0,2})(ix|iv|v?i{0,3})$/;
+  function romanToInt(r) {
+    if (!r || !ROMAN_RE.test(r)) return null;
+    const v = { i: 1, v: 5, x: 10 };
+    let n = 0;
+    for (let i = 0; i < r.length; i++) { const a = v[r[i]], b = v[r[i + 1]] || 0; n += a < b ? -a : a; }
+    return n;
+  }
+  const cardNum = c => parseInt(String(c.id).replace(/\D/g, ''), 10);
+
+  function searchCards(deckId, cards, raw) {
+    const q = fold(raw).replace(/\s+/g, ' ').trim();
+    if (!q) return cards;
+    if (deckId === 'lenormand' && /^\d{1,2}$/.test(q)) return cards.filter(c => c.number === Number(q));
+    if (deckId === 'tarot') {
+      const hit = tarotQuery(cards, q);
+      if (hit) return hit;
+    }
+    return cards.filter(c => fold([c.name_en, c.name_vi, ...(c.keywords || []), ...(c.kw_up || []), ...(c.kw_full || []), c.kw_core || ''].join(' ')).includes(q));
+  }
+  function tarotQuery(cards, q) {
+    if (q === '0' || q === 'zero') return cards.filter(c => c.arcana === 'major' && cardNum(c) === 0);
+    const roman = romanToInt(q);
+    if (roman != null && roman <= 21 && q.length <= 5) return cards.filter(c => c.arcana === 'major' && cardNum(c) === roman);
+    let suit = null, rest = ' ' + q + ' ';
+    for (const [k, words] of Object.entries(SUIT_WORDS)) {
+      for (const w of words.sort((a, b) => b.length - a.length)) {
+        if (rest.includes(' ' + w + ' ')) { suit = k; rest = rest.replace(' ' + w + ' ', ' '); break; }
+      }
+      if (suit) break;
+    }
+    rest = rest.replace(/\b(of|cua|la)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    let rank = null;
+    for (const [n, words] of Object.entries(RANK_WORDS)) if (words.includes(rest)) { rank = Number(n); break; }
+    if (suit && rank) return cards.filter(c => c.suit === suit && cardNum(c) === rank);
+    if (suit && !rest) return cards.filter(c => c.suit === suit);
+    if (!suit && /^\d{1,2}$/.test(q)) {
+      const n = Number(q);
+      return cards.filter(c => (c.arcana === 'major' && cardNum(c) === n) || (c.arcana !== 'major' && cardNum(c) === n));
+    }
+    return null;
   }
 
   $('roomDecks').addEventListener('click', e => {
@@ -1343,6 +1414,7 @@
       return { card, rev: !!c.reversed, group: c.group, pos, label: (!isAnchors && n > 1 && n <= 12) ? pos : '' };
     }).filter(Boolean);
     if (isAnchors && items.some(it => it.group == null)) return;
+    if (!isAnchors) trimLabels(items);
     presentHand(j.deckId, items, sp, 'journal', j.question || '');
   });
   $('journalClear').addEventListener('click', e => {
