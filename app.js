@@ -1,14 +1,12 @@
 /* ============================================================
-   XEM BÀI — App Logic (Cinema Mode + Ribbon Shuffle + Library + Manual + Journal)
+   PHÒNG CHIÊM NGHIỆM — Logic ứng dụng thuần túy, mượt mà
    ============================================================ */
 (function () {
   'use strict';
 
-  const JOURNAL_STORAGE_KEY = 'xem-bai-salon-journal-v1';
+  const STORAGE_KEY = 'chiem-nghiem-journal-v1';
 
-  /* ---------- Shared Utilities ---------- */
-
-  function escapeHtml(str) {
+  function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -16,67 +14,63 @@
       .replace(/"/g, '&quot;');
   }
 
-  function toRoman(num) {
+  function roman(num) {
     if (num === 0) return '0';
     const vals = [1000,900,500,400,100,90,50,40,10,9,5,4,1];
     const syms = ['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I'];
-    let result = '';
+    let out = '';
     for (let i = 0; i < vals.length; i++) {
-      while (num >= vals[i]) {
-        result += syms[i];
-        num -= vals[i];
-      }
+      while (num >= vals[i]) { out += syms[i]; num -= vals[i]; }
     }
-    return result;
+    return out;
   }
 
-  function secureRandom(max) {
-    const arr = new Uint32Array(1);
-    crypto.getRandomValues(arr);
-    return arr[0] % max;
+  function randInt(max) {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0] % max;
   }
 
-  function coinFlip() {
-    const arr = new Uint8Array(1);
-    crypto.getRandomValues(arr);
-    return arr[0] < 128;
+  function flipCoin() {
+    const buf = new Uint8Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0] < 128;
   }
 
-  function shuffleDeck(cards) {
-    const a = cards.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = secureRandom(i + 1);
-      [a[i], a[j]] = [a[j], a[i]];
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
     }
-    return a;
+    return arr;
   }
 
-  const pad2 = n => String(n).padStart(2, '0');
+  const twoDigit = n => String(n).padStart(2, '0');
 
-  /* ---------- Hình minh họa ---------- */
-
-  const RWS_MAJOR_FILES = ['00_Fool','01_Magician','02_High_Priestess','03_Empress','04_Emperor',
+  /* ---------- Hình ảnh & Biểu tượng ---------- */
+  const RWS_MAJOR = ['00_Fool','01_Magician','02_High_Priestess','03_Empress','04_Emperor',
     '05_Hierophant','06_Lovers','07_Chariot','08_Strength','09_Hermit','10_Wheel_of_Fortune',
     '11_Justice','12_Hanged_Man','13_Death','14_Temperance','15_Devil','16_Tower','17_Star',
     '18_Moon','19_Sun','20_Judgement','21_World'];
-  const RWS_SUIT_PREFIX = { wands: 'Wands', cups: 'Cups', swords: 'Swords', pentacles: 'Pents' };
+  const RWS_SUIT = { wands: 'Wands', cups: 'Cups', swords: 'Swords', pentacles: 'Pents' };
 
-  function tarotImageUrl(card) {
+  function tarotFallback(card) {
     const n = parseInt(String(card.id).replace(/\D/g, ''), 10);
     if (isNaN(n)) return '';
     let file;
     if (card.arcana === 'major') {
-      if (!RWS_MAJOR_FILES[n]) return '';
-      file = 'RWS_Tarot_' + RWS_MAJOR_FILES[n] + '.jpg';
+      if (!RWS_MAJOR[n]) return '';
+      file = 'RWS_Tarot_' + RWS_MAJOR[n] + '.jpg';
     } else {
-      const pre = RWS_SUIT_PREFIX[card.suit];
+      const pre = RWS_SUIT[card.suit];
       if (!pre) return '';
       file = pre + String(n).padStart(2, '0') + '.jpg';
     }
     return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + file + '?width=400';
   }
 
-  function lenormandImageUrl(card) {
+  function lenormandFallback(card) {
     const n = Number(card.number);
     if (!n || n < 1 || n > 36) return '';
     const x = String(2 * n - 1).padStart(2, '0');
@@ -84,41 +78,40 @@
     return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=400';
   }
 
-  window.__artFallback = function (img) {
-    const face = img.closest('.card-face');
+  window.__handleArtError = function (img) {
+    const side = img.closest('.card-side');
     const fb = img.dataset.fb;
     if (fb) {
       img.dataset.fb = '';
       img.src = fb;
-      if (face) face.classList.add('art-fallback');
+      if (side) side.classList.add('art-fallback');
     } else {
       img.remove();
-      if (face) face.classList.remove('has-art');
+      if (side) side.classList.remove('has-art');
     }
   };
 
-  function customArt(localUrl, fallbackUrl, alt, ribbonText) {
-    return `<img class="card-art" src="${localUrl}" data-fb="${fallbackUrl || ''}" alt="${escapeHtml(alt)}" loading="lazy" onerror="__artFallback(this)">` +
-      (ribbonText ? `<div class="card-ribbon">${escapeHtml(ribbonText)}</div>` : '');
+  function artMarkup(src, fb, alt, label) {
+    return `<img class="card-art-img" src="${src}" data-fb="${fb || ''}" alt="${esc(alt)}" loading="lazy" onerror="__handleArtError(this)">` +
+      (label ? `<div class="card-title-tag">${esc(label)}</div>` : '');
   }
 
-  function getCardThumbInfo(deckId, card) {
-    if (deckId === 'tarot') return { src: `images/tarot/${card.id}.png`, fb: tarotImageUrl(card) };
-    if (deckId === 'lenormand') return { src: `images/lenormand-web/${pad2(card.number)}.webp`, fb: lenormandImageUrl(card) };
+  function thumbSource(deckId, card) {
+    if (deckId === 'tarot') return { src: `images/tarot/${card.id}.png`, fb: tarotFallback(card) };
+    if (deckId === 'lenormand') return { src: `images/lenormand-web/${twoDigit(card.number)}.webp`, fb: lenormandFallback(card) };
     return { src: `images/tealeaf-web/${card.id}.webp`, fb: '' };
   }
 
-  const TEALEAF_ICONS = {"career": "💼", "happiness": "🎈", "love": "💕", "marriage": "💒", "success": "🏆", "wealth": "💰", "january": "❄️", "february": "💌", "march": "🌱", "april": "🌧️", "may": "🌼", "june": "🍓", "july": "🌻", "august": "🍉", "september": "🍂", "october": "🎃", "november": "🍁", "december": "🎄", "angel": "👼", "ant": "🐜", "apple": "🍎", "archway": "⛩️", "arrow": "🏹", "ax": "🪓", "bag": "👜", "barrel": "🛢️", "basket": "🧺", "bat": "🦇", "bear": "🐻", "beetle": "🪲", "bell": "🔔", "bird - flying": "🕊️", "bird - perched": "🐦", "boat": "⛵", "boot": "👢", "bouquet": "💐", "bow": "🎀", "bowl": "🥣", "box": "📦", "bread": "🍞", "bridge": "🌉", "broken bridge": "🚧", "broken ring": "💔", "broken wishbone": "🦴", "broom": "🧹", "bull": "🐂", "butterfly": "🦋", "camel": "🐫", "candle": "🕯️", "cane": "🦯", "carriage": "🚃", "carrot": "🥕", "casket": "⚱️", "cat": "🐈", "caterpillar": "🐛", "chain": "⛓️", "chair - empty": "🪑", "chair - filled": "🪑", "claw": "🐾", "clouds": "☁️", "club": "🏑", "cobweb": "🕸️", "coins": "🪙", "cracked cup": "🍵", "crib": "👶", "crown": "👑", "cup": "☕", "dagger": "🗡️", "dark man": "🧔", "dark woman": "👩‍🦱", "desk": "🗃️", "diamond": "💎", "dog": "🐕", "dogs": "🐕🐕", "dog - barking": "🐶", "dog - close up": "🐶", "dog - far away": "🐕", "dolphin": "🐬", "door": "🚪", "dragon": "🐉", "eagle": "🦅", "ear": "👂", "egg": "🥚", "elephant": "🐘", "eye": "👁️", "fair man": "👱‍♂️", "fair woman": "👱‍♀️", "fan": "🌬️", "feather": "🪶", "finger": "☝️", "fire": "🔥", "firecracker": "🧨", "flag": "🚩", "flowers": "🌸", "flute": "🎶", "fly": "🪰", "forest": "🌲", "four-leaf clover": "🍀", "fox": "🦊", "frying pan": "🍳", "funnel": "🔻", "gavel": "🔨", "goldfish": "🐠", "gong": "🥁", "grapes": "🍇", "grasshopper": "🦗", "hammock": "🏝️", "hand": "✋", "handshake": "🤝", "harp": "🎼", "hat": "🎩", "haystack": "🌾", "heart": "❤️", "hills": "⛰️", "horse": "🐎", "horseshoe": "🧲", "inkpot": "🖋️", "jug": "🏺", "kangaroo": "🦘", "key": "🔑", "kite": "🪁", "knot": "🪢", "ladder": "🪜", "leg": "🦵", "lightning": "⚡", "lily": "🌼", "lion": "🦁", "lobster": "🦞", "man": "👨", "mice": "🐭", "money path": "🛣️", "moon": "🌙", "mountain": "🏔️", "mountain road": "🛤️", "mule": "🐴", "needle & thread": "🪡", "nest": "🐣", "older man": "👴", "older woman": "👵", "owl": "🦉", "pail": "🪣", "parrot": "🦜", "peacock": "🦚", "pig": "🐖", "pin": "📌", "pineapple": "🍍", "purse": "👛", "quill": "✒️", "rabbit": "🐇", "rainbow": "🌈", "ram": "🐏", "rat": "🐀", "ring": "💍", "rooster": "🐓", "rose": "🌹", "scales": "⚖️", "scissors": "✂️", "sea horse": "🌊", "shark": "🦈", "shield": "🛡️", "skull": "💀", "spear": "🔱", "staff": "🪄", "star": "⭐", "stork": "🦢", "sun": "☀️", "sunrise": "🌅", "table": "🍽️", "tankard": "🍺", "target": "🎯", "teapot": "🫖", "teardrops": "💧", "tent": "⛺", "throne": "🏰", "tiger": "🐅", "torch": "🔦", "tortoise": "🐢", "tower": "🗼", "tree": "🌳", "tulip": "🌷", "turkey": "🦃", "unicorn": "🦄", "v": "✌️", "valley": "🏞️", "vase": "🫗", "vine": "🍃", "vulture": "🦅", "wall": "🧱", "wedge": "🔺", "weeping willow": "🌿", "well": "⛲", "whale": "🐋", "wheel": "🛞", "windchimes": "🎐", "wishbone": "🦴", "woman": "👩", "wreath": "🏵️", "yoke": "🪵", "younger man": "👦", "younger woman": "👧"};
-  function tealeafIcon(card) {
-    return TEALEAF_ICONS[String(card.name_en || '').toLowerCase()] || '';
+  const TEALEAF_GLYPHS = {"career": "💼", "happiness": "🎈", "love": "💕", "marriage": "💒", "success": "🏆", "wealth": "💰", "january": "❄️", "february": "💌", "march": "🌱", "april": "🌧️", "may": "🌼", "june": "🍓", "july": "🌻", "august": "🍉", "september": "🍂", "october": "🎃", "november": "🍁", "december": "🎄", "angel": "👼", "ant": "🐜", "apple": "🍎", "archway": "⛩️", "arrow": "🏹", "ax": "🪓", "bag": "👜", "barrel": "🛢️", "basket": "🧺", "bat": "🦇", "bear": "🐻", "beetle": "🪲", "bell": "🔔", "bird - flying": "🕊️", "bird - perched": "🐦", "boat": "⛵", "boot": "👢", "bouquet": "💐", "bow": "🎀", "bowl": "🥣", "box": "📦", "bread": "🍞", "bridge": "🌉", "broken bridge": "🚧", "broken ring": "💔", "broken wishbone": "🦴", "broom": "🧹", "bull": "🐂", "butterfly": "🦋", "camel": "🐫", "candle": "🕯️", "cane": "🦯", "carriage": "🚃", "carrot": "🥕", "casket": "⚱️", "cat": "🐈", "caterpillar": "🐛", "chain": "⛓️", "chair - empty": "🪑", "chair - filled": "🪑", "claw": "🐾", "clouds": "☁️", "club": "🏑", "cobweb": "🕸️", "coins": "🪙", "cracked cup": "🍵", "crib": "👶", "crown": "👑", "cup": "☕", "dagger": "🗡️", "dark man": "🧔", "dark woman": "👩‍🦱", "desk": "🗃️", "diamond": "💎", "dog": "🐕", "dogs": "🐕🐕", "dog - barking": "🐶", "dog - close up": "🐶", "dog - far away": "🐕", "dolphin": "🐬", "door": "🚪", "dragon": "🐉", "eagle": "🦅", "ear": "👂", "egg": "🥚", "elephant": "🐘", "eye": "👁️", "fair man": "👱‍♂️", "fair woman": "👱‍♀️", "fan": "🌬️", "feather": "🪶", "finger": "☝️", "fire": "🔥", "firecracker": "🧨", "flag": "🚩", "flowers": "🌸", "flute": "🎶", "fly": "🪰", "forest": "🌲", "four-leaf clover": "🍀", "fox": "🦊", "frying pan": "🍳", "funnel": "🔻", "gavel": "🔨", "goldfish": "🐠", "gong": "🥁", "grapes": "🍇", "grasshopper": "🦗", "hammock": "🏝️", "hand": "✋", "handshake": "🤝", "harp": "🎼", "hat": "🎩", "haystack": "🌾", "heart": "❤️", "hills": "⛰️", "horse": "🐎", "horseshoe": "🧲", "inkpot": "🖋️", "jug": "🏺", "kangaroo": "🦘", "key": "🔑", "kite": "🪁", "knot": "🪢", "ladder": "🪜", "leg": "🦵", "lightning": "⚡", "lily": "🌼", "lion": "🦁", "lobster": "🦞", "man": "👨", "mice": "🐭", "money path": "🛣️", "moon": "🌙", "mountain": "🏔️", "mountain road": "🛤️", "mule": "🐴", "needle & thread": "🪡", "nest": "🐣", "older man": "👴", "older woman": "👵", "owl": "🦉", "pail": "🪣", "parrot": "🦜", "peacock": "🦚", "pig": "🐖", "pin": "📌", "pineapple": "🍍", "purse": "👛", "quill": "✒️", "rabbit": "🐇", "rainbow": "🌈", "ram": "🐏", "rat": "🐀", "ring": "💍", "rooster": "🐓", "rose": "🌹", "scales": "⚖️", "scissors": "✂️", "sea horse": "🌊", "shark": "🦈", "shield": "🛡️", "skull": "💀", "spear": "🔱", "staff": "🪄", "star": "⭐", "stork": "🦢", "sun": "☀️", "sunrise": "🌅", "table": "🍽️", "tankard": "🍺", "target": "🎯", "teapot": "🫖", "teardrops": "💧", "tent": "⛺", "throne": "🏰", "tiger": "🐅", "torch": "🔦", "tortoise": "🐢", "tower": "🗼", "tree": "🌳", "tulip": "🌷", "turkey": "🦃", "unicorn": "🦄", "v": "✌️", "valley": "🏞️", "vase": "🫗", "vine": "🍃", "vulture": "🦅", "wall": "🧱", "wedge": "🔺", "weeping willow": "🌿", "well": "⛲", "whale": "🐋", "wheel": "🛞", "windchimes": "🎐", "wishbone": "🦴", "woman": "👩", "wreath": "🏵️", "yoke": "🪵", "younger man": "👦", "younger woman": "👧"};
+  function tealeafGlyph(card) {
+    return TEALEAF_GLYPHS[String(card.name_en || '').toLowerCase()] || '';
   }
 
-  /* ---------- Deck Configurations ---------- */
+  /* ---------- Cấu hình 3 bộ bài ---------- */
+  const TAROT_SLOTS = ['Quá khứ', 'Hiện tại', 'Tương lai'];
+  const TAROT_SUITS = { wands: 'Bộ Gậy', cups: 'Bộ Cốc', swords: 'Bộ Kiếm', pentacles: 'Bộ Tiền' };
 
-  const TAROT_POSITIONS = ['Quá khứ', 'Hiện tại', 'Tương lai'];
-  const TAROT_SUIT_NAMES = { wands: 'Bộ Gậy', cups: 'Bộ Cốc', swords: 'Bộ Kiếm', pentacles: 'Bộ Tiền' };
-
-  const DECK_CONFIGS = {
+  const DECKS = {
     tarot: {
       id: 'tarot',
       title: 'Tarot',
@@ -137,59 +130,37 @@
         { id: 'swords', label: 'Bộ Kiếm' },
         { id: 'pentacles', label: 'Bộ Tiền' }
       ],
-      filterCard: function (card, f) {
-        if (f === 'all') return true;
-        if (f === 'major') return card.arcana === 'major';
-        return card.suit === f;
+      filterCard: (c, f) => f === 'all' ? true : (f === 'major' ? c.arcana === 'major' : c.suit === f),
+      usesGridMeanings: sp => sp === 3 || sp === 'manual',
+      usesModalOnly: () => false,
+      slotTitle: (i, sp) => sp === 'manual' ? `Lá #${i + 1}` : (sp === 3 ? TAROT_SLOTS[i] : ''),
+      headingTitle: (i, c, sp) => sp === 'manual' ? `Lá #${i + 1} · ${c.name_en}` : (sp === 3 ? `${TAROT_SLOTS[i]} · ${c.name_en}` : c.name_en),
+      isCenter: () => false,
+      isHighlight: () => false,
+      hdImage: c => {
+        const u = tarotFallback(c);
+        return u ? { src: `images/tarot-hd/${c.id}.webp`, fallback: u.replace('width=400', 'width=800') } : null;
       },
-      usesMobileList: function (spread) { return spread === 3 || spread === 'manual'; },
-      usesDetailModal: function () { return false; },
-      getPositionLabel: function (idx, spread) {
-        if (spread === 'manual') return `Lá #${idx + 1}`;
-        return spread === 3 ? TAROT_POSITIONS[idx] : '';
-      },
-      getMeaningTitle: function (idx, card, spread) {
-        if (spread === 'manual') return `Lá #${idx + 1} · ${card.name_en}`;
-        if (spread === 3) return `${TAROT_POSITIONS[idx]} · ${card.name_en}`;
-        return card.name_en;
-      },
-      isCenterCard: function () { return false; },
-      isHighlightCard: function () { return false; },
-      getLargeImage: function (card) {
-        const u = tarotImageUrl(card);
-        return u ? { src: `images/tarot-hd/${card.id}.webp`, fallback: u.replace('width=400', 'width=800') } : null;
-      },
-      buildFrontHtml: function (card, isReversed) {
-        const label = card.arcana === 'major'
-          ? { numeral: toRoman(parseInt(String(card.id).replace(/\D/g, ''), 10) || 0), suit: 'Ẩn Chính' }
-          : { numeral: '', suit: TAROT_SUIT_NAMES[card.suit] || card.suit || '' };
-        const kw = (card.keywords || []).map(k => `<span>${escapeHtml(k)}</span>`).join(' · ');
-        const reversedClass = isReversed ? ' reversed' : '';
-        const img = tarotImageUrl(card);
-        const art = customArt(`images/tarot/${escapeHtml(card.id)}.png`, img, card.name_en, card.name_en);
+      frontHtml: (c, rev) => {
+        const meta = c.arcana === 'major'
+          ? { num: roman(parseInt(String(c.id).replace(/\D/g, ''), 10) || 0), suit: 'Ẩn Chính' }
+          : { num: '', suit: TAROT_SUITS[c.suit] || c.suit || '' };
+        const kw = (c.keywords || []).map(k => `<span>${esc(k)}</span>`).join(' · ');
         return `
-          <div class="card-face card-front${reversedClass} has-art">
-            ${art}
-            <div class="card-front-frame"></div>
-            <div class="card-front-content">
-              ${label.numeral ? `<div class="card-numeral">${label.numeral}</div>` : ''}
-              <div class="card-suit-label">${escapeHtml(label.suit)}</div>
-              <div class="card-divider"></div>
-              <div class="card-name-vi">${escapeHtml(card.name_en)}</div>
-              <div class="card-divider"></div>
-              <div class="card-keywords">${kw}</div>
+          <div class="card-side card-front-face${rev ? ' reversed' : ''} has-art">
+            ${artMarkup(`images/tarot/${esc(c.id)}.png`, tarotFallback(c), c.name_en, c.name_en)}
+            <div class="card-front-inner">
+              ${meta.num ? `<div class="card-num">${meta.num}</div>` : ''}
+              <div class="card-suit">${esc(meta.suit)}</div>
+              <div class="card-name-txt">${esc(c.name_en)}</div>
+              <div class="card-kw-txt">${kw}</div>
             </div>
           </div>`;
       },
-      buildMeaningInnerHtml: function (card, isReversed) {
-        const dirLabel = isReversed ? '(Ngược)' : 'Xuôi';
-        const dirClass = isReversed ? ' reversed-label' : '';
-        const meaningText = isReversed ? card.reversed : card.upright;
-        return `
-          <p class="meaning-direction${dirClass}">${dirLabel}</p>
-          <p class="meaning-text">${escapeHtml(meaningText)}</p>
-          <p class="meaning-message">${escapeHtml(card.message)}</p>`;
-      }
+      meaningHtml: (c, rev) => `
+        <p class="dir-tag${rev ? ' rev' : ''}">${rev ? '(Ngược)' : 'Xuôi'}</p>
+        <p class="meaning-body">${esc(rev ? c.reversed : c.upright)}</p>
+        <p class="meaning-quote">${esc(c.message)}</p>`
     },
 
     lenormand: {
@@ -206,52 +177,34 @@
       ],
       defaultSpread: 1,
       filters: [{ id: 'all', label: 'Tất cả (36)' }],
-      filterCard: function () { return true; },
-      usesMobileList: function (spread) { return spread === 3 || spread === 5 || spread === 'manual'; },
-      usesDetailModal: function (spread) { return spread === 9 || spread === 36; },
-      getPositionLabel: function (idx, spread) { return spread === 'manual' ? `Lá #${idx + 1}` : ''; },
-      getMeaningTitle: function (idx, card, spread) { return spread === 'manual' ? `Lá #${idx + 1} · ${card.name_en}` : card.name_en; },
-      getLargeImage: function (card) {
-        return { src: `images/lenormand-hd/${pad2(card.number)}.webp`, fallback: lenormandImageUrl(card).replace('width=400', 'width=800') };
-      },
-      isCenterCard: function (idx, spread) { return (spread === 5 && idx === 2) || (spread === 9 && idx === 4); },
-      isHighlightCard: function (card, spread) { return spread === 36 && (card.number === 28 || card.number === 29); },
-      buildFrontHtml: function (card, _isReversed, spread) {
-        if (spread === 36) {
-          return `
-            <div class="card-face card-front card-front-lenormand card-front-compact has-art">
-              ${customArt(`images/lenormand-web/${pad2(card.number)}.webp`, lenormandImageUrl(card), card.name_en, '')}
-              <div class="card-front-frame"></div>
-              <div class="card-front-content">
-                <div class="card-numeral">${escapeHtml(card.number)}</div>
-                <div class="card-name-vi">${escapeHtml(card.name_en)}</div>
-              </div>
-            </div>`;
-        }
-        const kw = (card.keywords || []).slice(0, 3).map(k => `<span>${escapeHtml(k)}</span>`).join(' · ');
+      filterCard: () => true,
+      usesGridMeanings: sp => sp === 3 || sp === 5 || sp === 'manual',
+      usesModalOnly: sp => sp === 9 || sp === 36,
+      slotTitle: (i, sp) => sp === 'manual' ? `Lá #${i + 1}` : '',
+      headingTitle: (i, c, sp) => sp === 'manual' ? `Lá #${i + 1} · ${c.name_en}` : c.name_en,
+      hdImage: c => ({ src: `images/lenormand-hd/${twoDigit(c.number)}.webp`, fallback: lenormandFallback(c).replace('width=400', 'width=800') }),
+      isCenter: (i, sp) => (sp === 5 && i === 2) || (sp === 9 && i === 4),
+      isHighlight: (c, sp) => sp === 36 && (c.number === 28 || c.number === 29),
+      frontHtml: (c, _rev, sp) => {
+        const kw = sp === 36 ? '' : `<div class="card-kw-txt">${(c.keywords || []).slice(0, 3).map(k => `<span>${esc(k)}</span>`).join(' · ')}</div>`;
         return `
-          <div class="card-face card-front card-front-lenormand has-art">
-            ${customArt(`images/lenormand-web/${pad2(card.number)}.webp`, lenormandImageUrl(card), card.name_en, '')}
-            <div class="card-front-frame"></div>
-            <div class="card-front-content">
-              <div class="card-numeral">${escapeHtml(card.number)}</div>
-              <div class="card-divider"></div>
-              <div class="card-name-vi">${escapeHtml(card.name_en)}</div>
-              <div class="card-divider"></div>
-              <div class="card-keywords">${kw}</div>
+          <div class="card-side card-front-face card-front-lenormand has-art">
+            ${artMarkup(`images/lenormand-web/${twoDigit(c.number)}.webp`, lenormandFallback(c), c.name_en, '')}
+            <div class="card-front-inner">
+              <div class="card-num">${esc(c.number)}</div>
+              <div class="card-name-txt">${esc(c.name_en)}</div>
+              ${kw}
             </div>
           </div>`;
       },
-      buildMeaningInnerHtml: function (card) {
-        return `
-          <div class="lenormand-fields">
-            <p class="meaning-field"><strong>Ý nghĩa:</strong> ${escapeHtml(card.meaning)}</p>
-            <p class="meaning-field"><strong>Tình cảm:</strong> ${escapeHtml(card.love)}</p>
-            <p class="meaning-field"><strong>Công việc:</strong> ${escapeHtml(card.work)}</p>
-            <p class="meaning-field"><strong>Nếu là người:</strong> ${escapeHtml(card.as_person)}</p>
-          </div>
-          <p class="meaning-message">${escapeHtml(card.message)}</p>`;
-      }
+      meaningHtml: c => `
+        <div class="lenormand-list">
+          <p class="lenormand-row"><strong>Ý nghĩa:</strong> ${esc(c.meaning)}</p>
+          <p class="lenormand-row"><strong>Tình cảm:</strong> ${esc(c.love)}</p>
+          <p class="lenormand-row"><strong>Công việc:</strong> ${esc(c.work)}</p>
+          <p class="lenormand-row"><strong>Nếu là người:</strong> ${esc(c.as_person)}</p>
+        </div>
+        <p class="meaning-quote">${esc(c.message)}</p>`
     },
 
     tealeaf: {
@@ -269,86 +222,78 @@
         { id: 'house', label: '6 Nhà' },
         { id: 'month', label: '12 Tháng' }
       ],
-      filterCard: function (card, f) {
-        if (f === 'all') return true;
-        return card.group === f;
-      },
-      onLoad: function (data) {
-        const self = this;
-        self.spreadDefs = {};
-        self.spreads = (data.spreads || []).map(function (sp) {
-          self.spreadDefs[sp.id] = sp;
+      filterCard: (c, f) => f === 'all' ? true : c.group === f,
+      onLoad(data) {
+        this.spreadDefs = {};
+        this.spreads = (data.spreads || []).map(sp => {
+          this.spreadDefs[sp.id] = sp;
           return { count: sp.id, label: sp.name_vi };
         });
-        self.defaultSpread = self.spreads.length ? self.spreads[0].count : null;
+        this.defaultSpread = this.spreads.length ? this.spreads[0].count : null;
       },
-      def: function (spread) { return this.spreadDefs[spread] || null; },
-      hasAnchors: function (spread) { const d = this.def(spread); return !!(d && d.anchors); },
-      getLayout: function (spread) {
-        if (spread === 'manual') return 'flat';
-        const d = this.def(spread);
+      def(sp) { return this.spreadDefs[sp] || null; },
+      hasAnchors(sp) { const d = this.def(sp); return !!(d && d.anchors); },
+      getLayout(sp) {
+        if (sp === 'manual') return 'flat';
+        const d = this.def(sp);
         if (!d) return 'flat';
         if (d.anchors) return 'anchors';
         if (d.layout === 'pyramid') return 'pyramid';
         return 'flat';
       },
-      isSmall: function (spread) {
-        if (spread === 'manual') return false;
-        const d = this.def(spread);
+      isSmall(sp) {
+        if (sp === 'manual') return false;
+        const d = this.def(sp);
         return !d || d.anchors || (d.count || 0) > 3;
       },
-      usesMobileList: function (spread) {
-        if (spread === 'manual') return true;
-        const d = this.def(spread);
+      usesGridMeanings(sp) {
+        if (sp === 'manual') return true;
+        const d = this.def(sp);
         return !!(d && !d.anchors && d.count === 3);
       },
-      usesDetailModal: function (spread) { return this.isSmall(spread); },
-      getPositionLabel: function (idx, spread, item) {
-        if (spread === 'manual') return `Lá #${idx + 1}`;
+      usesModalOnly(sp) { return this.isSmall(sp); },
+      slotTitle(i, sp, item) {
+        if (sp === 'manual') return `Lá #${i + 1}`;
         if (item && (item.anchor || item.anchorCard)) return '';
-        const d = this.def(spread);
+        const d = this.def(sp);
         if (!d || !d.positions || d.count === 1) return '';
-        return (d.positions[idx] && d.positions[idx].label) || '';
+        return (d.positions[i] && d.positions[i].label) || '';
       },
-      getMeaningTitle: function (idx, card, spread, item) {
-        if (spread === 'manual') return `Lá #${idx + 1} · ${card.name_en}`;
-        if (item && item.anchorCard) return `${item.anchorCard.name_en} · ${card.name_en}`;
-        const pos = this.getPositionLabel(idx, spread, item);
-        return pos ? `${pos} · ${card.name_en}` : card.name_en;
+      headingTitle(i, c, sp, item) {
+        if (sp === 'manual') return `Lá #${i + 1} · ${c.name_en}`;
+        if (item && item.anchorCard) return `${item.anchorCard.name_en} · ${c.name_en}`;
+        const pos = this.slotTitle(i, sp, item);
+        return pos ? `${pos} · ${c.name_en}` : c.name_en;
       },
-      isCenterCard: function () { return false; },
-      isHighlightCard: function () { return false; },
-      buildFrontHtml: function (card, _rev, spread) {
-        const small = this.isSmall(spread);
-        const kind = card.group === 'symbol' ? '' : ' tealeaf-anchor';
-        const cap = (!small && card.caption) ? `<div class="tealeaf-caption">${escapeHtml(card.caption)}</div>` : '';
+      isCenter: () => false,
+      isHighlight: () => false,
+      frontHtml(c, _rev, sp) {
+        const small = this.isSmall(sp);
+        const anchorCls = c.group === 'symbol' ? '' : ' tealeaf-anchor';
+        const cap = (!small && c.caption) ? `<div class="tl-cap">${esc(c.caption)}</div>` : '';
+        const sym = tealeafGlyph(c);
         return `
-          <div class="card-face card-front card-front-tealeaf${kind}${small ? ' tealeaf-small' : ''} has-art">
-            ${customArt(`images/tealeaf-web/${card.id}.webp`, '', card.name_en, '')}
-            <div class="card-front-frame"></div>
-            <div class="card-front-content">
-              ${tealeafIcon(card) ? `<div class="tealeaf-icon">${tealeafIcon(card)}</div>` : ''}
-              <div class="tealeaf-name">${escapeHtml(card.name_en)}</div>
+          <div class="card-side card-front-face card-front-tealeaf${anchorCls}${small ? ' tl-small' : ''} has-art">
+            ${artMarkup(`images/tealeaf-web/${c.id}.webp`, '', c.name_en, '')}
+            <div class="card-front-inner">
+              ${sym ? `<div class="tl-symbol">${sym}</div>` : ''}
+              <div class="tl-title">${esc(c.name_en)}</div>
               ${cap}
             </div>
           </div>`;
       },
-      getLargeImage: function (card) {
-        return { src: `images/tealeaf-hd/${card.id}.webp`, fallback: '', round: true };
-      },
-      buildMeaningInnerHtml: function (card) {
-        const kw = (card.keywords || []).map(escapeHtml).join(' · ');
+      hdImage: c => ({ src: `images/tealeaf-hd/${c.id}.webp`, fallback: '', round: true }),
+      meaningHtml: c => {
+        const kw = (c.keywords || []).map(esc).join(' · ');
         return `
-          ${card.caption ? `<p class="tealeaf-meaning-caption">${escapeHtml(card.caption)}</p>` : ''}
-          ${kw ? `<p class="tealeaf-meaning-keywords">${kw}</p>` : ''}
-          <p class="meaning-text">${escapeHtml(card.meaning)}</p>`;
+          ${c.caption ? `<p class="tl-m-cap">${esc(c.caption)}</p>` : ''}
+          ${kw ? `<p class="tl-m-kw">${kw}</p>` : ''}
+          <p class="meaning-body">${esc(c.meaning)}</p>`;
       },
-      buildHandFromSymbols: function (cards, spread, perAnchor, chosenSymbols) {
-        const d = this.def(spread);
+      assembleHand(cards, sp, per, chosen) {
+        const d = this.def(sp);
         if (!d) return [];
-        if (!d.anchors) {
-          return chosenSymbols.slice(0, d.count).map(c => ({ card: c, reversed: false }));
-        }
+        if (!d.anchors) return chosen.slice(0, d.count).map(c => ({ card: c, reversed: false }));
         let anchors = cards.filter(c => c.group === d.anchors);
         if (d.anchor_order) {
           anchors = d.anchor_order.map(n => anchors.find(a => a.name_en.toLowerCase() === String(n).toLowerCase())).filter(Boolean);
@@ -359,210 +304,165 @@
         }
         const hand = [];
         let k = 0;
-        anchors.forEach(function (a, gi) {
+        anchors.forEach((a, gi) => {
           hand.push({ card: a, reversed: false, anchor: true, group: gi });
-          for (let j = 0; j < perAnchor; j++) {
-            if (chosenSymbols[k]) {
-              hand.push({ card: chosenSymbols[k++], reversed: false, anchorCard: a, group: gi });
-            }
+          for (let j = 0; j < per; j++) {
+            if (chosen[k]) hand.push({ card: chosen[k++], reversed: false, anchorCard: a, group: gi });
           }
         });
         return hand;
       },
-      draw: function (cards, spread, perAnchor) {
-        const d = this.def(spread);
+      quickDraw(cards, sp, per) {
+        const d = this.def(sp);
         if (!d) return null;
-        const symbols = shuffleDeck(cards.filter(c => c.group === 'symbol'));
-        return this.buildHandFromSymbols(cards, spread, perAnchor, symbols);
+        return this.assembleHand(cards, sp, per, shuffle(cards.filter(c => c.group === 'symbol')));
       }
     }
   };
 
-  /* ---------- State ---------- */
-  const deckCache   = {};
-  let currentTab    = 'spread';
-  let currentDeckId = 'tarot';
-  let allCards      = [];
-  let spreadCount   = DECK_CONFIGS.tarot.defaultSpread;
-  let allowReversed = false;
-  let drawnHand     = [];
-  let perAnchor     = 2;
-  const flippedSet  = new Set();
+  /* ---------- Trạng thái ---------- */
+  const cache = {};
+  let activeTab = 'spread';
+  let activeDeck = 'tarot';
+  let deckCards = [];
+  let activeSpread = DECKS.tarot.defaultSpread;
+  let allowRev = false;
+  let hand = [];
+  let perGroup = 2;
+  const flipped = new Set();
 
-  let ribbonPool    = [];
-  let ribbonPicked  = [];
-  let ribbonTarget  = 1;
+  let pool = [];
+  let picked = [];
+  let needed = 1;
 
-  let libraryFilter = 'all';
-  let manualSelected = [];
-  let journalEntries = loadJournal();
-  let hudIdleTimer = null;
+  let libFilter = 'all';
+  let manualList = [];
+  let journal = readJournal();
+  let quietTimer = null;
 
-  /* ---------- DOM ---------- */
-  const $headerTitle         = document.getElementById('headerTitle');
-  const $hudSpreadBadge      = document.getElementById('hudSpreadBadge');
-  const $cinemaHudTop        = document.getElementById('cinemaHudTop');
-  const $cinemaDockBottom    = document.getElementById('cinemaDockBottom');
-  const $hudDeckPills        = document.getElementById('hudDeckPills');
-  const $salonTabs           = document.getElementById('salonTabs');
-  const $journalCountBadge   = document.getElementById('journalCountBadge');
-  const $fullscreenBtn       = document.getElementById('fullscreenBtn');
+  /* ---------- Tham chiếu DOM ---------- */
+  const $topbar = document.getElementById('topbar');
+  const $brandDeckName = document.getElementById('brandDeckName');
+  const $brandSpreadName = document.getElementById('brandSpreadName');
+  const $deckSwitcher = document.getElementById('deckSwitcher');
+  const $navViews = document.getElementById('navViews');
+  const $journalBadge = document.getElementById('journalBadge');
 
-  // Drawer DOM
-  const $openDrawerBtn       = document.getElementById('openDrawerBtn');
-  const $dockSettingsBtn     = document.getElementById('dockSettingsBtn');
-  const $closeDrawerBtn      = document.getElementById('closeDrawerBtn');
-  const $drawerBackdrop      = document.getElementById('drawerBackdrop');
-  const $cinemaDrawer        = document.getElementById('cinemaDrawer');
-  const $deckButtons         = document.getElementById('deckButtons');
-  const $questionInput       = document.getElementById('questionInput');
-  const $activeQuestionBanner= document.getElementById('activeQuestionBanner');
-  const $spreadButtons       = document.getElementById('spreadButtons');
-  const $reversedControlGrp  = document.getElementById('reversedControlGroup');
-  const $reversedToggle      = document.getElementById('reversedToggle');
-  const $perAnchorGroup      = document.getElementById('perAnchorGroup');
-  const $perAnchorButtons    = document.getElementById('perAnchorButtons');
-  const $drawerShuffleBtn    = document.getElementById('drawerShuffleBtn');
-  const $drawerQuickDrawBtn  = document.getElementById('drawerQuickDrawBtn');
+  const $setupStrip = document.getElementById('setupStrip');
+  const $spreadOptions = document.getElementById('spreadOptions');
+  const $perAnchorGroup = document.getElementById('perAnchorGroup');
+  const $perAnchorOptions = document.getElementById('perAnchorOptions');
+  const $questionInput = document.getElementById('questionInput');
+  const $reversedGroup = document.getElementById('reversedGroup');
+  const $reversedToggle = document.getElementById('reversedToggle');
 
-  // Dock & Table DOM
-  const $shuffleRibbonBtn    = document.getElementById('shuffleRibbonBtn');
-  const $drawBtn             = document.getElementById('drawBtn');
-  const $revealAllBtn        = document.getElementById('revealAllBtn');
-  const $redrawBtn           = document.getElementById('redrawBtn');
-  const $cardsArea           = document.getElementById('cardsArea');
-  const $errorBox            = document.getElementById('errorBox');
-  const $errorText           = document.getElementById('errorText');
-  const $detailOverlay       = document.getElementById('detailOverlay');
-  const $detailTitle         = document.getElementById('detailTitle');
-  const $detailBody          = document.getElementById('detailBody');
-  const $detailCloseBtn      = document.getElementById('detailCloseBtn');
-  const $readingTable        = document.getElementById('readingTable');
-  const $emptyDrawTrigger    = document.getElementById('emptyDrawTrigger');
+  const $stage = document.getElementById('stage');
+  const $errorBox = document.getElementById('errorBox');
+  const $errorText = document.getElementById('errorText');
 
-  // Views
-  const $viewSpread          = document.getElementById('viewSpread');
-  const $viewLibrary         = document.getElementById('viewLibrary');
-  const $viewManual          = document.getElementById('viewManual');
-  const $viewJournal         = document.getElementById('viewJournal');
+  const $viewSpread = document.getElementById('viewSpread');
+  const $viewLibrary = document.getElementById('viewLibrary');
+  const $viewManual = document.getElementById('viewManual');
+  const $viewJournal = document.getElementById('viewJournal');
 
-  // Ribbon Picker DOM
-  const $ribbonPicker        = document.getElementById('ribbonPicker');
-  const $ribbonStatus        = document.getElementById('ribbonStatus');
-  const $ribbonTrack         = document.getElementById('ribbonTrack');
-  const $ribbonPrevBtn       = document.getElementById('ribbonPrevBtn');
-  const $ribbonNextBtn       = document.getElementById('ribbonNextBtn');
-  const $ribbonReshuffleBtn  = document.getElementById('ribbonReshuffleBtn');
-  const $ribbonAutoFillBtn   = document.getElementById('ribbonAutoFillBtn');
+  const $questionWhisper = document.getElementById('questionWhisper');
+  const $ritualIdle = document.getElementById('ritualIdle');
+  const $idleStartBtn = document.getElementById('idleStartBtn');
+  const $shuffleStage = document.getElementById('shuffleStage');
+  const $shuffleCounter = document.getElementById('shuffleCounter');
+  const $ribbonScroller = document.getElementById('ribbonScroller');
+  const $ribbonLeftBtn = document.getElementById('ribbonLeftBtn');
+  const $ribbonRightBtn = document.getElementById('ribbonRightBtn');
+  const $reshuffleBtn = document.getElementById('reshuffleBtn');
+  const $autoPickBtn = document.getElementById('autoPickBtn');
 
-  // Library, Manual, Journal DOM
-  const $libraryTitle        = document.getElementById('libraryTitle');
-  const $libraryCount        = document.getElementById('libraryCount');
-  const $librarySearch       = document.getElementById('librarySearch');
-  const $libraryFilters      = document.getElementById('libraryFilters');
-  const $libraryGrid         = document.getElementById('libraryGrid');
+  const $spreadCanvas = document.getElementById('spreadCanvas');
+  const $meaningsGrid = document.getElementById('meaningsGrid');
+  const $spreadCaption = document.getElementById('spreadCaption');
 
-  const $manualCountHint     = document.getElementById('manualCountHint');
-  const $manualQuestionInput = document.getElementById('manualQuestionInput');
-  const $manualSearch        = document.getElementById('manualSearch');
-  const $manualSelectedList  = document.getElementById('manualSelectedList');
-  const $manualClearBtn      = document.getElementById('manualClearBtn');
-  const $manualConfirmBtn    = document.getElementById('manualConfirmBtn');
-  const $manualGrid          = document.getElementById('manualGrid');
+  const $actionBar = document.getElementById('actionBar');
+  const $shuffleStartBtn = document.getElementById('shuffleStartBtn');
+  const $instantDrawBtn = document.getElementById('instantDrawBtn');
+  const $flipAllBtn = document.getElementById('flipAllBtn');
+  const $resetSpreadBtn = document.getElementById('resetSpreadBtn');
 
-  const $journalList         = document.getElementById('journalList');
-  const $journalClearAllBtn  = document.getElementById('journalClearAllBtn');
+  const $libraryHeading = document.getElementById('libraryHeading');
+  const $libraryMeta = document.getElementById('libraryMeta');
+  const $librarySearch = document.getElementById('librarySearch');
+  const $libraryFilters = document.getElementById('libraryFilters');
+  const $libraryGrid = document.getElementById('libraryGrid');
 
-  const $meaningsMobileList = document.createElement('section');
-  $meaningsMobileList.className = 'meanings-mobile-list hidden';
-  $cardsArea.insertAdjacentElement('afterend', $meaningsMobileList);
+  const $manualMeta = document.getElementById('manualMeta');
+  const $manualQuestion = document.getElementById('manualQuestion');
+  const $manualSearch = document.getElementById('manualSearch');
+  const $manualChips = document.getElementById('manualChips');
+  const $manualClearBtn = document.getElementById('manualClearBtn');
+  const $manualApplyBtn = document.getElementById('manualApplyBtn');
+  const $manualGrid = document.getElementById('manualGrid');
 
-  const $spreadNote = document.createElement('p');
-  $spreadNote.className = 'spread-note hidden';
-  $meaningsMobileList.insertAdjacentElement('afterend', $spreadNote);
+  const $journalStack = document.getElementById('journalStack');
+  const $journalClearBtn = document.getElementById('journalClearBtn');
 
-  /* ---------- Cinema HUD Auto-Dimming & Drawer ---------- */
+  const $modal = document.getElementById('detailModal');
+  const $modalCard = document.getElementById('modalCard');
+  const $modalTitle = document.getElementById('modalTitle');
+  const $modalContent = document.getElementById('modalContent');
+  const $modalCloseBtn = document.getElementById('modalCloseBtn');
 
-  function pokeCinemaHud() {
-    $cinemaHudTop.classList.remove('hud-dimmed');
-    $cinemaDockBottom.classList.remove('hud-dimmed');
-    clearTimeout(hudIdleTimer);
-    if ($readingTable.classList.contains('has-cards') && !$cinemaDrawer.classList.contains('open')) {
-      hudIdleTimer = setTimeout(function () {
-        $cinemaHudTop.classList.add('hud-dimmed');
-        $cinemaDockBottom.classList.add('hud-dimmed');
-      }, 3600);
+  /* ---------- Chế độ tĩnh lặng khi đang xem bài ---------- */
+  function wakeChrome() {
+    $topbar.classList.remove('quiet');
+    $setupStrip.classList.remove('quiet');
+    $actionBar.classList.remove('quiet');
+    clearTimeout(quietTimer);
+    if (hand.length > 0 && activeTab === 'spread') {
+      quietTimer = setTimeout(() => {
+        $topbar.classList.add('quiet');
+        $setupStrip.classList.add('quiet');
+        $actionBar.classList.add('quiet');
+      }, 3800);
     }
   }
 
-  function openDrawer() {
-    $cinemaDrawer.classList.add('open');
-    $drawerBackdrop.classList.remove('hidden');
-    $cinemaDrawer.setAttribute('aria-hidden', 'false');
-    pokeCinemaHud();
-  }
-
-  function closeDrawer() {
-    $cinemaDrawer.classList.remove('open');
-    $drawerBackdrop.classList.add('hidden');
-    $cinemaDrawer.setAttribute('aria-hidden', 'true');
-    pokeCinemaHud();
-  }
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
-    }
-  }
-
-  function updateHudSpreadBadge() {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    if (spreadCount === 'manual') {
-      $hudSpreadBadge.textContent = 'Tự chọn';
+  function refreshSpreadTag() {
+    const cfg = DECKS[activeDeck];
+    if (activeSpread === 'manual') {
+      $brandSpreadName.textContent = 'Tự chọn';
       return;
     }
-    const sp = cfg.spreads.find(s => s.count === spreadCount);
-    $hudSpreadBadge.textContent = sp ? sp.label.split('·')[0].trim() : '';
+    const found = cfg.spreads.find(s => s.count === activeSpread);
+    $brandSpreadName.textContent = found ? found.label : '';
   }
 
-  /* ---------- Journal Storage ---------- */
-
-  function loadJournal() {
-    try {
-      const raw = localStorage.getItem(JOURNAL_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) { return []; }
+  /* ---------- Nhật ký ---------- */
+  function readJournal() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
   }
 
-  function saveJournal() {
-    try { localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(journalEntries.slice(0, 60))); } catch (e) {}
-    updateJournalBadge();
+  function writeJournal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(journal.slice(0, 60))); } catch (e) {}
+    renderJournalBadge();
   }
 
-  function updateJournalBadge() {
-    if (!$journalCountBadge) return;
-    $journalCountBadge.textContent = String(journalEntries.length);
-    $journalCountBadge.classList.toggle('hidden', journalEntries.length === 0);
+  function renderJournalBadge() {
+    $journalBadge.textContent = String(journal.length);
+    $journalBadge.classList.toggle('hidden', journal.length === 0);
   }
 
-  function recordJournalEntry(deckId, spreadId, question, hand, modeLabel) {
-    if (!hand || !hand.length) return;
-    const cfg = DECK_CONFIGS[deckId];
-    const spObj = cfg.spreads.find(s => s.count === spreadId);
-    const spreadLabel = spreadId === 'manual' ? `Tự chọn (${hand.length} lá)` : (spObj ? spObj.label : String(spreadId));
-
-    journalEntries.unshift({
-      id: Date.now() + '-' + secureRandom(9999),
-      timestamp: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
-      deckId: deckId,
+  function saveReading(deckId, spId, q, items, mode) {
+    if (!items || !items.length) return;
+    const cfg = DECKS[deckId];
+    const spObj = cfg.spreads.find(s => s.count === spId);
+    journal.unshift({
+      id: Date.now() + '-' + randInt(9999),
+      time: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
+      deckId,
       deckTitle: cfg.title,
-      spreadId: spreadId,
-      spreadLabel: spreadLabel,
-      modeLabel: modeLabel || 'Trải bài',
-      question: (question || '').trim(),
-      items: hand.map(it => ({
+      spreadId: spId,
+      spreadLabel: spId === 'manual' ? `Tự chọn (${items.length} lá)` : (spObj ? spObj.label : String(spId)),
+      mode,
+      question: (q || '').trim(),
+      cards: items.map(it => ({
         cardId: it.card.id,
         name_en: it.card.name_en,
         name_vi: it.card.name_vi || '',
@@ -572,729 +472,666 @@
         group: it.group
       }))
     });
-    saveJournal();
+    writeJournal();
   }
 
-  /* ---------- Error & Detail Modal ---------- */
-
-  function showError(msg) {
+  /* ---------- Lỗi & Cửa sổ chi tiết ---------- */
+  function showNotice(msg) {
     $errorText.textContent = msg;
     $errorBox.classList.remove('hidden');
   }
-  function hideError() { $errorBox.classList.add('hidden'); }
 
-  function openDetailModal(idx, item) {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    $detailTitle.textContent = cfg.getMeaningTitle(idx, item.card, spreadCount, item);
-    const big = cfg.getLargeImage ? cfg.getLargeImage(item.card) : null;
-    const sheet = document.getElementById('detailSheet');
-    let artHtml = '';
-    if (big) {
-      artHtml = `<div class="detail-art${item.reversed ? ' is-reversed' : ''}${big.round ? ' is-round' : ''}">
-          <img src="${big.src}" data-fb="${big.fallback || ''}" alt="${escapeHtml(item.card.name_en)}"
-               onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.closest('.detail-art').remove();document.getElementById('detailSheet').classList.remove('with-art');}">
-        </div>`;
-    }
-    sheet.classList.toggle('with-art', !!big);
-    $detailOverlay.classList.toggle('art-open', !!big);
-    const titleText = cfg.getMeaningTitle(idx, item.card, spreadCount, item);
-    $detailBody.innerHTML = artHtml + `<div class="detail-text" data-title="${escapeHtml(titleText)}">${cfg.buildMeaningInnerHtml(item.card, item.reversed)}</div>`;
-    $detailOverlay.classList.remove('hidden');
+  function hideNotice() {
+    $errorBox.classList.add('hidden');
   }
 
-  function closeDetailModal() { $detailOverlay.classList.add('hidden'); }
+  function openDetail(idx, item) {
+    const cfg = DECKS[activeDeck];
+    const heading = cfg.headingTitle(idx, item.card, activeSpread, item);
+    $modalTitle.textContent = heading;
+    const big = cfg.hdImage ? cfg.hdImage(item.card) : null;
+    let artPart = '';
+    if (big) {
+      artPart = `
+        <div class="sheet-art${item.reversed ? ' rev' : ''}${big.round ? ' round' : ''}">
+          <img src="${big.src}" data-fb="${big.fallback || ''}" alt="${esc(item.card.name_en)}"
+               onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.closest('.sheet-art').remove();document.getElementById('modalCard').classList.remove('art-sheet');}">
+        </div>`;
+    }
+    $modalCard.classList.toggle('art-sheet', !!big);
+    $modalContent.innerHTML = artPart + `<div class="sheet-copy" data-heading="${esc(heading)}">${cfg.meaningHtml(item.card, item.reversed)}</div>`;
+    $modal.classList.remove('hidden');
+  }
 
-  /* ---------- Data Loading ---------- */
+  function closeDetail() {
+    $modal.classList.add('hidden');
+  }
 
-  async function loadDeck(deckId) {
-    const cfg = DECK_CONFIGS[deckId];
-    if (deckCache[deckId]) {
-      allCards = deckCache[deckId];
-      hideError();
+  /* ---------- Nạp dữ liệu JSON ---------- */
+  async function loadDeckData(deckId) {
+    const cfg = DECKS[deckId];
+    if (cache[deckId]) {
+      deckCards = cache[deckId];
+      hideNotice();
       return true;
     }
-
     try {
-      const res = await fetch(cfg.dataUrl);
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-      if (!data.cards || !Array.isArray(data.cards) || data.cards.length === 0) {
-        throw new Error('Dữ liệu bài không hợp lệ');
-      }
-
-      deckCache[deckId] = data.cards;
-      if (typeof cfg.onLoad === 'function') cfg.onLoad(data);
-      if (currentDeckId === deckId) {
-        allCards = data.cards;
-        hideError();
+      const resp = await fetch(cfg.dataUrl);
+      if (!resp.ok) throw new Error(resp.status);
+      const json = await resp.json();
+      if (!Array.isArray(json.cards) || json.cards.length === 0) throw new Error('Dữ liệu trống');
+      cache[deckId] = json.cards;
+      if (typeof cfg.onLoad === 'function') cfg.onLoad(json);
+      if (activeDeck === deckId) {
+        deckCards = json.cards;
+        hideNotice();
         if (cfg.dynamicSpreads) {
-          spreadCount = cfg.defaultSpread;
-          renderSpreadButtons(cfg);
-          updatePerAnchorControl(cfg);
-          updateHudSpreadBadge();
+          activeSpread = cfg.defaultSpread;
+          buildSpreadChips(cfg);
+          togglePerAnchorChip(cfg);
+          refreshSpreadTag();
         }
       }
       return true;
     } catch (err) {
-      if (currentDeckId === deckId) {
-        allCards = [];
-        showError(`Không thể đọc dữ liệu bộ ${cfg.title} (${cfg.dataUrl}).
-Chi tiết lỗi: ${err.message}`);
+      if (activeDeck === deckId) {
+        deckCards = [];
+        showNotice(`Không thể tải dữ liệu bộ ${cfg.title} (${cfg.dataUrl}).\nChi tiết: ${err.message}`);
       }
       return false;
     }
   }
 
-  /* ---------- Tab & Deck Switching ---------- */
+  /* ---------- Chuyển không gian & Bộ bài ---------- */
+  function setTab(tab) {
+    activeTab = tab;
+    $navViews.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    $viewSpread.classList.toggle('hidden', tab !== 'spread');
+    $viewLibrary.classList.toggle('hidden', tab !== 'library');
+    $viewManual.classList.toggle('hidden', tab !== 'manual');
+    $viewJournal.classList.toggle('hidden', tab !== 'journal');
+    $actionBar.classList.toggle('hidden', tab !== 'spread');
+    $setupStrip.classList.toggle('hidden', tab !== 'spread');
 
-  function switchTab(tabId) {
-    currentTab = tabId;
-    $salonTabs.querySelectorAll('.hud-mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabId);
-    });
-
-    $viewSpread.classList.toggle('hidden', tabId !== 'spread');
-    $viewLibrary.classList.toggle('hidden', tabId !== 'library');
-    $viewManual.classList.toggle('hidden', tabId !== 'manual');
-    $viewJournal.classList.toggle('hidden', tabId !== 'journal');
-    $cinemaDockBottom.classList.toggle('hidden', tabId !== 'spread');
-
-    if (tabId === 'library') renderLibraryView();
-    else if (tabId === 'manual') renderManualView();
-    else if (tabId === 'journal') renderJournalView();
+    if (tab === 'library') drawLibrary();
+    else if (tab === 'manual') drawManual();
+    else if (tab === 'journal') drawJournal();
+    wakeChrome();
   }
 
-  function renderSpreadButtons(cfg) {
-    $spreadButtons.innerHTML = '';
-    cfg.spreads.forEach(function (sp) {
+  function buildSpreadChips(cfg) {
+    $spreadOptions.innerHTML = '';
+    cfg.spreads.forEach(sp => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-spread' + (sp.count === spreadCount ? ' active' : '');
-      btn.dataset.spread = String(sp.count);
+      btn.className = 'chip-btn' + (sp.count === activeSpread ? ' active' : '');
       btn.textContent = sp.label;
-      btn.addEventListener('click', function () {
-        $spreadButtons.querySelectorAll('.btn-spread').forEach(b => b.classList.remove('active'));
+      btn.addEventListener('click', () => {
+        $spreadOptions.querySelectorAll('.chip-btn').forEach(x => x.classList.remove('active'));
         btn.classList.add('active');
-        spreadCount = sp.count;
-        updatePerAnchorControl(cfg);
-        updateHudSpreadBadge();
+        activeSpread = sp.count;
+        togglePerAnchorChip(cfg);
+        refreshSpreadTag();
       });
-      $spreadButtons.appendChild(btn);
+      $spreadOptions.appendChild(btn);
     });
   }
 
-  function updatePerAnchorControl(cfg) {
-    const show = !!(cfg.hasAnchors && cfg.hasAnchors(spreadCount));
+  function togglePerAnchorChip(cfg) {
+    const show = !!(cfg.hasAnchors && cfg.hasAnchors(activeSpread));
     $perAnchorGroup.classList.toggle('hidden', !show);
   }
 
-  function clearBoard() {
-    drawnHand = [];
-    flippedSet.clear();
-    $cardsArea.innerHTML = '';
-    $cardsArea.className = 'cards-area';
-    $meaningsMobileList.innerHTML = '';
-    $meaningsMobileList.classList.add('hidden');
-    $spreadNote.classList.add('hidden');
-    $revealAllBtn.classList.add('hidden');
-    $redrawBtn.classList.add('hidden');
-    $ribbonPicker.classList.add('hidden');
-    $activeQuestionBanner.classList.add('hidden');
-    $readingTable.classList.remove('has-cards', 'is-picking');
-    closeDetailModal();
+  function resetStage() {
+    hand = [];
+    flipped.clear();
+    $spreadCanvas.innerHTML = '';
+    $spreadCanvas.className = 'spread-canvas';
+    $meaningsGrid.innerHTML = '';
+    $meaningsGrid.classList.add('hidden');
+    $spreadCaption.classList.add('hidden');
+    $flipAllBtn.classList.add('hidden');
+    $resetSpreadBtn.classList.add('hidden');
+    $shuffleStage.classList.add('hidden');
+    $questionWhisper.classList.add('hidden');
+    $ritualIdle.classList.remove('hidden');
+    closeDetail();
+    wakeChrome();
   }
 
-  async function selectDeck(deckId) {
-    const cfg = DECK_CONFIGS[deckId];
+  async function switchDeck(deckId) {
+    const cfg = DECKS[deckId];
     if (!cfg) return;
+    activeDeck = deckId;
+    activeSpread = cfg.defaultSpread;
+    libFilter = 'all';
+    manualList = [];
 
-    currentDeckId = deckId;
-    spreadCount = cfg.defaultSpread;
-    libraryFilter = 'all';
-    manualSelected = [];
+    $deckSwitcher.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.deck === deckId));
+    $stage.className = `stage deck-${deckId}`;
+    $brandDeckName.textContent = cfg.title;
+    $reversedGroup.classList.toggle('hidden', !cfg.supportsReversed);
 
-    $deckButtons.querySelectorAll('.btn-deck').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.deck === deckId);
-    });
-    $hudDeckPills.querySelectorAll('.hud-pill').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.deck === deckId);
-    });
+    resetStage();
+    buildSpreadChips(cfg);
+    togglePerAnchorChip(cfg);
+    refreshSpreadTag();
+    await loadDeckData(deckId);
 
-    $readingTable.className = `reading-table deck-${deckId}`;
-    $headerTitle.textContent = cfg.title;
-    $reversedControlGrp.classList.toggle('hidden', !cfg.supportsReversed);
-
-    clearBoard();
-    renderSpreadButtons(cfg);
-    updatePerAnchorControl(cfg);
-    updateHudSpreadBadge();
-    await loadDeck(deckId);
-
-    if (currentTab === 'library') renderLibraryView();
-    if (currentTab === 'manual') renderManualView();
+    if (activeTab === 'library') drawLibrary();
+    if (activeTab === 'manual') drawManual();
   }
 
-  /* ---------- Seamless Shuffled Card Ribbon ---------- */
-
-  function getRequiredSymbolCount() {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    if (currentDeckId === 'tealeaf') {
-      const d = cfg.def(spreadCount);
+  /* ---------- Xào bài & Chọn từng lá mượt mà ---------- */
+  function countNeeded() {
+    const cfg = DECKS[activeDeck];
+    if (activeDeck === 'tealeaf') {
+      const d = cfg.def(activeSpread);
       if (!d) return 1;
-      if (d.anchors) return (d.anchors === 'house' ? 6 : 12) * perAnchor;
+      if (d.anchors) return (d.anchors === 'house' ? 6 : 12) * perGroup;
       return d.count || 1;
     }
-    return Number(spreadCount) || 1;
+    return Number(activeSpread) || 1;
   }
 
-  function startRibbonShuffle() {
-    if (allCards.length === 0) {
-      showError('Chưa có dữ liệu bài. Vui lòng tải lại trang.');
+  function beginShuffle() {
+    if (!deckCards.length) {
+      showNotice('Chưa có dữ liệu bài để xào.');
       return;
     }
-    closeDrawer();
-    switchTab('spread');
-    hideError();
-    clearBoard();
+    setTab('spread');
+    hideNotice();
+    resetStage();
+    $ritualIdle.classList.add('hidden');
 
-    const poolSource = currentDeckId === 'tealeaf'
-      ? allCards.filter(c => c.group === 'symbol')
-      : allCards;
-
-    ribbonPool = shuffleDeck(poolSource);
-    ribbonPicked = [];
-    ribbonTarget = getRequiredSymbolCount();
-
-    $readingTable.classList.add('is-picking');
-    $ribbonPicker.classList.remove('hidden');
+    const source = activeDeck === 'tealeaf' ? deckCards.filter(c => c.group === 'symbol') : deckCards;
+    pool = shuffle(source);
+    picked = [];
+    needed = countNeeded();
 
     const q = $questionInput.value.trim();
     if (q) {
-      $activeQuestionBanner.textContent = `« ${q} »`;
-      $activeQuestionBanner.classList.remove('hidden');
+      $questionWhisper.textContent = `« ${q} »`;
+      $questionWhisper.classList.remove('hidden');
     }
 
-    renderRibbonCards();
+    $shuffleStage.classList.remove('hidden');
+    renderRibbon();
   }
 
-  function updateRibbonStatus() {
-    const remain = ribbonTarget - ribbonPicked.length;
-    $ribbonStatus.textContent = remain > 0
-      ? `Đã rút ${ribbonPicked.length}/${ribbonTarget} lá — Chọn thêm ${remain} lá`
-      : `Đã chọn đủ ${ribbonTarget} lá!`;
+  function updateCounter() {
+    const left = needed - picked.length;
+    $shuffleCounter.textContent = left > 0
+      ? `Đã chọn ${picked.length} / ${needed} lá · Còn ${left} lá`
+      : `Đã đủ ${needed} lá`;
   }
 
-  function renderRibbonCards() {
-    $ribbonTrack.innerHTML = '';
-    updateRibbonStatus();
+  function renderRibbon() {
+    $ribbonScroller.innerHTML = '';
+    updateCounter();
 
-    ribbonPool.forEach(function (card, idx) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ribbon-card';
-      btn.setAttribute('aria-label', `Lá bài số ${idx + 1}`);
-      btn.addEventListener('click', function () {
-        if (btn.classList.contains('picked') || ribbonPicked.length >= ribbonTarget) return;
-        btn.classList.add('picked');
-        ribbonPicked.push(card);
-        updateRibbonStatus();
-        if (ribbonPicked.length >= ribbonTarget) setTimeout(finalizeRibbonPick, 240);
+    pool.forEach((card, i) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'ribbon-item';
+      el.setAttribute('aria-label', `Lá thứ ${i + 1}`);
+      el.addEventListener('click', () => {
+        if (el.classList.contains('picked') || picked.length >= needed) return;
+        el.classList.add('picked');
+        picked.push(card);
+        updateCounter();
+        if (picked.length >= needed) setTimeout(finishShufflePick, 260);
       });
-      $ribbonTrack.appendChild(btn);
+      $ribbonScroller.appendChild(el);
     });
 
-    setTimeout(function () {
-      $ribbonTrack.scrollLeft = Math.max(0, ($ribbonTrack.scrollWidth - $ribbonTrack.clientWidth) * 0.25);
+    setTimeout(() => {
+      $ribbonScroller.scrollLeft = Math.max(0, ($ribbonScroller.scrollWidth - $ribbonScroller.clientWidth) * 0.25);
     }, 30);
   }
 
-  function autoFillRemainingRibbon() {
-    const buttons = Array.from($ribbonTrack.querySelectorAll('.ribbon-card:not(.picked)'));
-    const shuffledBtns = shuffleDeck(buttons);
-    while (ribbonPicked.length < ribbonTarget && shuffledBtns.length > 0) {
-      const b = shuffledBtns.pop();
-      const idx = Array.from($ribbonTrack.children).indexOf(b);
-      b.classList.add('picked');
-      ribbonPicked.push(ribbonPool[idx]);
+  function autoPickRest() {
+    const avail = shuffle(Array.from($ribbonScroller.querySelectorAll('.ribbon-item:not(.picked)')));
+    while (picked.length < needed && avail.length) {
+      const node = avail.pop();
+      const idx = Array.from($ribbonScroller.children).indexOf(node);
+      node.classList.add('picked');
+      picked.push(pool[idx]);
     }
-    updateRibbonStatus();
-    if (ribbonPicked.length >= ribbonTarget) setTimeout(finalizeRibbonPick, 200);
+    updateCounter();
+    if (picked.length >= needed) setTimeout(finishShufflePick, 220);
   }
 
-  function finalizeRibbonPick() {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    $ribbonPicker.classList.add('hidden');
-    $readingTable.classList.remove('is-picking');
-
-    if (currentDeckId === 'tealeaf') {
-      drawnHand = cfg.buildHandFromSymbols(allCards, spreadCount, perAnchor, ribbonPicked);
+  function finishShufflePick() {
+    const cfg = DECKS[activeDeck];
+    $shuffleStage.classList.add('hidden');
+    if (activeDeck === 'tealeaf') {
+      hand = cfg.assembleHand(deckCards, activeSpread, perGroup, picked);
     } else {
-      drawnHand = ribbonPicked.map(card => ({
-        card: card,
-        reversed: (cfg.supportsReversed && allowReversed) ? coinFlip() : false
+      hand = picked.map(card => ({
+        card,
+        reversed: (cfg.supportsReversed && allowRev) ? flipCoin() : false
       }));
     }
-
-    renderCards();
-    recordJournalEntry(currentDeckId, spreadCount, $questionInput.value, drawnHand, 'Rút từ dải bài');
+    renderSpread();
+    saveReading(activeDeck, activeSpread, $questionInput.value, hand, 'Xào & tự rút');
   }
 
-  // Smooth drag-to-scroll on ribbon track
-  (function enableRibbonDragScroll() {
-    let isDown = false, startX = 0, scrollLeft = 0;
-    $ribbonTrack.addEventListener('mousedown', e => {
-      isDown = true;
-      startX = e.pageX - $ribbonTrack.offsetLeft;
-      scrollLeft = $ribbonTrack.scrollLeft;
+  /* Kéo ngang mượt trên dải bài */
+  (() => {
+    let down = false, startX = 0, startScroll = 0;
+    $ribbonScroller.addEventListener('mousedown', e => {
+      down = true;
+      startX = e.pageX - $ribbonScroller.offsetLeft;
+      startScroll = $ribbonScroller.scrollLeft;
     });
-    window.addEventListener('mouseup', () => { isDown = false; });
-    $ribbonTrack.addEventListener('mousemove', e => {
-      if (!isDown) return;
-      const walk = (e.pageX - $ribbonTrack.offsetLeft - startX) * 1.4;
-      if (Math.abs(walk) > 6) {
+    window.addEventListener('mouseup', () => { down = false; });
+    $ribbonScroller.addEventListener('mousemove', e => {
+      if (!down) return;
+      const dx = (e.pageX - $ribbonScroller.offsetLeft - startX) * 1.35;
+      if (Math.abs(dx) > 6) {
         e.preventDefault();
-        $ribbonTrack.scrollLeft = scrollLeft - walk;
+        $ribbonScroller.scrollLeft = startScroll - dx;
       }
     });
   })();
 
-  /* ---------- Card Rendering ---------- */
-
-  function buildBackFace() {
+  /* ---------- Hiển thị & Lật bài ---------- */
+  function backFaceHtml() {
     return `
-      <div class="card-face card-back">
-        <div class="card-back-inner">
-          <span class="card-back-corner tl">✦</span>
-          <span class="card-back-corner tr">✦</span>
-          <div class="card-back-medallion"></div>
-          <span class="card-back-corner bl">✦</span>
-          <span class="card-back-corner br">✦</span>
+      <div class="card-side card-back-face">
+        <div class="card-back-frame">
+          <div class="card-back-seal">✦</div>
         </div>
       </div>`;
   }
 
-  function makeWrapper(cfg, item, idx, useModal, useMobileList) {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'card-wrapper';
-    if (cfg.isCenterCard(idx, spreadCount)) wrapper.classList.add('center-card');
-    if (cfg.isHighlightCard(item.card, spreadCount)) wrapper.classList.add('significator-card');
-    if (item.anchor) wrapper.classList.add('anchor-card');
+  function buildSlot(cfg, item, idx, modalOnly, gridMeanings) {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.style.animationDelay = `${Math.min(idx * 55, 650)}ms`;
+    if (cfg.isCenter(idx, activeSpread)) slot.classList.add('center-slot');
+    if (cfg.isHighlight(item.card, activeSpread)) slot.classList.add('highlight-slot');
+    if (item.anchor) slot.classList.add('anchor-slot');
 
-    const posText = cfg.getPositionLabel(idx, spreadCount, item);
-    const posLabel = posText ? `<div class="position-label">${escapeHtml(posText)}</div>` : '';
-
-    const inlineMeaningHtml = useModal
+    const label = cfg.slotTitle(idx, activeSpread, item);
+    const labelHtml = label ? `<div class="slot-label">${esc(label)}</div>` : '';
+    const inlineMeaning = modalOnly
       ? ''
-      : `<div class="card-meaning" style="display:none;">${cfg.buildMeaningInnerHtml(item.card, item.reversed)}</div>`;
+      : `<div class="slot-meaning" style="display:none;">${cfg.meaningHtml(item.card, item.reversed)}</div>`;
 
-    wrapper.innerHTML =
-      posLabel +
-      `<div class="card-scene" data-index="${idx}">
-         <div class="card-inner${item.anchor ? ' flipped' : ''}">
-           ${buildBackFace()}
-           ${cfg.buildFrontHtml(item.card, item.reversed, spreadCount)}
+    slot.innerHTML =
+      labelHtml +
+      `<div class="card-stage" data-idx="${idx}">
+         <div class="card-flipper${item.anchor ? ' flipped' : ''}">
+           ${backFaceHtml()}
+           ${cfg.frontHtml(item.card, item.reversed, activeSpread)}
          </div>
        </div>` +
-      inlineMeaningHtml;
+      inlineMeaning;
 
-    if (item.anchor) flippedSet.add(idx);
+    if (item.anchor) flipped.add(idx);
 
-    if (useMobileList) {
-      const mobileItem = document.createElement('article');
-      mobileItem.className = 'meaning-mobile-item';
-      mobileItem.dataset.index = String(idx);
-      mobileItem.style.display = 'none';
-      mobileItem.innerHTML =
-        `<h3 class="meaning-mobile-title">${escapeHtml(cfg.getMeaningTitle(idx, item.card, spreadCount, item))}</h3>` +
-        cfg.buildMeaningInnerHtml(item.card, item.reversed);
-      $meaningsMobileList.appendChild(mobileItem);
+    if (gridMeanings) {
+      const tile = document.createElement('article');
+      tile.className = 'meaning-tile';
+      tile.dataset.idx = String(idx);
+      tile.style.display = 'none';
+      tile.innerHTML =
+        `<h3 class="meaning-tile-head">${esc(cfg.headingTitle(idx, item.card, activeSpread, item))}</h3>` +
+        cfg.meaningHtml(item.card, item.reversed);
+      $meaningsGrid.appendChild(tile);
     }
 
-    wrapper.querySelector('.card-scene').addEventListener('click', function () {
-      if (!flippedSet.has(idx)) flipCard(idx, wrapper);
-      else openDetailModal(idx, item);
+    slot.querySelector('.card-stage').addEventListener('click', () => {
+      if (!flipped.has(idx)) turnCard(idx, slot);
+      else openDetail(idx, item);
     });
-    return wrapper;
+
+    return slot;
   }
 
-  function renderCards(autoReveal) {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    const useMobileList = cfg.usesMobileList(spreadCount);
-    const useModal = cfg.usesDetailModal(spreadCount);
-    const layout = cfg.getLayout ? cfg.getLayout(spreadCount) : 'flat';
+  function renderSpread(autoFlip) {
+    const cfg = DECKS[activeDeck];
+    const gridMeanings = cfg.usesGridMeanings(activeSpread);
+    const modalOnly = cfg.usesModalOnly(activeSpread);
+    const layout = cfg.getLayout ? cfg.getLayout(activeSpread) : 'flat';
 
-    $cardsArea.innerHTML = '';
-    $cardsArea.className = `cards-area deck-${currentDeckId} spread-${spreadCount} layout-${layout}`;
-    $meaningsMobileList.innerHTML = '';
-    $meaningsMobileList.classList.toggle('hidden', !useMobileList);
-    flippedSet.clear();
-    closeDetailModal();
+    $ritualIdle.classList.add('hidden');
+    $spreadCanvas.innerHTML = '';
+    $spreadCanvas.className = `spread-canvas deck-${activeDeck} spread-${activeSpread} layout-${layout}`;
+    $meaningsGrid.innerHTML = '';
+    $meaningsGrid.classList.toggle('hidden', !gridMeanings);
+    flipped.clear();
+    closeDetail();
 
-    const wrappers = drawnHand.map((item, idx) => makeWrapper(cfg, item, idx, useModal, useMobileList));
+    const slots = hand.map((item, idx) => buildSlot(cfg, item, idx, modalOnly, gridMeanings));
 
     if (layout === 'pyramid') {
-      const d = cfg.def(spreadCount);
-      (d.rows || []).forEach(row => {
+      const d = cfg.def(activeSpread);
+      (d.rows || []).forEach(r => {
         const rowEl = document.createElement('div');
         rowEl.className = 'pyramid-row';
-        row.forEach(n => { if (wrappers[n - 1]) rowEl.appendChild(wrappers[n - 1]); });
-        $cardsArea.appendChild(rowEl);
+        r.forEach(num => { if (slots[num - 1]) rowEl.appendChild(slots[num - 1]); });
+        $spreadCanvas.appendChild(rowEl);
       });
     } else if (layout === 'anchors') {
-      let groupEl = null;
-      drawnHand.forEach((item, idx) => {
+      let grp = null;
+      hand.forEach((item, idx) => {
         if (item.anchor) {
-          groupEl = document.createElement('div');
-          groupEl.className = 'anchor-group';
-          $cardsArea.appendChild(groupEl);
+          grp = document.createElement('div');
+          grp.className = 'anchor-group';
+          $spreadCanvas.appendChild(grp);
         }
-        groupEl.appendChild(wrappers[idx]);
+        grp.appendChild(slots[idx]);
       });
     } else {
-      wrappers.forEach(w => $cardsArea.appendChild(w));
+      slots.forEach(s => $spreadCanvas.appendChild(s));
     }
 
-    const d = cfg.def ? cfg.def(spreadCount) : null;
+    const d = cfg.def ? cfg.def(activeSpread) : null;
     if (d && d.note) {
-      $spreadNote.textContent = d.note;
-      $spreadNote.classList.remove('hidden');
+      $spreadCaption.textContent = d.note;
+      $spreadCaption.classList.remove('hidden');
     } else {
-      $spreadNote.classList.add('hidden');
+      $spreadCaption.classList.add('hidden');
     }
 
-    $readingTable.classList.add('has-cards');
-    $revealAllBtn.classList.remove('hidden');
-    $redrawBtn.classList.remove('hidden');
-    pokeCinemaHud();
+    $flipAllBtn.classList.remove('hidden');
+    $resetSpreadBtn.classList.remove('hidden');
+    wakeChrome();
 
-    if (autoReveal) setTimeout(revealAll, 120);
+    if (autoFlip) setTimeout(turnAllCards, 140);
   }
 
-  function flipCard(index, wrapper) {
-    if (flippedSet.has(index)) return;
-    flippedSet.add(index);
-    wrapper.querySelector('.card-inner').classList.add('flipped');
+  function turnCard(idx, slot) {
+    if (flipped.has(idx)) return;
+    flipped.add(idx);
+    slot.querySelector('.card-flipper').classList.add('flipped');
 
-    const meaning = wrapper.querySelector('.card-meaning');
-    const mobileItem = $meaningsMobileList.querySelector(`.meaning-mobile-item[data-index="${index}"]`);
-    if (meaning || mobileItem) {
+    const meaning = slot.querySelector('.slot-meaning');
+    const tile = $meaningsGrid.querySelector(`.meaning-tile[data-idx="${idx}"]`);
+    if (meaning || tile) {
       setTimeout(() => {
-        if (meaning) { meaning.style.display = ''; meaning.classList.add('visible'); }
-        if (mobileItem) { mobileItem.style.display = ''; mobileItem.classList.add('visible'); }
-      }, 450);
+        if (meaning) { meaning.style.display = ''; meaning.classList.add('revealed'); }
+        if (tile) { tile.style.display = ''; tile.classList.add('revealed'); }
+      }, 480);
     }
   }
 
-  function revealAll() {
-    const wrappers = $cardsArea.querySelectorAll('.card-wrapper');
-    const stepMs = wrappers.length > 12 ? 30 : (wrappers.length > 5 ? 80 : 140);
-    wrappers.forEach(wrapper => {
-      const idx = Number(wrapper.querySelector('.card-scene').dataset.index);
-      if (!flippedSet.has(idx)) setTimeout(() => flipCard(idx, wrapper), idx * stepMs);
+  function turnAllCards() {
+    const slots = $spreadCanvas.querySelectorAll('.slot');
+    const delayStep = slots.length > 12 ? 32 : (slots.length > 5 ? 90 : 160);
+    slots.forEach(slot => {
+      const idx = Number(slot.querySelector('.card-stage').dataset.idx);
+      if (!flipped.has(idx)) setTimeout(() => turnCard(idx, slot), idx * delayStep);
     });
   }
 
-  function drawCardsQuick() {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    if (allCards.length === 0) {
-      showError('Chưa có dữ liệu bài. Vui lòng tải lại trang.');
+  function instantDraw() {
+    const cfg = DECKS[activeDeck];
+    if (!deckCards.length) {
+      showNotice('Chưa có dữ liệu bài.');
       return;
     }
-    closeDrawer();
-    switchTab('spread');
-    clearBoard();
+    setTab('spread');
+    resetStage();
     const q = $questionInput.value.trim();
     if (q) {
-      $activeQuestionBanner.textContent = `« ${q} »`;
-      $activeQuestionBanner.classList.remove('hidden');
+      $questionWhisper.textContent = `« ${q} »`;
+      $questionWhisper.classList.remove('hidden');
     }
 
-    if (typeof cfg.draw === 'function') {
-      const hand = cfg.draw(allCards, spreadCount, perAnchor);
-      if (!hand) { showError('Chưa chọn kiểu trải.'); return; }
-      hideError();
-      drawnHand = hand;
-      renderCards();
-      recordJournalEntry(currentDeckId, spreadCount, q, drawnHand, 'Bốc nhanh');
+    if (typeof cfg.quickDraw === 'function') {
+      const built = cfg.quickDraw(deckCards, activeSpread, perGroup);
+      if (!built) { showNotice('Chưa chọn kiểu trải.'); return; }
+      hideNotice();
+      hand = built;
+      renderSpread();
+      saveReading(activeDeck, activeSpread, q, hand, 'Bốc ngay');
       return;
     }
 
-    if (allCards.length < spreadCount) {
-      showError(`Bộ bài chỉ có ${allCards.length} lá.`);
+    if (deckCards.length < activeSpread) {
+      showNotice(`Bộ bài chỉ có ${deckCards.length} lá.`);
       return;
     }
 
-    hideError();
-    const picked = shuffleDeck(allCards).slice(0, spreadCount);
-    drawnHand = picked.map(card => ({
-      card: card,
-      reversed: (cfg.supportsReversed && allowReversed) ? coinFlip() : false
+    hideNotice();
+    hand = shuffle(deckCards).slice(0, activeSpread).map(card => ({
+      card,
+      reversed: (cfg.supportsReversed && allowRev) ? flipCoin() : false
     }));
-
-    renderCards();
-    recordJournalEntry(currentDeckId, spreadCount, q, drawnHand, 'Bốc nhanh');
+    renderSpread();
+    saveReading(activeDeck, activeSpread, q, hand, 'Bốc ngay');
   }
 
-  /* ---------- VIEW 2: DECK LIBRARY ---------- */
-
-  function renderLibraryView() {
-    const cfg = DECK_CONFIGS[currentDeckId];
-    $libraryTitle.textContent = `Thư Viện ${cfg.title}`;
+  /* ---------- Thư viện ---------- */
+  function drawLibrary() {
+    const cfg = DECKS[activeDeck];
+    $libraryHeading.textContent = `Thư viện ${cfg.title}`;
     $libraryFilters.innerHTML = '';
 
     (cfg.filters || []).forEach(f => {
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      pill.className = 'btn btn-pill' + (libraryFilter === f.id ? ' active' : '');
-      pill.textContent = f.label;
-      pill.addEventListener('click', () => { libraryFilter = f.id; renderLibraryView(); });
-      $libraryFilters.appendChild(pill);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip-btn' + (libFilter === f.id ? ' active' : '');
+      chip.textContent = f.label;
+      chip.addEventListener('click', () => { libFilter = f.id; drawLibrary(); });
+      $libraryFilters.appendChild(chip);
     });
 
-    const query = ($librarySearch.value || '').trim().toLowerCase();
-    const filtered = allCards.filter(c => {
-      if (!cfg.filterCard(c, libraryFilter)) return false;
-      if (!query) return true;
-      return [c.name_en, c.name_vi, (c.keywords || []).join(' '), c.caption || ''].join(' ').toLowerCase().includes(query);
+    const kw = ($librarySearch.value || '').trim().toLowerCase();
+    const list = deckCards.filter(c => {
+      if (!cfg.filterCard(c, libFilter)) return false;
+      if (!kw) return true;
+      return [c.name_en, c.name_vi, (c.keywords || []).join(' '), c.caption || ''].join(' ').toLowerCase().includes(kw);
     });
 
-    $libraryCount.textContent = `${filtered.length} lá`;
+    $libraryMeta.textContent = `${list.length} lá`;
     $libraryGrid.innerHTML = '';
 
-    filtered.forEach(card => {
-      const thumb = getCardThumbInfo(currentDeckId, card);
-      const itemEl = document.createElement('div');
-      itemEl.className = 'lib-card-item';
-      itemEl.innerHTML = `
-        <div class="lib-thumb">
-          <img src="${thumb.src}" data-fb="${thumb.fb}" alt="${escapeHtml(card.name_en)}" loading="lazy"
+    list.forEach(card => {
+      const th = thumbSource(activeDeck, card);
+      const cardEl = document.createElement('div');
+      cardEl.className = 'catalog-card';
+      cardEl.innerHTML = `
+        <div class="catalog-thumb">
+          <img src="${th.src}" data-fb="${th.fb}" alt="${esc(card.name_en)}" loading="lazy"
                onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.remove();}">
         </div>
-        <div class="lib-card-en">${escapeHtml(card.name_en)}</div>
-        <div class="lib-card-vi">${escapeHtml(card.name_vi || '')}</div>
+        <div class="catalog-en">${esc(card.name_en)}</div>
+        <div class="catalog-vi">${esc(card.name_vi || '')}</div>
       `;
-      itemEl.addEventListener('click', () => openDetailModal(0, { card: card, reversed: false }));
-      $libraryGrid.appendChild(itemEl);
+      cardEl.addEventListener('click', () => openDetail(0, { card, reversed: false }));
+      $libraryGrid.appendChild(cardEl);
     });
   }
 
-  /* ---------- VIEW 3: MANUAL PICK ---------- */
+  /* ---------- Tự chọn ---------- */
+  function drawManualChips() {
+    $manualMeta.textContent = `Đã chọn: ${manualList.length} lá`;
+    $manualApplyBtn.disabled = manualList.length === 0;
+    $manualChips.innerHTML = '';
 
-  function renderManualSelectedTray() {
-    $manualCountHint.textContent = `Đã chọn: ${manualSelected.length} lá`;
-    $manualConfirmBtn.disabled = manualSelected.length === 0;
-    $manualSelectedList.innerHTML = '';
-
-    if (manualSelected.length === 0) {
-      $manualSelectedList.innerHTML = '<span class="manual-empty-slot">Chạm vào các lá bài bên dưới để thêm vào khay...</span>';
+    if (!manualList.length) {
+      $manualChips.innerHTML = '<span class="tray-placeholder">Chạm vào lá bài phía bên dưới để thêm vào chuỗi...</span>';
       return;
     }
 
-    const cfg = DECK_CONFIGS[currentDeckId];
-    manualSelected.forEach((entry, idx) => {
-      const chip = document.createElement('div');
-      chip.className = 'manual-chip';
+    const cfg = DECKS[activeDeck];
+    manualList.forEach((entry, i) => {
+      const tag = document.createElement('div');
+      tag.className = 'picked-tag';
       const revBtn = cfg.supportsReversed
-        ? `<button type="button" class="manual-chip-rev${entry.reversed ? ' is-rev' : ''}">${entry.reversed ? 'Ngược' : 'Xuôi'}</button>`
+        ? `<button type="button" class="rev-toggle-btn${entry.reversed ? ' active' : ''}">${entry.reversed ? 'Ngược' : 'Xuôi'}</button>`
         : '';
-
-      chip.innerHTML = `<span class="manual-chip-idx">#${idx + 1}</span><span>${escapeHtml(entry.card.name_en)}</span>${revBtn}<button type="button" class="manual-chip-del">✕</button>`;
-
+      tag.innerHTML = `<span class="picked-order">#${i + 1}</span><span>${esc(entry.card.name_en)}</span>${revBtn}<button type="button" class="remove-tag-btn">✕</button>`;
       if (cfg.supportsReversed) {
-        chip.querySelector('.manual-chip-rev').addEventListener('click', () => {
+        tag.querySelector('.rev-toggle-btn').addEventListener('click', () => {
           entry.reversed = !entry.reversed;
-          renderManualSelectedTray();
+          drawManualChips();
         });
       }
-      chip.querySelector('.manual-chip-del').addEventListener('click', () => {
-        manualSelected.splice(idx, 1);
-        renderManualSelectedTray();
+      tag.querySelector('.remove-tag-btn').addEventListener('click', () => {
+        manualList.splice(i, 1);
+        drawManualChips();
       });
-      $manualSelectedList.appendChild(chip);
+      $manualChips.appendChild(tag);
     });
   }
 
-  function renderManualView() {
-    renderManualSelectedTray();
-    const query = ($manualSearch.value || '').trim().toLowerCase();
-    const filtered = allCards.filter(c => {
-      if (!query) return true;
-      return [c.name_en, c.name_vi, (c.keywords || []).join(' ')].join(' ').toLowerCase().includes(query);
+  function drawManual() {
+    drawManualChips();
+    const kw = ($manualSearch.value || '').trim().toLowerCase();
+    const list = deckCards.filter(c => {
+      if (!kw) return true;
+      return [c.name_en, c.name_vi, (c.keywords || []).join(' ')].join(' ').toLowerCase().includes(kw);
     });
 
     $manualGrid.innerHTML = '';
-    filtered.forEach(card => {
-      const thumb = getCardThumbInfo(currentDeckId, card);
-      const itemEl = document.createElement('div');
-      itemEl.className = 'lib-card-item';
-      itemEl.innerHTML = `
-        <div class="lib-thumb">
-          <img src="${thumb.src}" data-fb="${thumb.fb}" alt="${escapeHtml(card.name_en)}" loading="lazy"
+    list.forEach(card => {
+      const th = thumbSource(activeDeck, card);
+      const cardEl = document.createElement('div');
+      cardEl.className = 'catalog-card';
+      cardEl.innerHTML = `
+        <div class="catalog-thumb">
+          <img src="${th.src}" data-fb="${th.fb}" alt="${esc(card.name_en)}" loading="lazy"
                onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.remove();}">
         </div>
-        <div class="lib-card-en">${escapeHtml(card.name_en)}</div>
-        <div class="lib-card-vi">${escapeHtml(card.name_vi || '')}</div>
+        <div class="catalog-en">${esc(card.name_en)}</div>
+        <div class="catalog-vi">${esc(card.name_vi || '')}</div>
       `;
-      itemEl.addEventListener('click', () => {
-        manualSelected.push({ card: card, reversed: false });
-        renderManualSelectedTray();
+      cardEl.addEventListener('click', () => {
+        manualList.push({ card, reversed: false });
+        drawManualChips();
       });
-      $manualGrid.appendChild(itemEl);
+      $manualGrid.appendChild(cardEl);
     });
   }
 
-  function confirmManualSpread() {
-    if (manualSelected.length === 0) return;
-    const pickedCopy = manualSelected.map(x => ({ card: x.card, reversed: x.reversed }));
-    const noteQ = $manualQuestionInput.value.trim();
-
-    switchTab('spread');
-    clearBoard();
-    spreadCount = 'manual';
-    updateHudSpreadBadge();
-    drawnHand = pickedCopy;
-    if (noteQ) {
-      $activeQuestionBanner.textContent = `« ${noteQ} »`;
-      $activeQuestionBanner.classList.remove('hidden');
+  function applyManual() {
+    if (!manualList.length) return;
+    const chosenCopy = manualList.map(x => ({ card: x.card, reversed: x.reversed }));
+    const note = $manualQuestion.value.trim();
+    setTab('spread');
+    resetStage();
+    activeSpread = 'manual';
+    refreshSpreadTag();
+    hand = chosenCopy;
+    if (note) {
+      $questionWhisper.textContent = `« ${note} »`;
+      $questionWhisper.classList.remove('hidden');
     }
-    renderCards(true);
-    recordJournalEntry(currentDeckId, 'manual', noteQ, drawnHand, 'Tự chọn bài thật');
+    renderSpread(true);
+    saveReading(activeDeck, 'manual', note, hand, 'Tự chọn');
   }
 
-  /* ---------- VIEW 4: JOURNAL ---------- */
+  /* ---------- Nhật ký ---------- */
+  function drawJournal() {
+    renderJournalBadge();
+    $journalClearBtn.classList.toggle('hidden', journal.length === 0);
+    $journalStack.innerHTML = '';
 
-  function renderJournalView() {
-    updateJournalBadge();
-    $journalClearAllBtn.classList.toggle('hidden', journalEntries.length === 0);
-    $journalList.innerHTML = '';
-
-    if (journalEntries.length === 0) {
-      $journalList.innerHTML = '<p class="journal-empty">Chưa có quẻ bài nào được lưu.</p>';
+    if (!journal.length) {
+      $journalStack.innerHTML = '<p class="journal-empty">Chưa có trải bài nào được lưu lại.</p>';
       return;
     }
 
-    journalEntries.forEach((entry, idx) => {
-      const cardEl = document.createElement('article');
-      cardEl.className = 'journal-card';
-      const pillsHtml = entry.items
-        .filter(it => !it.anchor)
-        .map(it => `<span class="journal-card-pill">${escapeHtml(it.name_en)}${it.reversed ? ' (Ngược)' : ''}</span>`)
-        .join('');
+    journal.forEach((entry, idx) => {
+      const box = document.createElement('article');
+      box.className = 'journal-entry';
+      const chips = entry.cards.filter(it => !it.anchor)
+        .map(it => `<span class="journal-card-chip">${esc(it.name_en)}${it.reversed ? ' (Ngược)' : ''}</span>`).join('');
 
-      cardEl.innerHTML = `
-        <div class="journal-card-top">
-          <div class="journal-meta">
-            <span class="journal-badge">${escapeHtml(entry.deckTitle)}</span>
-            <span>${escapeHtml(entry.spreadLabel)}</span>
-            <span>· ${escapeHtml(entry.modeLabel)}</span>
+      box.innerHTML = `
+        <div class="journal-head">
+          <div class="journal-tags">
+            <span class="journal-pill">${esc(entry.deckTitle)}</span>
+            <span>${esc(entry.spreadLabel)}</span>
+            <span>· ${esc(entry.mode)}</span>
           </div>
-          <span style="font-size:0.84rem;color:var(--text-dim);">${escapeHtml(entry.timestamp)}</span>
+          <span style="font-size:0.86rem;color:var(--text-soft);">${esc(entry.time)}</span>
         </div>
-        ${entry.question ? `<p class="journal-question">« ${escapeHtml(entry.question)} »</p>` : ''}
-        <div class="journal-cards-summary">${pillsHtml}</div>
-        <div class="journal-card-actions">
-          <button type="button" class="btn btn-mini js-restore-entry">👁 Mở lại trên bàn trà</button>
-          <button type="button" class="btn btn-mini btn-danger js-delete-entry">Xóa</button>
+        ${entry.question ? `<p class="journal-q">« ${esc(entry.question)} »</p>` : ''}
+        <div class="journal-cards">${chips}</div>
+        <div class="journal-actions">
+          <button type="button" class="ghost-btn js-open">Mở lại trải bài</button>
+          <button type="button" class="ghost-btn danger js-del">Xóa</button>
         </div>
       `;
 
-      cardEl.querySelector('.js-restore-entry').addEventListener('click', async () => {
-        await selectDeck(entry.deckId);
-        switchTab('spread');
-        clearBoard();
-        spreadCount = entry.spreadId;
-        updateHudSpreadBadge();
-
-        drawnHand = entry.items.map(it => {
-          const cardObj = allCards.find(c => c.id === it.cardId) || { id: it.cardId, name_en: it.name_en, name_vi: it.name_vi, group: 'symbol' };
-          const anchorObj = it.anchorCardId ? allCards.find(c => c.id === it.anchorCardId) : null;
-          return { card: cardObj, reversed: !!it.reversed, anchor: !!it.anchor, anchorCard: anchorObj, group: it.group };
+      box.querySelector('.js-open').addEventListener('click', async () => {
+        await switchDeck(entry.deckId);
+        setTab('spread');
+        resetStage();
+        activeSpread = entry.spreadId;
+        refreshSpreadTag();
+        hand = entry.cards.map(it => {
+          const found = deckCards.find(c => c.id === it.cardId) || { id: it.cardId, name_en: it.name_en, name_vi: it.name_vi, group: 'symbol' };
+          const anc = it.anchorCardId ? deckCards.find(c => c.id === it.anchorCardId) : null;
+          return { card: found, reversed: !!it.reversed, anchor: !!it.anchor, anchorCard: anc, group: it.group };
         });
-
         if (entry.question) {
-          $activeQuestionBanner.textContent = `« ${entry.question} »`;
-          $activeQuestionBanner.classList.remove('hidden');
+          $questionWhisper.textContent = `« ${entry.question} »`;
+          $questionWhisper.classList.remove('hidden');
         }
-        renderCards(true);
+        renderSpread(true);
       });
 
-      cardEl.querySelector('.js-delete-entry').addEventListener('click', () => {
-        journalEntries.splice(idx, 1);
-        saveJournal();
-        renderJournalView();
+      box.querySelector('.js-del').addEventListener('click', () => {
+        journal.splice(idx, 1);
+        writeJournal();
+        drawJournal();
       });
 
-      $journalList.appendChild(cardEl);
+      $journalStack.appendChild(box);
     });
   }
 
-  /* ---------- Event Listeners ---------- */
+  /* ---------- Sự kiện ---------- */
+  window.addEventListener('mousemove', wakeChrome, { passive: true });
+  window.addEventListener('touchstart', wakeChrome, { passive: true });
 
-  $openDrawerBtn.addEventListener('click', openDrawer);
-  $dockSettingsBtn.addEventListener('click', openDrawer);
-  $closeDrawerBtn.addEventListener('click', closeDrawer);
-  $drawerBackdrop.addEventListener('click', closeDrawer);
-  $fullscreenBtn.addEventListener('click', toggleFullscreen);
-
-  window.addEventListener('mousemove', pokeCinemaHud, { passive: true });
-  window.addEventListener('touchstart', pokeCinemaHud, { passive: true });
-
-  $salonTabs.querySelectorAll('.hud-mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => { if (btn.dataset.tab) switchTab(btn.dataset.tab); });
+  $deckSwitcher.querySelectorAll('.pill-btn').forEach(b => {
+    b.addEventListener('click', () => { if (b.dataset.deck && b.dataset.deck !== activeDeck) switchDeck(b.dataset.deck); });
   });
 
-  $deckButtons.querySelectorAll('.btn-deck').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.deck && btn.dataset.deck !== currentDeckId) selectDeck(btn.dataset.deck);
+  $navViews.querySelectorAll('.nav-btn').forEach(b => {
+    b.addEventListener('click', () => { if (b.dataset.tab) setTab(b.dataset.tab); });
+  });
+
+  $idleStartBtn.addEventListener('click', beginShuffle);
+  $shuffleStartBtn.addEventListener('click', beginShuffle);
+  $resetSpreadBtn.addEventListener('click', beginShuffle);
+  $instantDrawBtn.addEventListener('click', instantDraw);
+  $flipAllBtn.addEventListener('click', turnAllCards);
+
+  $ribbonLeftBtn.addEventListener('click', () => $ribbonScroller.scrollBy({ left: -340, behavior: 'smooth' }));
+  $ribbonRightBtn.addEventListener('click', () => $ribbonScroller.scrollBy({ left: 340, behavior: 'smooth' }));
+  $reshuffleBtn.addEventListener('click', beginShuffle);
+  $autoPickBtn.addEventListener('click', autoPickRest);
+
+  $perAnchorOptions.querySelectorAll('.chip-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      $perAnchorOptions.querySelectorAll('.chip-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      perGroup = Number(b.dataset.per) || 2;
     });
   });
 
-  $hudDeckPills.querySelectorAll('.hud-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.deck && btn.dataset.deck !== currentDeckId) selectDeck(btn.dataset.deck);
-    });
-  });
+  $reversedToggle.addEventListener('change', function () { allowRev = this.checked; });
+  $librarySearch.addEventListener('input', drawLibrary);
+  $manualSearch.addEventListener('input', drawManual);
+  $manualClearBtn.addEventListener('click', () => { manualList = []; drawManualChips(); });
+  $manualApplyBtn.addEventListener('click', applyManual);
+  $journalClearBtn.addEventListener('click', () => { journal = []; writeJournal(); drawJournal(); });
 
-  if ($emptyDrawTrigger) $emptyDrawTrigger.addEventListener('click', startRibbonShuffle);
+  $modalCloseBtn.addEventListener('click', closeDetail);
+  $modal.addEventListener('click', e => { if (e.target === $modal) closeDetail(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$modal.classList.contains('hidden')) closeDetail(); });
 
-  $shuffleRibbonBtn.addEventListener('click', startRibbonShuffle);
-  $drawerShuffleBtn.addEventListener('click', startRibbonShuffle);
-  $drawBtn.addEventListener('click', drawCardsQuick);
-  $drawerQuickDrawBtn.addEventListener('click', drawCardsQuick);
-  $redrawBtn.addEventListener('click', startRibbonShuffle);
-  $revealAllBtn.addEventListener('click', revealAll);
-
-  $ribbonPrevBtn.addEventListener('click', () => $ribbonTrack.scrollBy({ left: -320, behavior: 'smooth' }));
-  $ribbonNextBtn.addEventListener('click', () => $ribbonTrack.scrollBy({ left: 320, behavior: 'smooth' }));
-  $ribbonReshuffleBtn.addEventListener('click', startRibbonShuffle);
-  $ribbonAutoFillBtn.addEventListener('click', autoFillRemainingRibbon);
-
-  $perAnchorButtons.querySelectorAll('.btn-spread').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $perAnchorButtons.querySelectorAll('.btn-spread').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      perAnchor = Number(btn.dataset.per) || 2;
-    });
-  });
-
-  $reversedToggle.addEventListener('change', function () { allowReversed = this.checked; });
-  $librarySearch.addEventListener('input', renderLibraryView);
-  $manualSearch.addEventListener('input', renderManualView);
-  $manualClearBtn.addEventListener('click', () => { manualSelected = []; renderManualSelectedTray(); });
-  $manualConfirmBtn.addEventListener('click', confirmManualSpread);
-  $journalClearAllBtn.addEventListener('click', () => { journalEntries = []; saveJournal(); renderJournalView(); });
-
-  $detailCloseBtn.addEventListener('click', closeDetailModal);
-  $detailOverlay.addEventListener('click', e => { if (e.target === $detailOverlay) closeDetailModal(); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      if (!$detailOverlay.classList.contains('hidden')) closeDetailModal();
-      else if ($cinemaDrawer.classList.contains('open')) closeDrawer();
-    }
-  });
-
-  /* ---------- Init ---------- */
-  updateJournalBadge();
-  selectDeck('tarot');
-
+  /* ---------- Khởi tạo ---------- */
+  renderJournalBadge();
+  switchDeck('tarot');
 })();
