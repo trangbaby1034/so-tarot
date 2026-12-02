@@ -171,7 +171,8 @@
         { id: 'three', label: 'Ba lá', hint: 'Đọc liền mạch như một câu', count: 3, positions: [] },
         { id: 'five', label: 'Năm lá', hint: 'Lá ở giữa là trọng tâm', count: 5, positions: [] },
         { id: 'nine', label: 'Chín lá', hint: 'Ô vuông 3×3 · lá giữa là trọng tâm', count: 9, positions: [], layout: 'grid', cols: [3] },
-        { id: 'gt', label: 'Grand Tableau', hint: 'Toàn cảnh 36 lá', count: 36, positions: [], layout: 'grid', cols: [9, 6, 12, 4] }
+        { id: 'gt', label: 'Grand Tableau 9×4', hint: 'Toàn cảnh 36 lá · 4 hàng, mỗi hàng 9 lá', count: 36, positions: [], labels: [], houses: true, layout: 'grid', cols: [9] },
+        { id: 'gt84', label: 'Grand Tableau 8×4+4', hint: 'Bố cục truyền thống · 4 hàng 8 lá + 4 lá cuối là hàng định mệnh', count: 36, positions: [], labels: [], houses: true, layout: 'grid', cols: [8] }
       ],
       filters: [['all', 'Tất cả']],
       filter: () => true,
@@ -628,7 +629,8 @@
       return out;
     }
     const hand = Array.from({ length: sp.count }, (_, i) => {
-      const p = sp.positions[i] || '';
+      let p = sp.positions[i] || '';
+      if (sp.houses) { const h = deck().cards.find(c => c.number === i + 1); p = `Nhà ${i + 1}${h ? ' · ' + h.name_en : ''}`; }
       return { card: null, pos: p, label: sp.labels ? (sp.labels[i] || '') : (sp.count > 1 ? p : ''), rot: (sp.rot && sp.rot[i]) || 0 };
     });
     trimLabels(hand);
