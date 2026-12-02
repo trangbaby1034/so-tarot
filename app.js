@@ -171,8 +171,8 @@
         { id: 'three', label: 'Ba lá', hint: 'Đọc liền mạch như một câu', count: 3, positions: [] },
         { id: 'five', label: 'Năm lá', hint: 'Lá ở giữa là trọng tâm', count: 5, positions: [] },
         { id: 'nine', label: 'Chín lá', hint: 'Ô vuông 3×3 · lá giữa là trọng tâm', count: 9, positions: [], layout: 'grid', cols: [3] },
-        { id: 'gt', label: 'Grand Tableau 9×4', hint: 'Toàn cảnh 36 lá · 4 hàng, mỗi hàng 9 lá', count: 36, positions: [], labels: [], houses: true, layout: 'grid', cols: [9] },
-        { id: 'gt84', label: 'Grand Tableau 8×4+4', hint: 'Bố cục truyền thống · 4 hàng 8 lá + 4 lá cuối là hàng định mệnh', count: 36, positions: [], labels: [], houses: true, layout: 'grid', cols: [8] }
+        { id: 'gt', label: 'Grand Tableau 9×4', hint: 'Toàn cảnh 36 lá · 4 hàng, mỗi hàng 9 lá', count: 36, positions: [], labels: [], houses: true, names: true, layout: 'grid', cols: [9] },
+        { id: 'gt84', label: 'Grand Tableau 8×4+4', hint: 'Bố cục truyền thống · 4 hàng 8 lá + 4 lá cuối là hàng định mệnh', count: 36, positions: [], labels: [], houses: true, names: true, layout: 'grid', cols: [8] }
       ],
       filters: [['all', 'Tất cả']],
       filter: () => true,
@@ -473,9 +473,9 @@
 
   /* ---------------- Bố cục bàn trải ---------------- */
   // Khối = một lá hoặc một nhóm (lá neo + các lá biểu tượng)
-  function buildBlocks(hand, sp) {
+  function buildBlocks(hand, sp, cap) {
     const showLabels = hand.some(it => it.label);
-    const L = showLabels ? 0.34 : 0;
+    const L = cap ? 0.24 : (showLabels ? 0.34 : 0);
     const R = deck().ratio;
     if (sp && sp.layout === 'anchors') {
       const groups = [];
@@ -527,9 +527,19 @@
 
   function computeLayout(hand, sp, area) {
     if (sp && sp.layout === 'coords' && sp.coords && hand.length === sp.coords.length) return coordsLayout(hand, sp, area);
-    const spec = buildBlocks(hand, sp);
-    const gx = spec.type === 'groups' ? 0.42 : 0.3;
-    const gy = sp && sp.layout === 'pyramid' ? 0.2 : 0.34;
+    const big = hand.length > 12;
+    const wantCap = !!(sp && sp.names);
+    let best = layoutPass(hand, sp, area, wantCap, big);
+    if (wantCap && best.scale < 64) best = layoutPass(hand, sp, area, false, big);
+    $table.classList.toggle('big', big);
+    $table.classList.toggle('namecaps', wantCap && best.cap);
+    return best.pos;
+  }
+
+  function layoutPass(hand, sp, area, cap, big) {
+    const spec = buildBlocks(hand, sp, cap);
+    const gx = spec.type === 'groups' ? 0.42 : (big ? 0.16 : 0.3);
+    const gy = sp && sp.layout === 'pyramid' ? 0.2 : (big ? (cap ? 0.1 : 0.14) : 0.34);
     let best = null;
     candidates(spec, sp).forEach(rows => {
       const rw = rows.map(r => r.reduce((s, b) => s + b.w, 0) + gx * (r.length - 1));
@@ -553,12 +563,13 @@
       });
       y += (rh[ri] + gy) * s;
     });
-    return pos;
+    return { pos, scale: s, cap };
   }
 
   function readingArea() {
     const narrow = isNarrow();
-    const top = narrow ? 78 : 92, bottom = narrow ? 64 : 84;
+    const big = S.hand.length > 12 && S.scene !== 'draw';
+    const top = narrow ? 78 : (big ? 84 : 92), bottom = narrow ? 64 : (big ? 66 : 84);
     const side = narrow ? 14 : Math.max(40, vw() * 0.05);
     return { left: side, top, w: vw() - side * 2, h: vh() - top - bottom, maxW: narrow ? vw() * 0.62 : Math.min(360, vw() * 0.26) };
   }
@@ -576,9 +587,11 @@
   function cardEl(item) {
     const d = deck();
     const el = document.createElement('div');
-    el.className = 'card' + (d.round ? ' round' : '') + (item.anchor ? ' anchor' : '') + (item.rev ? ' rev' : '');
+    const cap = !item.label && item.card && S.spreadDef && S.spreadDef.names;
+    el.className = 'card' + (d.round ? ' round' : '') + (item.anchor ? ' anchor' : '') + (item.rev ? ' rev' : '') + (cap ? ' namecap' : '');
     el.innerHTML = `<div class="card-inner"><div class="face back"></div><div class="face front"></div></div>` +
-      (item.label ? `<div class="card-label">${esc(item.label)}</div>` : '');
+      (item.label ? `<div class="card-label">${esc(item.label)}</div>` : '') +
+      (cap ? `<div class="card-label">${esc(item.card.name_en)}</div>` : '');
     if (item.card) el.querySelector('.front').innerHTML = artHtml(S.deck, item.card, false);
     el.addEventListener('click', () => onCardClick(item));
     item.el = el;

@@ -301,6 +301,20 @@ body.scene-shuffle #shuffleScene {
 .card.anchor .card-label { color: var(--gold-soft); }
 body.scene-reading .card-label, body.scene-draw .card.anchor .card-label { opacity: 1; }
 
+.card.namecap .card-label {
+  margin-top: 0.4em; font-family: var(--serif); font-weight: 500; text-transform: none; letter-spacing: 0.02em;
+  font-size: clamp(11px, calc(var(--w, 100px) * 0.13), 15px); color: var(--ink);
+}
+.table:not(.namecaps) .card.namecap .card-label,
+.card.namecap:not(.flipped) .card-label { opacity: 0 !important; }
+.table.big .card-inner { transition: transform 0.6s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .table.big .card.flipped:hover { z-index: 8; }
+  .table.big .card.flipped:hover .card-inner { transform: rotateY(180deg) scale(1.8); }
+  .table.big .card.flipped:hover .face.front { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--gold-soft); }
+  .table.big .card.flipped:hover .card-label { opacity: 0 !important; }
+}
+
 .ghost {
   position: absolute; left: 0; top: 0; border-radius: 7%/4.2%;
   border: 1px dashed rgba(216, 184, 115, 0.22);
