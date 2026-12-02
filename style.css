@@ -73,11 +73,15 @@ body.scene-reading .spotlight, body.scene-draw .spotlight { opacity: 1; }
   pointer-events: none;
 }
 .chrome-top > * { pointer-events: auto; }
-.brand { display: flex; align-items: center; gap: 12px; text-align: left; opacity: 0.85; transition: opacity 0.4s; }
+.brand { display: flex; align-items: flex-start; gap: 11px; text-align: left; opacity: 0.92; transition: opacity 0.4s; }
 .brand:hover { opacity: 1; }
-.brand-mark { color: var(--gold); font-size: 15px; }
-.brand-text { display: flex; flex-direction: column; gap: 3px; }
-.brand-name { font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--mute); }
+.brand-mark { color: var(--gold); font-size: 15px; line-height: 1; margin-top: 7px; }
+.brand-text { display: flex; flex-direction: column; gap: 6px; }
+.brand-name {
+  font-family: var(--serif); font-weight: 600; font-size: 27px; line-height: 1;
+  letter-spacing: 0.03em; color: #f1e6cc;
+  text-shadow: 0 1px 18px rgba(216, 184, 115, 0.18);
+}
 .brand-now { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink); opacity: 0.8; min-height: 1em; }
 body.scene-threshold .brand-now { opacity: 0; }
 .whisper {
@@ -633,7 +637,8 @@ body.scene-reading .card-label, body.scene-draw .card.anchor .card-label { opaci
 /* ---------------- Điện thoại ---------------- */
 @media (max-width: 760px) {
   .whisper { display: none; }
-  .brand-name { font-size: 9.5px; letter-spacing: 0.28em; }
+  .brand-name { font-size: 23px; }
+  .brand-mark { margin-top: 5px; }
   .brand-now { font-size: 14px; }
   .scene { padding: 70px 18px 40px; }
   .spread-dot { margin: 0 9px; }
