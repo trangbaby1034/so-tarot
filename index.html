@@ -2,193 +2,131 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>✦ Phòng Chiêm Nghiệm — Tarot · Lenormand · Tea Leaf ✦</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060509">
+  <title>Phòng Chiêm Nghiệm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
-<body>
+<body class="scene-threshold">
 
-  <!-- Ánh sáng nến ấm dịu xuyên suốt toàn bộ trang -->
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <!-- Không khí nền -->
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <canvas id="dust"></canvas>
+    <div class="spotlight"></div>
+    <div class="vignette"></div>
+  </div>
 
-  <!-- Thanh điều hướng mỏng nhẹ trên cùng -->
-  <header class="topbar" id="topbar">
-    <div class="topbar-left">
-      <span class="brand-mark" id="brandDeckName">Tarot</span>
-      <span class="brand-sep">·</span>
-      <span class="brand-spread" id="brandSpreadName">1 Lá</span>
-    </div>
-
-    <div class="deck-switcher" id="deckSwitcher" role="tablist" aria-label="Chọn bộ bài">
-      <button type="button" class="pill-btn active" data-deck="tarot">Tarot</button>
-      <button type="button" class="pill-btn" data-deck="lenormand">Lenormand</button>
-      <button type="button" class="pill-btn" data-deck="tealeaf">Tea Leaf</button>
-    </div>
-
-    <nav class="nav-views" id="navViews" aria-label="Chuyển đổi không gian">
-      <button type="button" class="nav-btn active" data-tab="spread">Trải bài</button>
-      <button type="button" class="nav-btn" data-tab="library">Thư viện</button>
-      <button type="button" class="nav-btn" data-tab="manual">Tự chọn</button>
-      <button type="button" class="nav-btn" data-tab="journal">Nhật ký <span class="badge hidden" id="journalBadge">0</span></button>
-    </nav>
+  <!-- Viền mờ phía trên: tên phòng + menu -->
+  <header class="chrome chrome-top">
+    <button class="brand" id="brandBtn" type="button" aria-label="Về màn hình đầu">
+      <span class="brand-mark">✦</span>
+      <span class="brand-text">
+        <span class="brand-name">Phòng Chiêm Nghiệm</span>
+        <span class="brand-now" id="brandNow"></span>
+      </span>
+    </button>
+    <p class="whisper" id="whisper"></p>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu"><span></span><span></span></button>
   </header>
 
-  <!-- Khung sân khấu chính trải rộng khắp màn hình -->
-  <main class="stage" id="stage">
+  <!-- CẢNH 1: Ngưỡng cửa -->
+  <section class="scene" id="threshold">
+    <div class="deck-carousel" id="deckCarousel"></div>
+    <p class="deck-sub" id="deckSub"></p>
 
-    <!-- Dải thiết lập tinh gọn, ngang hàng, không chiếm cột dọc -->
-    <section class="setup-strip" id="setupStrip" aria-label="Thiết lập trải bài">
-      <div class="setup-group">
-        <span class="setup-label">Kiểu trải</span>
-        <div class="setup-options" id="spreadOptions"></div>
-      </div>
+    <div class="spread-line" id="spreadLine"></div>
+    <p class="spread-hint" id="spreadHint"></p>
 
-      <div class="setup-group hidden" id="perAnchorGroup">
-        <span class="setup-label">Mỗi ô</span>
-        <div class="setup-options" id="perAnchorOptions">
-          <button type="button" class="chip-btn active" data-per="2">2 lá</button>
-          <button type="button" class="chip-btn" data-per="3">3 lá</button>
-        </div>
-      </div>
+    <label class="question">
+      <input id="questionInput" type="text" maxlength="160" autocomplete="off" placeholder="Điều bạn muốn hỏi…">
+    </label>
 
-      <div class="setup-group setup-question">
-        <input type="text" id="questionInput" class="text-input" placeholder="Đặt câu hỏi hoặc chủ đề bạn muốn chiêm nghiệm..." maxlength="160">
-      </div>
+    <div class="options-line" id="optionsLine"></div>
 
-      <div class="setup-group" id="reversedGroup">
-        <label class="check-pill">
-          <input type="checkbox" id="reversedToggle">
-          <span>Lá ngược</span>
-        </label>
-      </div>
-    </section>
+    <button class="deck-stack" id="deckStack" type="button" aria-label="Xào bài">
+      <span class="stack-card"></span><span class="stack-card"></span><span class="stack-card"></span>
+    </button>
+    <p class="stack-hint">Chạm vào bộ bài để xào &nbsp;·&nbsp; <button type="button" class="text-link" id="quickBtn">hoặc bốc ngay</button></p>
+  </section>
 
-    <!-- Thông báo lỗi nếu thiếu dữ liệu JSON -->
-    <div class="notice-box hidden" id="errorBox">
-      <p id="errorText"></p>
-    </div>
+  <!-- CẢNH 2: Xào bài -->
+  <section class="scene" id="shuffleScene" aria-live="polite">
+    <div class="riffle" id="riffle"></div>
+    <p class="breath" id="breathText">Hít một hơi thật sâu…</p>
+  </section>
 
-    <!-- ==================== KHÔNG GIAN 1: TRẢI BÀI ==================== -->
-    <section class="view-panel" id="viewSpread">
-      <p class="question-whisper hidden" id="questionWhisper"></p>
+  <!-- Bàn trải bài (dùng chung cho rút + đọc) -->
+  <div class="table" id="table"></div>
+  <div class="fan" id="fan"></div>
 
-      <!-- Trạng thái tĩnh trước khi rút -->
-      <div class="ritual-idle" id="ritualIdle">
-        <button type="button" class="card-stack-btn" id="idleStartBtn" aria-label="Bắt đầu xào bài">
-          <span class="stack-layer l1"></span>
-          <span class="stack-layer l2"></span>
-          <span class="stack-layer l3"></span>
-        </button>
-        <p class="ritual-title">Hít thở chậm và hướng tâm vào điều bạn đang tìm lời giải</p>
-        <p class="ritual-sub">Chạm vào bộ bài để xào và tự tay chọn từng lá</p>
-      </div>
+  <!-- Dòng gợi ý dưới cùng -->
+  <footer class="chrome chrome-bottom">
+    <p class="cue" id="cue"></p>
+  </footer>
 
-      <!-- Dải bài xào mượt mà, không thanh cuộn -->
-      <div class="shuffle-stage hidden" id="shuffleStage">
-        <div class="shuffle-bar">
-          <span class="shuffle-counter" id="shuffleCounter">Đã chọn 0 / 1 lá</span>
-          <div class="shuffle-actions">
-            <button type="button" class="ghost-btn" id="reshuffleBtn">↻ Xào lại</button>
-            <button type="button" class="ghost-btn" id="autoPickBtn">✦ Chọn giúp phần còn lại</button>
-          </div>
-        </div>
-
-        <div class="ribbon-viewport">
-          <button type="button" class="ribbon-arrow left" id="ribbonLeftBtn" aria-label="Trượt sang trái">‹</button>
-          <div class="ribbon-scroller" id="ribbonScroller"></div>
-          <button type="button" class="ribbon-arrow right" id="ribbonRightBtn" aria-label="Trượt sang phải">›</button>
-        </div>
-      </div>
-
-      <!-- Khu vực hiển thị các lá bài đã rút rộng khắp màn hình -->
-      <div class="spread-canvas" id="spreadCanvas"></div>
-
-      <!-- Bảng giải nghĩa chi tiết cho trải nhiều lá -->
-      <div class="meanings-grid hidden" id="meaningsGrid"></div>
-
-      <!-- Ghi chú kiểu trải -->
-      <p class="spread-caption hidden" id="spreadCaption"></p>
-    </section>
-
-    <!-- ==================== KHÔNG GIAN 2: THƯ VIỆN ==================== -->
-    <section class="view-panel hidden" id="viewLibrary">
-      <div class="panel-head">
-        <div class="panel-title-row">
-          <h2 class="panel-title" id="libraryHeading">Thư viện</h2>
-          <span class="panel-meta" id="libraryMeta">0 lá</span>
-        </div>
-        <div class="filter-bar">
-          <input type="search" id="librarySearch" class="text-input search-input" placeholder="Tìm theo tên hoặc từ khóa...">
-          <div class="filter-chips" id="libraryFilters"></div>
-        </div>
-      </div>
-      <div class="catalog-grid" id="libraryGrid"></div>
-    </section>
-
-    <!-- ==================== KHÔNG GIAN 3: TỰ CHỌN ==================== -->
-    <section class="view-panel hidden" id="viewManual">
-      <div class="panel-head">
-        <div class="panel-title-row">
-          <h2 class="panel-title">Ghi nhận lá bài bạn rút ngoài đời</h2>
-          <span class="panel-meta" id="manualMeta">Đã chọn: 0 lá</span>
-        </div>
-        <div class="manual-inputs">
-          <input type="text" id="manualQuestion" class="text-input" placeholder="Chủ đề hoặc câu hỏi (tùy chọn)..." maxlength="160">
-          <input type="search" id="manualSearch" class="text-input" placeholder="Tìm nhanh lá bài...">
-        </div>
-      </div>
-
-      <div class="tray-box">
-        <div class="tray-top">
-          <span class="tray-label">Thứ tự các lá đã chọn</span>
-          <div class="tray-btns">
-            <button type="button" class="ghost-btn" id="manualClearBtn">Xóa hết</button>
-            <button type="button" class="primary-btn compact" id="manualApplyBtn" disabled>✦ Hiển thị &amp; Giải nghĩa</button>
-          </div>
-        </div>
-        <div class="tray-chips" id="manualChips">
-          <span class="tray-placeholder">Chạm vào lá bài phía bên dưới để thêm vào chuỗi...</span>
-        </div>
-      </div>
-
-      <div class="catalog-grid" id="manualGrid"></div>
-    </section>
-
-    <!-- ==================== KHÔNG GIAN 4: NHẬT KÝ ==================== -->
-    <section class="view-panel hidden" id="viewJournal">
-      <div class="panel-head">
-        <div class="panel-title-row">
-          <h2 class="panel-title">Nhật ký chiêm nghiệm</h2>
-          <button type="button" class="ghost-btn danger hidden" id="journalClearBtn">Xóa toàn bộ</button>
-        </div>
-      </div>
-      <div class="journal-stack" id="journalStack"></div>
-    </section>
-
-  </main>
-
-  <!-- Thanh thao tác nổi dưới cùng, gọn nhẹ và tự dịu lại khi đang đọc -->
-  <div class="action-bar" id="actionBar">
-    <button type="button" class="primary-btn" id="shuffleStartBtn">✦ Xào &amp; Tự rút</button>
-    <button type="button" class="secondary-btn" id="instantDrawBtn">Bốc ngay</button>
-    <button type="button" class="secondary-btn hidden" id="flipAllBtn">Lật tất cả</button>
-    <button type="button" class="secondary-btn hidden" id="resetSpreadBtn">↻ Trải lại</button>
+  <!-- Xem chi tiết lá bài -->
+  <div class="focus" id="focus" aria-hidden="true">
+    <div class="focus-backdrop" id="focusBackdrop"></div>
+    <button class="focus-nav prev" id="focusPrev" type="button" aria-label="Lá trước">‹</button>
+    <button class="focus-nav next" id="focusNext" type="button" aria-label="Lá sau">›</button>
+    <button class="close-x" id="focusClose" type="button" aria-label="Đóng">✕</button>
+    <div class="focus-card" id="focusCard"></div>
+    <article class="focus-text" id="focusText"></article>
+    <p class="focus-count" id="focusCount"></p>
   </div>
 
-  <!-- Cửa sổ xem chi tiết từng lá bài -->
-  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card" id="modalCard">
-      <div class="modal-top">
-        <h3 class="modal-title" id="modalTitle"></h3>
-        <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Đóng">✕</button>
-      </div>
-      <div class="modal-content" id="modalContent"></div>
-    </div>
-  </div>
+  <!-- Menu -->
+  <nav class="overlay menu" id="menu" aria-hidden="true">
+    <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
+    <ul class="menu-list">
+      <li><button type="button" data-go="threshold">Trải bài mới</button></li>
+      <li><button type="button" data-go="library">Thư viện lá bài</button></li>
+      <li><button type="button" data-go="manual">Tự chọn lá đã rút</button></li>
+      <li><button type="button" data-go="journal">Nhật ký <sup id="journalCount"></sup></button></li>
+      <li class="menu-small"><button type="button" data-go="fullscreen" id="fsBtn">Toàn màn hình</button></li>
+    </ul>
+  </nav>
 
-  <script src="app.js?v=30"></script>
+  <!-- Thư viện / Tự chọn (dùng chung) -->
+  <section class="overlay deckroom" id="deckroom" aria-hidden="true">
+    <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
+    <div class="room-scroll">
+      <header class="room-head">
+        <p class="eyebrow" id="roomEyebrow">Thư viện</p>
+        <div class="room-decks" id="roomDecks"></div>
+        <input class="room-search" id="roomSearch" type="search" placeholder="Tìm theo tên hoặc từ khoá…" autocomplete="off">
+        <div class="room-filters" id="roomFilters"></div>
+        <p class="room-note" id="roomNote"></p>
+      </header>
+      <div class="room-grid" id="roomGrid"></div>
+    </div>
+    <div class="tray" id="tray">
+      <div class="tray-chips" id="trayChips"></div>
+      <div class="tray-actions">
+        <button type="button" class="text-link" id="trayClear">Bỏ hết</button>
+        <button type="button" class="gold-link" id="trayGo">Trải ra bàn</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nhật ký -->
+  <section class="overlay journal" id="journal" aria-hidden="true">
+    <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
+    <div class="room-scroll">
+      <header class="room-head">
+        <p class="eyebrow">Nhật ký</p>
+        <h2 class="journal-title">Những lần trải bài</h2>
+        <button type="button" class="text-link" id="journalClear">Xoá toàn bộ nhật ký</button>
+      </header>
+      <ol class="journal-list" id="journalList"></ol>
+    </div>
+  </section>
+
+  <script src="app.js?v=40"></script>
 </body>
 </html>
