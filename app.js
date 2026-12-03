@@ -545,8 +545,12 @@
 
   function layoutPass(hand, sp, area, cap, big) {
     const spec = buildBlocks(hand, sp, cap);
-    const gx = spec.type === 'groups' ? 0.42 : (big ? 0.16 : 0.3);
-    const gy = sp && sp.layout === 'pyramid' ? 0.2 : (big ? (cap ? 0.1 : 0.14) : 0.34);
+    const pyr = sp && sp.layout === 'pyramid';
+    // Kim tự tháp lá tròn: xếp so le kiểu tổ ong (hàng dưới lọt vào khe hàng trên) để lá to hơn
+    const hex = pyr && deck().round && !spec.L;
+    let gx = spec.type === 'groups' ? 0.42 : (big ? 0.16 : 0.3);
+    if (hex) gx = 0.1;
+    const gy = hex ? (1 + gx) * 0.866 + 0.02 - 1 : pyr ? 0.2 : (big ? (cap ? 0.1 : 0.14) : 0.34);
     let best = null;
     candidates(spec, sp).forEach(rows => {
       const rw = rows.map(r => r.reduce((s, b) => s + b.w, 0) + gx * (r.length - 1));
@@ -576,7 +580,9 @@
   function readingArea() {
     const narrow = isNarrow();
     const big = S.hand.length > 12 && S.scene !== 'draw';
-    const top = narrow ? 78 : (big ? 84 : 92), bottom = narrow ? 64 : (big ? 66 : 84);
+    // Kim tự tháp: đỉnh chỉ có 1 lá ở giữa nên được phép lên cao hơn, dành chỗ cho lá to
+    const pyr = !narrow && S.spreadDef && S.spreadDef.layout === 'pyramid';
+    const top = narrow ? 78 : (pyr ? 58 : (big ? 84 : 92)), bottom = narrow ? 64 : (pyr ? 70 : (big ? 66 : 84));
     const side = narrow ? 14 : Math.max(40, vw() * 0.05);
     return { left: side, top, w: vw() - side * 2, h: vh() - top - bottom, maxW: narrow ? vw() * 0.62 : Math.min(360, vw() * 0.26) };
   }
