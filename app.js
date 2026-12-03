@@ -62,6 +62,13 @@
     if (deckId === 'lenormand') return [`images/lenormand-${hd ? 'hd' : 'web'}/${two(c.number)}.webp`, lenWiki(c, hd ? 900 : 420)];
     return [`images/tealeaf-${hd ? 'hd' : 'web'}/${c.id}.webp`, hd ? `images/tealeaf-web/${c.id}.webp` : ''];
   }
+  // Cản lưu ảnh lá bài: chặn chuột phải, kéo-thả và menu nhấn giữ trên vùng có ảnh
+  (function guardImages() {
+    const onArt = t => t && t.closest && t.closest('img, .face, .focus-card, .thumb-art, .fl-front, .card, .flash-card');
+    document.addEventListener('contextmenu', e => { if (onArt(e.target)) e.preventDefault(); });
+    document.addEventListener('dragstart', e => { if (onArt(e.target)) e.preventDefault(); });
+  })();
+
   window.__fb = function (img) {
     const fb = img.dataset.fb;
     if (fb) { img.dataset.fb = ''; img.src = fb; } else img.remove();
