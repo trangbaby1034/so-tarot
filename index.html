@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=53">
 </head>
 <body class="scene-threshold">
 
@@ -184,15 +184,45 @@
         <button type="button" class="text-link" id="journalClear">Xoá toàn bộ nhật ký</button>
       </header>
       <div class="j-tools">
-        <input class="j-search" id="journalSearch" type="search" placeholder="Bộ bài, tên, ngày, kiểu trải…" autocomplete="off" tabindex="-1">
-        <button type="button" class="j-search-btn" id="journalSearchBtn" aria-label="Tìm trong nhật ký">
+        <p class="j-count" id="journalCountLine"></p>
+        <button type="button" class="j-search-btn" id="journalSearchBtn" aria-label="Tìm và lọc nhật ký">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
         </button>
+      </div>
+      <div class="j-panel" id="journalPanel">
+        <div class="j-panel-in">
+          <input class="j-search" id="journalSearch" type="search" placeholder="Tìm lá bài, câu hỏi, tên…" autocomplete="off">
+          <div class="j-fields">
+            <div class="j-field j-when">
+              <span class="j-lab">Thời gian</span>
+              <div class="j-chips" id="journalWhen">
+                <button type="button" data-when="today">Hôm nay</button>
+                <button type="button" data-when="7">7 ngày</button>
+                <button type="button" data-when="30">30 ngày</button>
+              </div>
+              <div class="j-range"><input type="date" id="journalFrom" aria-label="Từ ngày"><span>—</span><input type="date" id="journalTo" aria-label="Đến ngày"></div>
+            </div>
+            <label class="j-field">
+              <span class="j-lab">Tên</span>
+              <input class="j-input" id="journalName" list="journalNames" placeholder="Chọn hoặc gõ tên" autocomplete="off">
+              <datalist id="journalNames"></datalist>
+            </label>
+            <div class="j-field">
+              <span class="j-lab">Bộ bài</span>
+              <div class="j-chips" id="journalDeck"></div>
+            </div>
+            <label class="j-field">
+              <span class="j-lab">Kiểu trải</span>
+              <select class="j-input" id="journalSpread"></select>
+            </label>
+          </div>
+          <button type="button" class="text-link j-reset" id="journalReset">Xoá bộ lọc</button>
+        </div>
       </div>
       <ol class="journal-list" id="journalList"></ol>
     </div>
   </section>
 
-  <script src="app.js?v=52"></script>
+  <script src="app.js?v=53"></script>
 </body>
 </html>

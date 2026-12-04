@@ -1843,29 +1843,64 @@
   }
 
   function openJournal() {
-    journalQ = '';
-    $('journalSearch').value = '';
+    Object.keys(JF).forEach(k => { JF[k] = ''; });
+    ['journalSearch', 'journalFrom', 'journalTo', 'journalName'].forEach(id => { $(id).value = ''; });
     $('journal').classList.remove('searching');
     renderJournal();
     $('journalClear').classList.remove('armed');
     $('journalClear').textContent = 'Xoá toàn bộ nhật ký';
     openOverlay('journal');
   }
-  // Tìm trong nhật ký: theo bộ bài, tên, ngày tháng, kiểu trải (và câu hỏi). Luôn xếp mới nhất trước.
-  let journalQ = '';
+  // Tìm & lọc nhật ký. Luôn xếp mới nhất trước.
+  const JF = { q: '', when: '', from: '', to: '', name: '', deck: '', spread: '' };
+  const baseSpread = l => String(l || '').replace(/ · nhập$/, '').replace(/ \(\d+ lá\)$/, '');
+  function entryTime(j) {
+    const n = parseInt(String(j.id), 10);
+    if (n > 1e12) return n;
+    const m = String(j.time || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return m ? new Date(+m[3], +m[2] - 1, +m[1], 12).getTime() : 0;
+  }
   function journalHay(j) {
     const t = j.time || '';
-    // thêm dạng ngày không có số 0 đứng đầu để gõ "4/12" vẫn khớp "04/12/2026"
     const loose = t.replace(/\b0(\d)/g, '$1');
-    return fold([j.deckTitle, j.name, t, loose, j.spreadLabel, j.question].join(' '));
+    const cards = (j.cards || []).map(c => [c.name_en, c.name_vi].join(' ')).join(' ');
+    return fold([j.deckTitle, j.name, t, loose, j.spreadLabel, j.question, cards].join(' '));
+  }
+  const dayStart = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); };
+  function matchJournal(j) {
+    const words = fold(JF.q).split(/\s+/).filter(Boolean);
+    if (words.length) { const h = journalHay(j); if (!words.every(w => h.includes(w))) return false; }
+    const t = entryTime(j);
+    if (JF.when === 'today' && t < dayStart(Date.now())) return false;
+    if (JF.when === '7' || JF.when === '30') { if (t < dayStart(Date.now()) - (Number(JF.when) - 1) * 864e5) return false; }
+    if (JF.from && t < new Date(JF.from + 'T00:00').getTime()) return false;
+    if (JF.to && t > new Date(JF.to + 'T23:59:59').getTime()) return false;
+    if (JF.name && !fold(j.name || 'Tôi').includes(fold(JF.name))) return false;
+    if (JF.deck && j.deckId !== JF.deck) return false;
+    if (JF.spread && baseSpread(j.spreadLabel) !== JF.spread) return false;
+    return true;
+  }
+  const filtersOn = () => Object.values(JF).some(Boolean);
+  function renderJournalPanel() {
+    const names = [...new Set(journal.map(j => (j.name || '').trim()).filter(Boolean))];
+    $('journalNames').innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
+    const decks = DECK_ORDER.filter(id => journal.some(j => j.deckId === id));
+    $('journalDeck').innerHTML = decks.map(id => `<button type="button" data-deck="${id}" class="${JF.deck === id ? 'active' : ''}">${DECKS[id].title}</button>`).join('');
+    const spreads = [...new Set(journal.filter(j => !JF.deck || j.deckId === JF.deck).map(j => baseSpread(j.spreadLabel)).filter(Boolean))];
+    if (JF.spread && !spreads.includes(JF.spread)) JF.spread = '';
+    $('journalSpread').innerHTML = '<option value="">Tất cả</option>' + spreads.map(l => `<option${l === JF.spread ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    $('journalWhen').querySelectorAll('[data-when]').forEach(b => b.classList.toggle('active', b.dataset.when === JF.when));
+    $('journalReset').style.visibility = filtersOn() ? 'visible' : 'hidden';
+    $('journalSearchBtn').classList.toggle('on', filtersOn());
   }
   function renderJournal() {
     const list = $('journalList');
     $('journalClear').style.display = journal.length ? '' : 'none';
     $('journal').querySelector('.j-tools').style.display = journal.length ? '' : 'none';
     if (!journal.length) { list.innerHTML = '<li class="j-empty">Chưa có lần trải bài nào được ghi lại.</li>'; return; }
-    const words = fold(journalQ).split(/\s+/).filter(Boolean);
-    const shown = journal.filter(j => { const h = journalHay(j); return words.every(w => h.includes(w)); });
+    renderJournalPanel();
+    const shown = journal.filter(matchJournal);
+    $('journalCountLine').textContent = filtersOn() ? `${shown.length} / ${journal.length} lần trải` : '';
     if (!shown.length) { list.innerHTML = '<li class="j-empty">Không tìm thấy lần trải bài nào khớp.</li>'; return; }
     list.innerHTML = shown.map((j, i) => `
       <li class="j-item" data-id="${esc(j.id)}" style="animation-delay:${Math.min(i * 50, 600)}ms">
@@ -1906,16 +1941,36 @@
   }
 
   $('journalSearchBtn').addEventListener('click', () => {
-    const box = $('journal'), inp = $('journalSearch');
-    if (box.classList.contains('searching') && !inp.value) { box.classList.remove('searching'); inp.blur(); return; }
-    box.classList.add('searching');
-    inp.focus();
+    const box = $('journal');
+    box.classList.toggle('searching');
+    if (box.classList.contains('searching') && !isNarrow()) setTimeout(() => $('journalSearch').focus(), 350);
   });
-  $('journalSearch').addEventListener('input', e => { journalQ = e.target.value.trim(); renderJournal(); });
-  $('journalSearch').addEventListener('keydown', e => {
-    if (e.key === 'Escape') { e.stopPropagation(); e.target.value = ''; journalQ = ''; $('journal').classList.remove('searching'); renderJournal(); }
+  $('journalSearch').addEventListener('input', e => { JF.q = e.target.value.trim(); renderJournal(); });
+  $('journalSearch').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); e.target.blur(); } });
+  $('journalWhen').addEventListener('click', e => {
+    const b = e.target.closest('[data-when]');
+    if (!b) return;
+    JF.when = JF.when === b.dataset.when ? '' : b.dataset.when;
+    JF.from = JF.to = ''; $('journalFrom').value = $('journalTo').value = '';
+    renderJournal();
   });
-  $('journalSearch').addEventListener('blur', e => { if (!e.target.value) $('journal').classList.remove('searching'); });
+  ['journalFrom', 'journalTo'].forEach(id => $(id).addEventListener('change', () => {
+    JF.from = $('journalFrom').value; JF.to = $('journalTo').value; JF.when = '';
+    renderJournal();
+  }));
+  $('journalName').addEventListener('input', e => { JF.name = e.target.value.trim(); renderJournal(); });
+  $('journalDeck').addEventListener('click', e => {
+    const b = e.target.closest('[data-deck]');
+    if (!b) return;
+    JF.deck = JF.deck === b.dataset.deck ? '' : b.dataset.deck;
+    renderJournal();
+  });
+  $('journalSpread').addEventListener('change', e => { JF.spread = e.target.value; renderJournal(); });
+  $('journalReset').addEventListener('click', () => {
+    Object.keys(JF).forEach(k => { JF[k] = ''; });
+    ['journalSearch', 'journalFrom', 'journalTo', 'journalName'].forEach(id => { $(id).value = ''; });
+    renderJournal();
+  });
 
   $('journalList').addEventListener('click', async e => {
     const li = e.target.closest('.j-item');
