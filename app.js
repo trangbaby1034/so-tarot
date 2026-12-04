@@ -430,6 +430,26 @@
   $('deckStack').addEventListener('click', () => beginReading(false));
   $('quickBtn').addEventListener('click', () => beginReading(true));
   $('questionInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); beginReading(false); } });
+  $('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+  // Tên người xem: khi chạm vào ô Tên, hiện các tên đã dùng gần đây để chọn nhanh
+  function recentNames() {
+    const seen = new Set(), out = [];
+    journal.forEach(j => { const n = (j.name || '').trim(); if (n && !seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); out.push(n); } });
+    return out;
+  }
+  $('nameInput').addEventListener('focus', () => {
+    const names = recentNames().slice(0, 6);
+    $('whoRecent').innerHTML = names.map(n => `<button type="button" data-name="${esc(n)}">${esc(n)}</button>`).join('');
+    $('whoRecent').classList.toggle('show', names.length > 0);
+  });
+  $('nameInput').addEventListener('blur', () => setTimeout(() => $('whoRecent').classList.remove('show'), 180));
+  $('whoRecent').addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-name]');
+    if (!b) return;
+    e.preventDefault();
+    $('nameInput').value = b.dataset.name;
+    $('nameInput').blur();
+  });
 
   function showLoadError() {
     setCue(['Chưa tải được dữ liệu bài', { act: 'reload', label: 'Thử lại', gold: true }]);
@@ -692,8 +712,9 @@
     S.spreadDef = sp;
     S.mode = quick ? 'quick' : 'draw';
     S.question = $('questionInput').value.trim();
-    $('whisper').textContent = S.question ? '“' + S.question + '”' : '';
-    body.classList.toggle('has-question', !!S.question);
+    S.name = $('nameInput').value.trim();
+    S.entryId = null;
+    showWhisper();
     $('brandNow').textContent = `${deck().title} · ${sp.label}`;
     setCue(null);
     clearTable();
@@ -1388,7 +1409,7 @@
     presentHand(S.room.deck, items, { id: 'manual', label: 'Tự chọn', positions: [] }, 'manual');
   });
 
-  async function presentHand(deckId, items, sp, mode, question) {
+  async function presentHand(deckId, items, sp, mode, question, entry) {
     closeAllOverlays();
     clearInterval(autoTimer);
     if ($fan.children.length) { $fan.classList.add('leaving'); setTimeout(clearFan, 900); }
@@ -1397,8 +1418,9 @@
     S.spreadDef = sp;
     S.mode = mode;
     S.question = question != null ? question : '';
-    $('whisper').textContent = S.question ? '“' + S.question + '”' : '';
-    body.classList.toggle('has-question', !!S.question);
+    S.name = entry ? (entry.name || '') : $('nameInput').value.trim();
+    S.entryId = entry ? entry.id : null;
+    showWhisper();
     $('brandNow').textContent = `${DECKS[deckId].title} · ${sp.label}`;
     setCue(null);
     S.hand = items;
@@ -1407,6 +1429,24 @@
     await dealHand(items, true);
     if (mode === 'manual') saveReading('manual');
   }
+
+  /* ---------------- Câu hỏi trên màn trải bài (chạm để sửa) ---------------- */
+  function showWhisper() {
+    const w = $('whisper');
+    if (w.querySelector('.inline-edit')) return;
+    w.textContent = S.question ? '“' + S.question + '”' : 'Thêm câu hỏi…';
+    w.classList.toggle('empty', !S.question);
+    body.classList.toggle('has-question', !!S.question);
+  }
+  $('whisper').addEventListener('click', () => {
+    if (S.scene !== 'reading' && !(S.scene === 'draw' && S.question)) return;
+    inlineEdit($('whisper'), S.question, 160, v => {
+      S.question = v;
+      const j = S.entryId && entryById(S.entryId);
+      if (j) { j.question = v; writeJournal(); }
+      showWhisper();
+    });
+  });
 
   /* ---------------- Nhật ký ---------------- */
   function readJournal() {
@@ -1423,8 +1463,10 @@
     const d = deck(), sp = S.spreadDef;
     const items = S.hand.filter(it => it.card);
     if (!items.length) return;
+    const id = Date.now() + '-' + rnd(9999);
+    S.entryId = id;
     journal.unshift({
-      id: Date.now() + '-' + rnd(9999),
+      id, name: S.name || '',
       time: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
       deckId: S.deck, deckTitle: d.title,
       spreadId: sp ? sp.id : '', spreadLabel: sp ? (sp.id === 'manual' ? `Tự chọn (${items.length} lá)` : sp.label) : '',
@@ -1444,27 +1486,87 @@
     $('journalClear').textContent = 'Xoá toàn bộ nhật ký';
     openOverlay('journal');
   }
+  let journalFilter = null; // null = tất cả, '' = Tôi, còn lại = tên
+  const nameKey = n => (n || '').trim().toLowerCase();
   function renderJournal() {
     const list = $('journalList');
     $('journalClear').style.display = journal.length ? '' : 'none';
+    // Hàng lọc theo người: chỉ hiện khi có từ 2 người trở lên
+    const people = [];
+    const seen = new Set();
+    journal.forEach(j => { const k = nameKey(j.name); if (!seen.has(k)) { seen.add(k); people.push({ k, label: k ? j.name.trim() : 'Tôi' }); } });
+    people.sort((a, b) => (a.k === '' ? -1 : b.k === '' ? 1 : 0));
+    if (journalFilter !== null && !seen.has(journalFilter)) journalFilter = null;
+    const opts = [{ k: null, label: 'Tất cả' }, ...people];
+    $('journalFilter').innerHTML = people.length >= 2 ? opts.map((o, i) =>
+      (i ? '<span class="spread-dot">·</span>' : '') +
+      `<button type="button" data-filter="${o.k === null ? '*' : esc(o.k)}" class="${o.k === journalFilter ? 'active' : ''}">${esc(o.label)}</button>`).join('') : '';
     if (!journal.length) { list.innerHTML = '<li class="j-empty">Chưa có lần trải bài nào được ghi lại.</li>'; return; }
-    list.innerHTML = journal.map((j, i) => `
-      <li class="j-item" style="animation-delay:${Math.min(i * 50, 600)}ms">
-        <p class="j-meta">${esc(j.time)} · ${esc(j.deckTitle)} · ${esc(j.spreadLabel)}</p>
-        ${j.question ? `<p class="j-q">“${esc(j.question)}”</p>` : ''}
+    const shown = journal.filter(j => journalFilter === null || nameKey(j.name) === journalFilter);
+    list.innerHTML = shown.map((j, i) => `
+      <li class="j-item" data-id="${esc(j.id)}" style="animation-delay:${Math.min(i * 50, 600)}ms">
+        <div class="j-meta"><span>${esc(j.time)} · ${esc(j.deckTitle)} · ${esc(j.spreadLabel)}</span><span class="j-name${j.name ? '' : ' empty'}" data-edit="name">${esc(j.name || 'Tên')}</span></div>
+        <p class="j-q${j.question ? '' : ' empty'}" data-edit="question">${j.question ? `“${esc(j.question)}”` : 'Thêm câu hỏi…'}</p>
         <p class="j-cards">${(j.cards || []).filter(c => !c.anchor).map(c =>
           esc(c.name_en || c.name_vi) + (c.reversed ? ' <span class="r">(ngược)</span>' : '')).join(' · ')}</p>
         <div class="j-actions">
-          <button type="button" class="gold-link" data-open="${i}">Mở lại</button>
-          <button type="button" class="text-link j-del" data-del="${i}">Xoá</button>
+          <button type="button" class="gold-link" data-open="1">Mở lại</button>
+          <button type="button" class="text-link j-del" data-del="1">Xoá</button>
         </div>
       </li>`).join('');
   }
+  const entryById = id => journal.find(j => j.id === id);
+
+  // Sửa tại chỗ: thay chữ bằng ô nhập cùng kiểu chữ; Enter hoặc chạm ra ngoài để lưu, Esc để huỷ
+  function inlineEdit(host, value, max, onSave) {
+    if (host.querySelector('.inline-edit')) return;
+    const keep = host.innerHTML;
+    host.classList.add('editing');
+    host.innerHTML = `<input class="inline-edit" type="text" maxlength="${max}" autocomplete="off">`;
+    const inp = host.firstChild;
+    inp.value = value || '';
+    inp.focus();
+    let done = false;
+    const finish = save => {
+      if (done) return; done = true;
+      host.classList.remove('editing');
+      if (save) onSave(inp.value.trim()); else host.innerHTML = keep;
+    };
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+      e.stopPropagation();
+    });
+    inp.addEventListener('blur', () => finish(true));
+    inp.addEventListener('click', e => e.stopPropagation());
+  }
+
+  $('journalFilter').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    journalFilter = b.dataset.filter === '*' ? null : b.dataset.filter;
+    renderJournal();
+  });
+
   $('journalList').addEventListener('click', async e => {
+    const li = e.target.closest('.j-item');
+    if (!li) return;
+    const j = entryById(li.dataset.id);
+    if (!j) return;
+    const ed = e.target.closest('[data-edit]');
+    if (ed) {
+      const field = ed.dataset.edit;
+      inlineEdit(ed, j[field], field === 'name' ? 40 : 160, v => {
+        j[field] = v;
+        writeJournal();
+        if (S.entryId === j.id) { if (field === 'question') { S.question = v; showWhisper(); } else S.name = v; }
+        renderJournal();
+      });
+      return;
+    }
     const o = e.target.closest('[data-open]'), del = e.target.closest('[data-del]');
-    if (del) { journal.splice(Number(del.dataset.del), 1); writeJournal(); renderJournal(); return; }
+    if (del) { journal.splice(journal.indexOf(j), 1); writeJournal(); renderJournal(); return; }
     if (!o) return;
-    const j = journal[Number(o.dataset.open)];
     if (!j || !DECKS[j.deckId]) return;
     try { await loadDeck(j.deckId); } catch (err) { return; }
     const d = DECKS[j.deckId];
@@ -1482,7 +1584,7 @@
     }).filter(Boolean);
     if (isAnchors && items.some(it => it.group == null)) return;
     if (!isAnchors) trimLabels(items);
-    presentHand(j.deckId, items, sp, 'journal', j.question || '');
+    presentHand(j.deckId, items, sp, 'journal', j.question || '', j);
   });
   $('journalClear').addEventListener('click', e => {
     const b = e.currentTarget;

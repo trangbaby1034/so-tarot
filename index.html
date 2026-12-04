@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body class="scene-threshold">
 
@@ -45,6 +45,10 @@
     <label class="question">
       <input id="questionInput" type="text" maxlength="160" autocomplete="off" placeholder="Điều bạn muốn hỏi…">
     </label>
+    <label class="who">
+      <input id="nameInput" type="text" maxlength="40" autocomplete="off" placeholder="Tên">
+    </label>
+    <div class="who-recent" id="whoRecent"></div>
 
     <div class="options-line" id="optionsLine"></div>
 
@@ -165,10 +169,11 @@
         <h2 class="journal-title">Những lần trải bài</h2>
         <button type="button" class="text-link" id="journalClear">Xoá toàn bộ nhật ký</button>
       </header>
+      <div class="j-filter" id="journalFilter"></div>
       <ol class="journal-list" id="journalList"></ol>
     </div>
   </section>
 
-  <script src="app.js?v=49"></script>
+  <script src="app.js?v=50"></script>
 </body>
 </html>
