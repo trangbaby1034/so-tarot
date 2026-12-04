@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=50">
+  <link rel="stylesheet" href="style.css?v=51">
 </head>
 <body class="scene-threshold">
 
@@ -36,6 +36,7 @@
 
   <!-- CẢNH 1: Ngưỡng cửa -->
   <section class="scene" id="threshold">
+    <p class="eyebrow entry-eyebrow">Nhập trải bài</p>
     <div class="deck-carousel" id="deckCarousel"></div>
     <p class="deck-sub" id="deckSub"></p>
 
@@ -55,7 +56,8 @@
     <button class="deck-stack" id="deckStack" type="button" aria-label="Xào bài">
       <span class="stack-card"></span><span class="stack-card"></span><span class="stack-card"></span>
     </button>
-    <p class="stack-hint">Chạm vào bộ bài để xào &nbsp;·&nbsp; <button type="button" class="text-link" id="quickBtn">hoặc bốc ngay</button></p>
+    <p class="stack-hint draw-only">Chạm vào bộ bài để xào &nbsp;·&nbsp; <button type="button" class="text-link" id="quickBtn">hoặc bốc ngay</button></p>
+    <p class="stack-hint entry-only">Chạm vào bộ bài để bắt đầu nhập lá</p>
   </section>
 
   <!-- CẢNH 2: Xào bài -->
@@ -67,6 +69,16 @@
   <!-- Bàn trải bài (dùng chung cho rút + đọc) -->
   <div class="table" id="table"></div>
   <div class="fan" id="fan"></div>
+
+  <!-- Dải lá để nhập trải bài -->
+  <div class="strip" id="strip">
+    <div class="strip-tools">
+      <input class="strip-search" id="stripSearch" type="search" placeholder="Tìm lá…" autocomplete="off">
+      <div class="strip-filters" id="stripFilters"></div>
+    </div>
+    <div class="strip-row" id="stripRow"></div>
+  </div>
+  <div class="card-pop" id="cardPop"></div>
 
   <!-- Dòng gợi ý dưới cùng -->
   <footer class="chrome chrome-bottom">
@@ -89,34 +101,25 @@
     <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
     <ul class="menu-list">
       <li><button type="button" data-go="threshold">Trải bài mới</button></li>
-      <li><button type="button" data-go="learn">Phòng học</button></li>
-      <li><button type="button" data-go="library">Thư viện lá bài</button></li>
-      <li><button type="button" data-go="manual">Tự chọn lá đã rút</button></li>
+      <li><button type="button" data-go="library">Thư viện</button></li>
+      <li><button type="button" data-go="entry">Nhập trải bài</button></li>
       <li><button type="button" data-go="journal">Nhật ký <sup id="journalCount"></sup></button></li>
       <li class="menu-small"><button type="button" data-go="fullscreen" id="fsBtn">Toàn màn hình</button></li>
     </ul>
   </nav>
 
-  <!-- Thư viện / Tự chọn (dùng chung) -->
+  <!-- Thư viện -->
   <section class="overlay deckroom" id="deckroom" aria-hidden="true">
     <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
     <div class="room-scroll">
       <header class="room-head">
-        <p class="eyebrow" id="roomEyebrow">Thư viện</p>
+        <div class="room-tabs"><button type="button" class="active">Lá bài</button><span class="spread-dot">·</span><button type="button" data-tab="learn">Phòng học</button></div>
         <div class="room-decks" id="roomDecks"></div>
         <input class="room-search" id="roomSearch" type="search" placeholder="Tìm theo tên hoặc từ khoá…" autocomplete="off">
         <div class="room-filters" id="roomFilters"></div>
         <p class="room-note" id="roomNote"></p>
       </header>
       <div class="room-grid" id="roomGrid"></div>
-    </div>
-    <div class="tray" id="tray">
-      <p class="tray-count" id="trayCount"></p>
-      <div class="tray-chips" id="trayChips"></div>
-      <div class="tray-actions">
-        <button type="button" class="text-link" id="trayClear">Bỏ hết</button>
-        <button type="button" class="gold-link" id="trayGo">Trải ra bàn</button>
-      </div>
     </div>
   </section>
 
@@ -126,16 +129,13 @@
     <div class="room-scroll" id="learnScroll">
       <div class="learn-view show" id="learnHome">
         <header class="room-head">
-          <p class="eyebrow">Phòng học</p>
+          <div class="room-tabs"><button type="button" data-tab="library">Lá bài</button><span class="spread-dot">·</span><button type="button" class="active">Phòng học</button></div>
           <div class="room-decks" id="learnDecks"></div>
           <p class="room-note" id="learnProgress"></p>
         </header>
         <div class="learn-paths">
           <button type="button" class="path" data-learn="flash">
             <span class="path-k">Ôn tập</span><span class="path-t">Thẻ ghi nhớ</span><span class="path-d" id="flashMeta"></span>
-          </button>
-          <button type="button" class="path" data-learn="library">
-            <span class="path-k">Tra cứu</span><span class="path-t">Thư viện lá bài</span><span class="path-d" id="libMeta"></span>
           </button>
         </div>
         <p class="learn-label">Bài học</p>
@@ -160,6 +160,20 @@
     </div>
   </section>
 
+  <!-- Chọn lá chủ thể -->
+  <section class="overlay sigpick" id="sigpick" aria-hidden="true">
+    <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
+    <div class="room-scroll">
+      <header class="room-head">
+        <p class="eyebrow">Lá chủ thể</p>
+        <div class="sig-quick" id="sigQuick"></div>
+        <input class="room-search" id="sigSearch" type="search" placeholder="Tìm theo tên…" autocomplete="off">
+        <p class="room-note">Lá này nằm ngửa ở ô bạn vừa chạm. Tối đa 2 lá chủ thể.</p>
+      </header>
+      <div class="room-grid" id="sigGrid"></div>
+    </div>
+  </section>
+
   <!-- Nhật ký -->
   <section class="overlay journal" id="journal" aria-hidden="true">
     <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
@@ -174,6 +188,6 @@
     </div>
   </section>
 
-  <script src="app.js?v=50"></script>
+  <script src="app.js?v=51"></script>
 </body>
 </html>

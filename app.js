@@ -173,6 +173,7 @@
     lenormand: {
       id: 'lenormand', title: 'Lenormand', sub: '36 lá · Petit Lenormand', url: 'data/lenormand.json',
       round: false, ratio: 1.625, reversible: false, cards: [],
+      sig: true, sigQuick: c => LEN_QUICK.indexOf(c.number),
       spreads: [
         { id: 'one', label: 'Một lá', hint: 'Câu trả lời ngắn gọn', count: 1, positions: [] },
         { id: 'three', label: 'Ba lá', hint: 'Đọc liền mạch như một câu', count: 3, positions: [] },
@@ -217,6 +218,7 @@
     tealeaf: {
       id: 'tealeaf', title: 'Tea Leaf', sub: '200 lá · Lá trà', url: 'data/tealeaf.json',
       round: true, ratio: 1, reversible: false, cards: [], spreads: [],
+      sig: true, sigQuick: c => TEA_QUICK.indexOf(c.name_en),
       filters: [['all', 'Tất cả'], ['symbol', 'Biểu tượng'], ['house', '6 Nhà'], ['month', '12 Tháng']],
       filter: (c, f) => f === 'all' || c.group === f,
       drawPool: cards => cards.filter(c => c.group === 'symbol'),
@@ -251,6 +253,11 @@
     }
   };
   const DECK_ORDER = ['tarot', 'lenormand', 'tealeaf'];
+  const LEN_QUICK = [28, 29, 24, 25, 14, 34, 4, 13];
+  const TEA_QUICK = ['Man', 'Woman', 'Dark Man', 'Dark Woman', 'Fair Man', 'Fair Woman', 'Older Man', 'Older Woman', 'Younger Man', 'Younger Woman', 'Heart', 'Ring'];
+  // Kiểu "Tự do" chỉ có khi nhập trải bài: bao nhiêu lá cũng được
+  const FREE = { id: 'free', label: 'Tự do', hint: 'Nhập bao nhiêu lá cũng được', count: 0, positions: [], free: true };
+  const MAX_SIG = 2;
 
   async function loadDeck(id) {
     const d = DECKS[id];
@@ -281,20 +288,22 @@
     taken: 0,
     busy: false,
     room: { mode: 'library', deck: 'tarot', filter: 'all', q: '' },
-    manual: { tarot: [], lenormand: [], tealeaf: [] }
+    entry: false,
+    target: null
   };
   let journal = readJournal();
 
   const deck = () => DECKS[S.deck];
+  const spreadsFor = d => S.entry ? d.spreads.concat(FREE) : d.spreads;
   function currentSpread() {
-    const d = deck();
-    return d.spreads.find(s => s.id === S.spreadOf[S.deck]) || d.spreads[0];
+    const list = spreadsFor(deck());
+    return list.find(s => s.id === S.spreadOf[S.deck]) || list[0];
   }
 
   /* ---------------- Cảnh ---------------- */
   function setScene(name) {
     S.scene = name;
-    body.classList.remove('scene-threshold', 'scene-shuffle', 'scene-draw', 'scene-reading');
+    body.classList.remove('scene-threshold', 'scene-shuffle', 'scene-draw', 'scene-reading', 'scene-entry');
     body.classList.add('scene-' + name);
     wake();
   }
@@ -335,8 +344,10 @@
     if (act === 'auto') autoPick();
     else if (act === 'flipall') flipAll();
     else if (act === 'read') readThrough();
-    else if (act === 'again') beginReading(false);
-    else if (act === 'home') goThreshold();
+    else if (act === 'again') S.mode === 'manual' ? beginEntry() : beginReading(false);
+    else if (act === 'home') goThreshold(S.mode === 'manual');
+    else if (act === 'entrydone') finishEntry();
+    else if (act === 'entrycancel') goThreshold(true);
     else if (act === 'reload') location.reload();
   });
 
@@ -375,7 +386,8 @@
     $('deckSub').textContent = d.sub;
     const sp = currentSpread();
     const line = $('spreadLine');
-    line.innerHTML = d.spreads.map((s, i) =>
+    body.classList.toggle('entry-mode', S.entry);
+    line.innerHTML = spreadsFor(d).map((s, i) =>
       (i ? '<span class="spread-dot">·</span>' : '') +
       `<button type="button" class="spread-opt${s.id === (sp && sp.id) ? ' active' : ''}" data-sp="${esc(s.id)}">${esc(s.label)}</button>`
     ).join('');
@@ -401,7 +413,7 @@
     const d = deck(), sp = currentSpread();
     const box = $('optionsLine');
     let html = '';
-    if (d.reversible) {
+    if (d.reversible && !S.entry) {
       html += `<span class="opt-group">Lá ngược
         <button type="button" class="opt-btn${!S.rev ? ' active' : ''}" data-rev="0">Tắt</button>
         <button type="button" class="opt-btn${S.rev ? ' active' : ''}" data-rev="1">Bật</button></span>`;
@@ -423,13 +435,13 @@
   async function switchDeck(id) {
     S.deck = id;
     try { await loadDeck(id); } catch (e) { showLoadError(); }
-    if (!currentSpread() && deck().spreads.length) S.spreadOf[id] = deck().spreads[0].id;
+    if (!spreadsFor(deck()).some(s => s.id === S.spreadOf[id]) && deck().spreads.length) S.spreadOf[id] = deck().spreads[0].id;
     renderThreshold(true);
   }
 
-  $('deckStack').addEventListener('click', () => beginReading(false));
+  $('deckStack').addEventListener('click', () => S.entry ? beginEntry() : beginReading(false));
   $('quickBtn').addEventListener('click', () => beginReading(true));
-  $('questionInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); beginReading(false); } });
+  $('questionInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (S.entry) e.target.blur(); else beginReading(false); } });
   $('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
   // Tên người xem: khi chạm vào ô Tên, hiện các tên đã dùng gần đây để chọn nhanh
   function recentNames() {
@@ -609,7 +621,7 @@
 
   function readingArea() {
     const narrow = isNarrow();
-    const big = S.hand.length > 12 && S.scene !== 'draw';
+    const big = S.hand.length > 12 && S.scene !== 'draw' && S.scene !== 'entry';
     // Kim tự tháp: đỉnh chỉ có 1 lá ở giữa nên được phép lên cao hơn, dành chỗ cho lá to
     const pyr = !narrow && S.spreadDef && S.spreadDef.layout === 'pyramid';
     const top = narrow ? 78 : (pyr ? 58 : (big ? 84 : 92)), bottom = narrow ? 64 : (pyr ? 70 : (big ? 66 : 84));
@@ -624,6 +636,15 @@
     return a;
   }
 
+  function entryArea() {
+    const a = readingArea();
+    const top = $strip.getBoundingClientRect().top || vh() - 170;
+    a.h = Math.max(120, top - a.top - (isNarrow() ? 40 : 52));
+    a.maxW = Math.min(a.maxW, isNarrow() ? 150 : 220);
+    return a;
+  }
+  const sceneArea = () => S.scene === 'draw' ? drawArea() : S.scene === 'entry' ? entryArea() : readingArea();
+
   /* ---------------- Lá bài trên bàn ---------------- */
   const $table = $('table');
 
@@ -631,8 +652,8 @@
     const d = deck();
     const el = document.createElement('div');
     const cap = !item.label && item.card && S.spreadDef && S.spreadDef.names;
-    el.className = 'card' + (d.round ? ' round' : '') + (item.anchor ? ' anchor' : '') + (item.rev ? ' rev' : '') + (cap ? ' namecap' : '');
-    el.innerHTML = `<div class="card-inner"><div class="face back"></div><div class="face front"></div></div>` +
+    el.className = 'card' + (d.round ? ' round' : '') + (item.anchor ? ' anchor' : '') + (item.rev ? ' rev' : '') + (cap ? ' namecap' : '') + (item.sig ? ' sig' : '');
+    el.innerHTML = `<div class="card-inner"><div class="face back"></div><div class="face front"></div></div><span class="sig-mark" aria-hidden="true">✦</span>` +
       (item.label ? `<div class="card-label">${esc(item.label)}</div>` : '') +
       (cap ? `<div class="card-label">${esc(item.card.name_en)}</div>` : '');
     if (item.card) el.querySelector('.front').innerHTML = artHtml(S.deck, item.card, false);
@@ -657,8 +678,7 @@
   }
   function relayout() {
     if (!S.hand.length) return;
-    const area = S.scene === 'draw' ? drawArea() : readingArea();
-    const pos = computeLayout(S.hand, S.spreadDef, area);
+    const pos = computeLayout(S.hand, S.spreadDef, sceneArea());
     S.hand.forEach((it, i) => {
       if (it.el) place(it.el, pos[i], it.rot);
       if (it.ghost) place(it.ghost, pos[i], it.rot);
@@ -719,6 +739,7 @@
     setCue(null);
     clearTable();
     clearFan();
+    clearStrip();
     await riffle(quick);
 
     const hand = frameHand(sp);
@@ -814,11 +835,7 @@
         el.style.opacity = 0;
         $table.appendChild(el);
       } else {
-        const gh = document.createElement('div');
-        gh.className = 'ghost' + (d.round ? ' round' : '');
-        place(gh, pos[i], it.rot);
-        it.ghost = gh;
-        $table.appendChild(gh);
+        place(makeGhost(it), pos[i], it.rot);
       }
     });
 
@@ -902,6 +919,112 @@
     else drawCue();
   }
 
+  /* ---------------- Ô trống & lá chủ thể ---------------- */
+  // Ô trống: khi rút bài, chạm để đặt lá chủ thể; khi nhập trải bài, chạm để chọn chỗ cho lá tiếp theo
+  function makeGhost(it) {
+    const gh = document.createElement('div');
+    const canSig = S.scene === 'draw' && sigAllowed();
+    gh.className = 'ghost' + (deck().round ? ' round' : '') + (canSig || S.scene === 'entry' ? ' tap' : '') + (canSig ? ' sigable' : '');
+    gh.addEventListener('click', () => onGhostClick(it));
+    it.ghost = gh;
+    $table.appendChild(gh);
+    return gh;
+  }
+  function dropGhost(it) {
+    if (!it.ghost) return;
+    const gh = it.ghost; it.ghost = null;
+    gh.classList.remove('show');
+    setTimeout(() => gh.remove(), 900);
+  }
+  const sigCount = () => S.hand.filter(it => it.sig && it.card).length;
+  function sigAllowed() {
+    const sp = S.spreadDef;
+    return !!deck().sig && !!sp && (sp.free || S.hand.filter(it => !it.anchor).length > 1);
+  }
+  let noteTimer = null;
+  function flashNote(text, after) {
+    clearTimeout(noteTimer);
+    setCue([text]);
+    noteTimer = setTimeout(after, 2400);
+  }
+  function onGhostClick(it) {
+    if (it.card) return;
+    if (S.scene === 'entry') { setTarget(S.target === it ? null : it); return; }
+    if (S.scene !== 'draw' || !sigAllowed()) return;
+    if (sigCount() >= MAX_SIG) { flashNote('Tối đa 2 lá chủ thể', drawCue); return; }
+    openSigPicker(it);
+  }
+
+  let sigSlot = null, sigList = [];
+  function openSigPicker(it) {
+    sigSlot = it;
+    $('sigSearch').value = '';
+    renderSigPicker('');
+    openOverlay('sigpick');
+  }
+  function sigPool() {
+    const d = deck(), used = new Set(S.hand.filter(x => x.card).map(x => x.card.id));
+    return d.drawPool(d.cards).filter(c => !used.has(c.id));
+  }
+  function renderSigPicker(q) {
+    const d = deck(), pool = sigPool();
+    const quick = pool.filter(c => d.sigQuick(c) >= 0).sort((a, b) => d.sigQuick(a) - d.sigQuick(b));
+    $('sigQuick').innerHTML = quick.map((c, i) => (i ? '<span class="spread-dot">·</span>' : '') +
+      `<button type="button" data-id="${esc(c.id)}">${esc(c.name_en)}</button>`).join('');
+    sigList = searchCards(d.id, pool, q);
+    const g = $('sigGrid');
+    g.className = 'room-grid' + (d.round ? ' round' : '') + (d.id === 'lenormand' ? ' len' : '');
+    g.innerHTML = thumbsHtml(d.id, sigList);
+    g.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
+  }
+  $('sigSearch').addEventListener('input', e => renderSigPicker(e.target.value.trim()));
+  $('sigSearch').addEventListener('keydown', e => { if (e.key === 'Enter' && sigList[0]) { e.preventDefault(); pickSig(sigList[0]); } });
+  $('sigQuick').addEventListener('click', e => {
+    const b = e.target.closest('[data-id]');
+    if (b) pickSig(deck().byId.get(b.dataset.id));
+  });
+  $('sigGrid').addEventListener('click', e => {
+    const t = e.target.closest('.thumb');
+    if (t) pickSig(sigList[Number(t.dataset.i)]);
+  });
+  function pickSig(card) {
+    const it = sigSlot;
+    sigSlot = null;
+    closeOverlay('sigpick');
+    if (!card || !it || it.card || S.scene !== 'draw') return;
+    it.card = card; it.sig = true; it.flipped = true; it.rev = false;
+    // lá đã thành chủ thể thì không còn trong quạt để rút
+    const k = S.pool.findIndex(c => c.id === card.id);
+    if (k >= 0) { const f = $fan.querySelector(`.fan-card[data-k="${k}"]`); if (f) f.classList.add('taken'); }
+    const target = computeLayout(S.hand, S.spreadDef, drawArea())[S.hand.indexOf(it)];
+    const el = cardEl(it);
+    el.classList.add('no-anim', 'flipped');
+    place(el, { x: target.x + target.w * 0.1, y: target.y + target.h * 0.1 + 24, w: target.w * 0.8, h: target.h * 0.8 });
+    el.style.opacity = 0;
+    $table.appendChild(el);
+    dropGhost(it);
+    S.need--;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.classList.remove('no-anim');
+      el.style.opacity = 1;
+      place(el, target, it.rot);
+    }));
+    if (S.taken >= S.need) finishDraw(); else drawCue();
+  }
+  // Chạm lại lá chủ thể khi đang rút: bỏ ra, ô trống trở lại
+  function unSig(it) {
+    const el = it.el, card = it.card;
+    it.card = null; it.sig = false; it.flipped = false; it.el = null;
+    if (el) { el.style.opacity = 0; setTimeout(() => el.remove(), 800); }
+    const k = S.pool.findIndex(c => c.id === card.id);
+    if (k >= 0) { const f = $fan.querySelector(`.fan-card[data-k="${k}"]`); if (f) f.classList.remove('taken'); }
+    S.need++;
+    const gh = makeGhost(it);
+    place(gh, computeLayout(S.hand, S.spreadDef, drawArea())[S.hand.indexOf(it)], it.rot);
+    requestAnimationFrame(() => gh.classList.add('show'));
+    drawCue();
+  }
+
   let autoTimer = null;
   function autoPick() {
     if (S.scene !== 'draw') return;
@@ -932,7 +1055,8 @@
 
   /* ---------------- Lật & đọc ---------------- */
   function onCardClick(item) {
-    if (S.scene === 'draw') { if (item.anchor) openFocusFromHand(item); return; }
+    if (S.scene === 'draw') { if (item.sig && S.taken < S.need) unSig(item); else if (item.anchor) openFocusFromHand(item); return; }
+    if (S.scene === 'entry') { if (!item.anchor) openPop(item); return; }
     if (S.scene !== 'reading') return;
     if (!item.anchor && !item.flipped) flip(item);
     else openFocusFromHand(item);
@@ -945,11 +1069,18 @@
   }
   function checkAllFlipped() {
     if (S.hand.every(it => it.anchor || it.flipped)) {
-      setCue([{ act: 'read', label: 'Đọc diễn giải', gold: true }, { act: 'again', label: 'Trải lại' }, { act: 'home', label: 'Đổi kiểu trải' }]);
+      setCue([{ act: 'read', label: 'Đọc diễn giải', gold: true }, { act: 'again', label: S.mode === 'manual' ? 'Nhập lại' : 'Trải lại' }, { act: 'home', label: 'Đổi kiểu trải' }]);
     }
   }
   async function flipAll(silent) {
-    const rest = S.hand.filter(it => !it.anchor && !it.flipped);
+    let rest = S.hand.filter(it => !it.anchor && !it.flipped);
+    const sigs = S.hand.filter(it => it.sig && it.el);
+    if (sigs.length) {
+      const c = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const sc = sigs.map(it => c(it.el));
+      const dist = it => { const [x, y] = c(it.el); return Math.min(...sc.map(([a, b]) => Math.hypot(x - a, y - b))); };
+      rest = rest.map(it => [it, dist(it)]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+    }
     const gap = Math.max(40, Math.min(160, 1800 / Math.max(1, rest.length)));
     if (!silent) setCue(null);
     for (const it of rest) { flip(it); await sleep(gap); }
@@ -969,9 +1100,82 @@
     const idx = Math.max(0, list.indexOf(item));
     openFocus(S.deck, list.map(it => ({
       card: it.card, rev: it.rev,
-      pos: it.anchor ? 'Lá neo' : it.pos,
-      neighbors: neighborsOf(it).map(n => n.card)
+      pos: it.sig ? '✦ Lá chủ thể' + (it.pos ? ' · ' + it.pos : '') : it.anchor ? 'Lá neo' : it.pos,
+      neighbors: neighborsOf(it).map(n => n.card),
+      around: it.sig ? aroundOf(it, list) : null
     })), idx, i => list[i] && list[i].el);
+  }
+
+  // Các lá bao quanh lá chủ thể, chia theo hướng; kèm khoảng cách giữa hai lá chủ thể
+  const DIRS = [
+    ['left', 'Bên trái', 'điều đang rời đi'],
+    ['right', 'Bên phải', 'điều đang tới'],
+    ['up', 'Phía trên', 'suy nghĩ, điều đang nghĩ tới'],
+    ['down', 'Phía dưới', 'nền tảng, điều trong tầm tay'],
+    ['diag', 'Góc chéo', 'ảnh hưởng phụ']
+  ];
+  function centerOf(it) {
+    const r = it.el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
+  }
+  function aroundOf(item, list) {
+    if (!item.el) return null;
+    const out = { groups: [], pair: '' };
+    const others = list.filter(o => o !== item && o.el);
+    if (S.spreadDef && S.spreadDef.layout === 'anchors') {
+      const same = others.filter(o => o.group === item.group);
+      if (same.length) out.groups.push({ title: S.spreadDef.anchors === 'house' ? 'Cùng nhà' : 'Cùng tháng', sub: 'những lá đang tác động trực tiếp', items: same.map(o => list.indexOf(o)) });
+    } else {
+      const a = centerOf(item);
+      const by = {};
+      others.forEach(o => {
+        const b = centerOf(o);
+        const nx = (b.x - a.x) / a.w, ny = (b.y - a.y) / a.h;
+        if (Math.abs(nx) > 1.75 || Math.abs(ny) > 1.6) return;
+        const d = Math.abs(ny) < 0.45 ? (nx < 0 ? 'left' : 'right') : Math.abs(nx) < 0.45 ? (ny < 0 ? 'up' : 'down') : 'diag';
+        (by[d] = by[d] || []).push(list.indexOf(o));
+      });
+      DIRS.forEach(([k, title, sub]) => { if (by[k]) out.groups.push({ title, sub, items: by[k] }); });
+    }
+    const mate = S.hand.find(o => o !== item && o.sig && o.el && o.card);
+    if (mate) {
+      const a = centerOf(item), b = centerOf(mate);
+      let txt;
+      if (S.spreadDef && S.spreadDef.layout === 'anchors') txt = mate.group === item.group ? 'cùng một nhóm' : 'ở hai nhóm khác nhau';
+      else {
+        const step = gridStep();
+        const n = Math.max(Math.round(Math.abs(b.x - a.x) / step.x), Math.round(Math.abs(b.y - a.y) / step.y));
+        txt = n <= 1 ? 'nằm sát cạnh nhau — rất gần' : `cách nhau ${n - 1} lá — ${n <= 3 ? 'khá gần' : 'khá xa'}`;
+      }
+      out.pair = `${item.card.name_en} và ${mate.card.name_en} ${txt}`;
+    }
+    return out.groups.length || out.pair ? out : null;
+  }
+  // Bước lưới trên bàn: khoảng cách nhỏ nhất giữa hai lá cạnh nhau theo ngang và dọc
+  function gridStep() {
+    const cs = S.hand.filter(o => o.el).map(centerOf);
+    let sx = Infinity, sy = Infinity;
+    cs.forEach(a => cs.forEach(b => {
+      const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
+      if (dy < a.h * 0.3 && dx > a.w * 0.5) sx = Math.min(sx, dx);
+      if (dx < a.w * 0.3 && dy > a.h * 0.5) sy = Math.min(sy, dy);
+    }));
+    const w = cs[0] ? cs[0].w : 100, h = cs[0] ? cs[0].h : 160;
+    return { x: isFinite(sx) ? sx : w * 1.3, y: isFinite(sy) ? sy : h * 1.2 };
+  }
+  function aroundHtml(ar) {
+    let h = '';
+    if (ar.pair) h += `<p class="ft-note">Hai lá chủ thể</p><p class="ft-body">${esc(ar.pair)}</p>`;
+    ar.groups.forEach(g => {
+      h += `<p class="ft-note">${esc(g.title)} · ${esc(g.sub)}</p>` + g.items.map(i => {
+        const e = F.list[i];
+        if (!e) return '';
+        const kw = (e.card.keywords || []).slice(0, 3).join(' · ');
+        return `<button type="button" class="ft-near" data-goto="${i}"><b>${esc(e.card.name_en)}</b>${e.rev ? ' <span class="r">(ngược)</span>' : ''}${kw ? ' — ' + esc(kw) : ''}<span class="go">›</span></button>`;
+      }).join('');
+    });
+    if (!ar.groups.length) h += '<p class="ft-other">Chưa có lá nào nằm sát lá này.</p>';
+    return h;
   }
 
   // Những lá nằm sát bên cạnh (trái/phải hoặc trên/dưới) trên bàn
@@ -1016,7 +1220,8 @@
   function renderFocusText(entry) {
     const d = DECKS[F.deckId];
     const t = d.text(entry.card, entry.rev, entry);
-    const secs = t.sections;
+    const secs = t.sections.slice();
+    if (entry.around) secs.unshift({ id: 'around', label: 'Xung quanh', html: aroundHtml(entry.around) });
     if (!secs.some(s => s.id === focusTab)) focusTab = secs[0].id;
     $ft.innerHTML =
       (entry.pos ? `<p class="ft-pos">${esc(entry.pos)}</p>` : '') +
@@ -1032,6 +1237,8 @@
     $ft.scrollTop = 0;
   }
   $ft.addEventListener('click', e => {
+    const go = e.target.closest('[data-goto]');
+    if (go) { navFocus(Number(go.dataset.goto) - F.idx); return; }
     const b = e.target.closest('[data-tab]');
     if (!b) return;
     focusTab = b.dataset.tab;
@@ -1059,6 +1266,7 @@
     if (F.hidden) { F.hidden.style.visibility = ''; F.hidden = null; }
     F.deckId = deckId; F.list = list; F.idx = idx; F.srcOf = srcOf || null;
     const entry = list[idx];
+    if (entry.around) focusTab = 'around';
     const round = DECKS[deckId].round;
     $fc.className = 'focus-card no-anim' + (round ? ' round' : '') + (entry.rev ? ' rev' : '');
     $fc.innerHTML = '';
@@ -1167,22 +1375,23 @@
   $('menu').addEventListener('click', e => { if (e.target === $('menu')) closeOverlay('menu'); });
 
   $('menuBtn').addEventListener('click', () => { renderJournalCount(); openOverlay('menu'); });
-  $('brandBtn').addEventListener('click', goThreshold);
+  $('brandBtn').addEventListener('click', () => goThreshold(false));
   $('menu').addEventListener('click', e => {
     const b = e.target.closest('[data-go]');
     if (!b) return;
     const go = b.dataset.go;
-    if (go === 'threshold') { closeOverlay('menu'); goThreshold(); }
+    if (go === 'threshold') { closeOverlay('menu'); goThreshold(false); }
     else if (go === 'library') openRoom('library');
-    else if (go === 'learn') openLearn();
-    else if (go === 'manual') openRoom('manual');
+    else if (go === 'entry') { closeOverlay('menu'); goThreshold(true); }
     else if (go === 'journal') openJournal();
     else if (go === 'fullscreen') toggleFullscreen();
   });
 
-  function goThreshold() {
+  function goThreshold(entry) {
+    S.entry = !!entry;
     closeAllOverlays();
     clearInterval(autoTimer);
+    clearStrip();
     setCue(null);
     if ($fan.children.length) { $fan.classList.add('leaving'); setTimeout(clearFan, 900); }
     clearTable();
@@ -1206,14 +1415,12 @@
   const $grid = $('roomGrid');
   let roomList = [];
 
-  async function openRoom(mode) {
-    S.room.mode = mode;
-    S.room.deck = S.deck;
+  async function openRoom(mode, deckId) {
+    S.room.mode = 'library';
+    S.room.deck = deckId || S.deck;
     S.room.filter = 'all';
     S.room.q = '';
     $('roomSearch').value = '';
-    $('deckroom').classList.toggle('manual', mode === 'manual');
-    $('roomEyebrow').textContent = mode === 'manual' ? 'Tự chọn' : 'Thư viện';
     openOverlay('deckroom');
     await renderRoom();
   }
@@ -1228,20 +1435,16 @@
       `<button type="button" data-f="${id}" class="${id === R.filter ? 'active' : ''}">${label}</button>`).join('') : '';
     roomList = searchCards(R.deck, d.cards.filter(c => d.filter(c, R.filter)), R.q);
     $('roomSearch').placeholder = SEARCH_HINT[R.deck];
-    $('roomNote').textContent = R.mode === 'manual'
-      ? 'Chạm vào đúng những lá bạn đã rút, theo thứ tự.'
-      : `${roomList.length} lá`;
+    $('roomNote').textContent = `${roomList.length} lá`;
     $grid.className = 'room-grid' + (d.round ? ' round' : '') + (R.deck === 'lenormand' ? ' len' : '');
-    const picked = S.manual[R.deck];
-    $grid.innerHTML = roomList.map((c, i) => {
-      const pi = picked.findIndex(p => p.id === c.id);
-      return `<button type="button" class="thumb${pi >= 0 ? ' picked' : ''}" data-i="${i}" style="animation-delay:${Math.min(i * 14, 520)}ms">
-        <div class="thumb-art">${artHtml(R.deck, c, false)}<span class="pick-no">${pi + 1}</span></div>
-        <p class="thumb-name">${esc(c.name_en)}</p>
-        <p class="thumb-en">${esc(c.name_vi || '')}</p></button>`;
-    }).join('');
+    $grid.innerHTML = thumbsHtml(R.deck, roomList);
     $grid.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
-    renderTray();
+  }
+  function thumbsHtml(deckId, list) {
+    return list.map((c, i) => `<button type="button" class="thumb" data-i="${i}" style="animation-delay:${Math.min(i * 14, 520)}ms">
+        <div class="thumb-art">${artHtml(deckId, c, false)}</div>
+        <p class="thumb-name">${esc(c.name_en)}</p>
+        <p class="thumb-en">${esc(c.name_vi || '')}</p></button>`).join('');
   }
 
   /* Tìm kiếm thông minh: số Lenormand, cách gọi bộ Tarot, số La Mã */
@@ -1320,19 +1523,6 @@
     renderRoom();
   });
   let searchTimer = null;
-  $('roomSearch').addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || S.room.mode !== 'manual') return;
-    e.preventDefault();
-    const d = DECKS[S.room.deck];
-    const q = e.target.value.trim();
-    if (!q) return;
-    clearTimeout(searchTimer);
-    const hits = searchCards(S.room.deck, d.cards.filter(c => d.filter(c, S.room.filter)), q);
-    const list = S.manual[S.room.deck];
-    const first = hits.find(c => !list.some(p => p.id === c.id));
-    S.room.q = q;
-    if (first) togglePick(first);
-  });
   $('roomSearch').addEventListener('input', e => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { S.room.q = e.target.value.trim(); renderRoom(); }, 180);
@@ -1341,72 +1531,8 @@
     const t = e.target.closest('.thumb');
     if (!t) return;
     const i = Number(t.dataset.i);
-    if (S.room.mode === 'library') {
-      openFocus(S.room.deck, roomList.map(c => ({ card: c, rev: false, pos: '' })), i,
-        k => { const el = $grid.querySelector(`.thumb[data-i="${k}"] .thumb-art`); return el; });
-    } else {
-      togglePick(roomList[i]);
-    }
-  });
-
-  function togglePick(c) {
-    const list = S.manual[S.room.deck];
-    const at = list.findIndex(p => p.id === c.id);
-    if (at >= 0) list.splice(at, 1); else { list.push({ id: c.id, rev: false }); justAdded = true; }
-    if (S.room.q) {
-      // vừa chọn từ ô tìm kiếm: xoá ô để gõ lá tiếp theo
-      const box = $('roomSearch');
-      box.value = ''; S.room.q = '';
-      renderRoom();
-      return;
-    }
-    refreshPicks();
-  }
-  function refreshPicks() {
-    const list = S.manual[S.room.deck];
-    $grid.querySelectorAll('.thumb').forEach(t => {
-      const c = roomList[Number(t.dataset.i)];
-      const pi = list.findIndex(p => p.id === c.id);
-      t.classList.toggle('picked', pi >= 0);
-      t.querySelector('.pick-no').textContent = pi + 1;
-    });
-    renderTray();
-  }
-  function renderTray() {
-    const d = DECKS[S.room.deck];
-    const list = S.manual[S.room.deck];
-    $('trayChips').innerHTML = list.length ? list.map((p, i) => {
-      const c = d.byId.get(p.id);
-      return `<span class="chip${i === list.length - 1 && justAdded ? ' new' : ''}"><i>${i + 1}</i>${esc(c ? c.name_en : p.id)}` +
-        (d.reversible ? `<button type="button" class="chip-rev${p.rev ? ' on' : ''}" data-rev="${i}">Ngược</button>` : '') +
-        `<button type="button" class="chip-x" data-x="${i}" aria-label="Bỏ lá này">✕</button></span>`;
-    }).join('') : '<span class="tray-empty">Chưa chọn lá nào</span>';
-    $('trayGo').style.visibility = list.length ? 'visible' : 'hidden';
-    $('deckroom').classList.toggle('has-picks', list.length > 0);
-    $('trayClear').style.visibility = list.length ? 'visible' : 'hidden';
-    $('trayCount').textContent = list.length ? `${list.length} / ${d.cards.length} lá đã chọn` : '';
-    const chips = $('trayChips');
-    if (justAdded) chips.scrollTop = chips.scrollHeight;
-    justAdded = false;
-    requestAnimationFrame(() => {
-      $('deckroom').querySelector('.room-scroll').style.paddingBottom = list.length ? ($('tray').offsetHeight + 40) + 'px' : '';
-    });
-  }
-  let justAdded = false;
-  $('trayChips').addEventListener('click', e => {
-    const list = S.manual[S.room.deck];
-    const r = e.target.closest('[data-rev]'), x = e.target.closest('[data-x]');
-    if (r) { const p = list[Number(r.dataset.rev)]; p.rev = !p.rev; renderTray(); }
-    if (x) { list.splice(Number(x.dataset.x), 1); refreshPicks(); }
-  });
-  $('trayClear').addEventListener('click', () => { S.manual[S.room.deck] = []; refreshPicks(); });
-  $('trayGo').addEventListener('click', () => {
-    const d = DECKS[S.room.deck];
-    const list = S.manual[S.room.deck];
-    if (!list.length) return;
-    const items = list.map((p, i) => ({ card: d.byId.get(p.id), rev: !!p.rev, pos: `Lá thứ ${i + 1}`, label: list.length > 1 ? `Lá ${i + 1}` : '' })).filter(it => it.card);
-    S.manual[S.room.deck] = [];
-    presentHand(S.room.deck, items, { id: 'manual', label: 'Tự chọn', positions: [] }, 'manual');
+    openFocus(S.room.deck, roomList.map(c => ({ card: c, rev: false, pos: '' })), i,
+      k => { const el = $grid.querySelector(`.thumb[data-i="${k}"] .thumb-art`); return el; });
   });
 
   async function presentHand(deckId, items, sp, mode, question, entry) {
@@ -1414,6 +1540,7 @@
     clearInterval(autoTimer);
     if ($fan.children.length) { $fan.classList.add('leaving'); setTimeout(clearFan, 900); }
     clearTable();
+    clearStrip();
     S.deck = deckId;
     S.spreadDef = sp;
     S.mode = mode;
@@ -1430,6 +1557,241 @@
     if (mode === 'manual') saveReading('manual');
   }
 
+  /* ---------------- Nhập trải bài ---------------- */
+  // Khung trải trống ở trên, dải lá ngửa ở dưới: chạm lá nào thì lá đó bay vào ô tiếp theo
+  // (hoặc vào ô trống vừa chạm). Lá đã đặt biến khỏi dải; chạm lá trên bàn để Ngược / Chủ thể / Bỏ.
+  const $strip = $('strip'), $srow = $('stripRow'), $pop = $('cardPop');
+  const ST = { pool: [], filter: 'all', q: '' };
+
+  async function beginEntry() {
+    if (S.busy) return;
+    try { await loadDeck(S.deck); } catch (e) { showLoadError(); return; }
+    closeAllOverlays();
+    closePop();
+    const d = deck(), sp = currentSpread();
+    S.spreadDef = sp;
+    S.mode = 'manual';
+    S.question = $('questionInput').value.trim();
+    S.name = $('nameInput').value.trim();
+    S.entryId = null;
+    S.target = null;
+    showWhisper();
+    $('brandNow').textContent = `${d.title} · ${sp.label}`;
+    setCue(null);
+    clearTable();
+    clearFan();
+    const hand = sp.free ? [{ card: null, pos: '', label: '' }] : frameHand(sp);
+    S.hand = hand;
+    buildStrip(sp);
+    setScene('entry');
+    document.body.style.setProperty('--strip-h', $strip.offsetHeight + 'px');
+    const pos = computeLayout(hand, sp, entryArea());
+    hand.forEach((it, i) => {
+      if (it.card) {
+        const el = cardEl(it);
+        el.classList.add('no-anim', 'flipped');
+        place(el, { x: pos[i].x, y: pos[i].y + 30, w: pos[i].w, h: pos[i].h });
+        el.style.opacity = 0;
+        $table.appendChild(el);
+      } else place(makeGhost(it), pos[i], it.rot);
+    });
+    await nextFrame();
+    hand.forEach((it, i) => {
+      if (it.el) { it.el.classList.remove('no-anim'); it.el.style.opacity = 1; place(it.el, pos[i], it.rot); }
+      if (it.ghost) setTimeout(() => it.ghost && it.ghost.classList.add('show'), 200 + i * 25);
+    });
+    entryCue();
+  }
+
+  function buildStrip(sp) {
+    const d = deck();
+    ST.pool = sp.free ? d.cards : d.drawPool(d.cards);
+    ST.filter = 'all'; ST.q = '';
+    $('stripSearch').value = '';
+    const fl = d.filters.filter(([id]) => id === 'all' || ST.pool.some(c => d.filter(c, id)));
+    $('stripFilters').innerHTML = fl.length > 2 ? fl.map(([id, label]) =>
+      `<button type="button" data-f="${id}" class="${id === 'all' ? 'active' : ''}">${label}</button>`).join('') : '';
+    $strip.classList.toggle('round', d.round);
+    $strip.classList.toggle('len', d.id === 'lenormand');
+    $srow.innerHTML = ST.pool.map((c, i) =>
+      `<button type="button" class="s-card" data-i="${i}"><span class="s-art">${artHtml(d.id, c, false)}</span><span class="s-name">${esc(c.name_en)}</span></button>`).join('');
+    $srow.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
+    $srow.scrollLeft = 0;
+    $strip.classList.remove('leaving');
+  }
+  function clearStrip() {
+    closePop();
+    if (!$srow.children.length) return;
+    $strip.classList.add('leaving');
+    setTimeout(() => { if (S.scene !== 'entry') $srow.innerHTML = ''; }, 900);
+  }
+  function filterStrip() {
+    const d = deck();
+    const hits = new Set(searchCards(d.id, ST.pool.filter(c => d.filter(c, ST.filter)), ST.q).map(c => c.id));
+    $srow.querySelectorAll('.s-card').forEach(b => b.classList.toggle('hide', !hits.has(ST.pool[Number(b.dataset.i)].id)));
+    $srow.scrollLeft = 0;
+  }
+  $('stripFilters').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    ST.filter = b.dataset.f;
+    $('stripFilters').querySelectorAll('[data-f]').forEach(x => x.classList.toggle('active', x === b));
+    filterStrip();
+  });
+  // Gõ tìm thì tìm trong cả bộ, không bị giới hạn bởi nút lọc đang chọn
+  $('stripSearch').addEventListener('input', e => {
+    ST.q = e.target.value.trim();
+    if (ST.q && ST.filter !== 'all') {
+      ST.filter = 'all';
+      $('stripFilters').querySelectorAll('[data-f]').forEach(x => x.classList.toggle('active', x.dataset.f === 'all'));
+    }
+    filterStrip();
+  });
+  $('stripSearch').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const first = $srow.querySelector('.s-card:not(.hide):not(.gone)');
+    if (first) placeFromStrip(first);
+    e.target.value = ''; ST.q = ''; filterStrip();
+  });
+  $srow.addEventListener('click', e => {
+    const b = e.target.closest('.s-card');
+    if (b && !b.classList.contains('gone')) placeFromStrip(b);
+  });
+
+  const emptySlots = () => S.hand.filter(it => !it.card && !it.anchor);
+  function setTarget(it) {
+    S.target = it;
+    S.hand.forEach(x => { if (x.ghost) x.ghost.classList.toggle('target', x === it); });
+  }
+
+  function placeFromStrip(btn) {
+    if (S.scene !== 'entry') return;
+    closePop();
+    const card = ST.pool[Number(btn.dataset.i)];
+    const it = (S.target && !S.target.card) ? S.target : emptySlots()[0];
+    if (!it || !card) return;
+    const r = btn.querySelector('.s-art').getBoundingClientRect();
+    it.card = card; it.rev = false; it.flipped = true;
+    btn.classList.add('gone');
+    setTarget(null);
+    if (S.spreadDef.free) {
+      const extra = { card: null, pos: '', label: '' };
+      S.hand.push(extra);
+      makeGhost(extra);
+    }
+    const pos = computeLayout(S.hand, S.spreadDef, entryArea());
+    const el = cardEl(it);
+    el.classList.add('no-anim', 'flipped');
+    place(el, { x: r.left, y: r.top, w: r.width, h: r.height });
+    $table.appendChild(el);
+    dropGhost(it);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.classList.remove('no-anim');
+      S.hand.forEach((x, i) => {
+        if (x.el) place(x.el, pos[i], x.rot);
+        if (x.ghost) { place(x.ghost, pos[i], x.rot); x.ghost.classList.add('show'); }
+      });
+    }));
+    entryCue();
+  }
+
+  function stripBtnOf(card) {
+    const i = ST.pool.findIndex(c => c.id === card.id);
+    return i >= 0 ? $srow.querySelector(`.s-card[data-i="${i}"]`) : null;
+  }
+  function removePlaced(it) {
+    const el = it.el, card = it.card;
+    it.card = null; it.sig = false; it.rev = false; it.flipped = false; it.el = null;
+    const b = stripBtnOf(card);
+    if (b) b.classList.remove('gone');
+    if (el) {
+      if (b) {
+        const r = b.querySelector('.s-art').getBoundingClientRect();
+        place(el, { x: r.left, y: r.top, w: r.width, h: r.height });
+      }
+      el.style.opacity = 0;
+      setTimeout(() => el.remove(), 900);
+    }
+    if (S.spreadDef.free) S.hand.splice(S.hand.indexOf(it), 1);
+    else makeGhost(it);
+    relayout();
+    requestAnimationFrame(() => S.hand.forEach(x => x.ghost && x.ghost.classList.add('show')));
+    entryCue();
+  }
+
+  // Menu nhỏ ngay dưới lá vừa chạm
+  let popItem = null;
+  function openPop(it) {
+    if (popItem === it) { closePop(); return; }
+    popItem = it;
+    const d = deck();
+    const canSig = sigAllowed() && (it.sig || sigCount() < MAX_SIG);
+    $pop.innerHTML =
+      (d.reversible ? `<button type="button" data-p="rev" class="${it.rev ? 'on' : ''}">Ngược</button>` : '') +
+      (canSig ? `<button type="button" data-p="sig" class="${it.sig ? 'on' : ''}">✦ Chủ thể</button>` : '') +
+      `<button type="button" data-p="del">Bỏ lá</button>`;
+    const r = it.el.getBoundingClientRect();
+    $pop.classList.add('open');
+    const pw = $pop.offsetWidth, ph = $pop.offsetHeight;
+    let x = r.left + r.width / 2 - pw / 2, y = r.bottom + 10;
+    if (y + ph > entryArea().top + entryArea().h + 40) y = r.top - ph - 10;
+    x = Math.max(8, Math.min(vw() - pw - 8, x));
+    $pop.style.left = x + 'px'; $pop.style.top = Math.max(8, y) + 'px';
+  }
+  function closePop() { popItem = null; $pop.classList.remove('open'); }
+  $pop.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]');
+    const it = popItem;
+    if (!b || !it) return;
+    const act = b.dataset.p;
+    if (act === 'rev') { it.rev = !it.rev; it.el.classList.toggle('rev', it.rev); }
+    else if (act === 'sig') {
+      if (!it.sig && sigCount() >= MAX_SIG) return;
+      it.sig = !it.sig; it.el.classList.toggle('sig', it.sig);
+    } else if (act === 'del') { closePop(); removePlaced(it); return; }
+    closePop();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (popItem && !e.target.closest('.card-pop') && !e.target.closest('.card')) closePop();
+  });
+
+  function entryCue() {
+    const placed = S.hand.filter(it => it.card && !it.anchor).length;
+    const left = emptySlots().length;
+    const parts = [];
+    if (S.spreadDef.free) {
+      parts.push(placed ? `Đã nhập ${placed} lá` : 'Chạm lá bên dưới để đặt lên bàn');
+      if (placed) parts.push({ act: 'entrydone', label: 'Trải ra bàn', gold: true });
+    } else {
+      const total = placed + left;
+      parts.push(left ? `Đã nhập ${placed} / ${total}` : 'Đã đủ lá');
+      if (!left) parts.push({ act: 'entrydone', label: 'Trải ra bàn', gold: true });
+    }
+    parts.push({ act: 'entrycancel', label: 'Huỷ' });
+    setCue(parts);
+  }
+
+  async function finishEntry() {
+    if (S.scene !== 'entry' || emptySlots().length && !S.spreadDef.free) return;
+    closePop();
+    if (S.spreadDef.free) {
+      S.hand.filter(it => !it.card).forEach(it => { dropGhost(it); });
+      S.hand = S.hand.filter(it => it.card);
+      const n = S.hand.length;
+      S.hand.forEach((it, i) => { it.pos = `Lá thứ ${i + 1}`; it.label = n > 1 && n <= 12 ? `Lá ${i + 1}` : ''; if (it.el) it.el.insertAdjacentHTML('beforeend', it.label ? `<div class="card-label">${esc(it.label)}</div>` : ''); });
+    }
+    setCue(null);
+    clearStrip();
+    S.hand.forEach(it => { it.flipped = true; });
+    await sleep(250);
+    setScene('reading');
+    relayout();
+    saveReading('manual');
+    await sleep(900);
+    checkAllFlipped();
+  }
+
   /* ---------------- Câu hỏi trên màn trải bài (chạm để sửa) ---------------- */
   function showWhisper() {
     const w = $('whisper');
@@ -1439,7 +1801,7 @@
     body.classList.toggle('has-question', !!S.question);
   }
   $('whisper').addEventListener('click', () => {
-    if (S.scene !== 'reading' && !(S.scene === 'draw' && S.question)) return;
+    if (S.scene !== 'reading' && !((S.scene === 'draw' || S.scene === 'entry') && S.question)) return;
     inlineEdit($('whisper'), S.question, 160, v => {
       S.question = v;
       const j = S.entryId && entryById(S.entryId);
@@ -1469,12 +1831,12 @@
       id, name: S.name || '',
       time: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
       deckId: S.deck, deckTitle: d.title,
-      spreadId: sp ? sp.id : '', spreadLabel: sp ? (sp.id === 'manual' ? `Tự chọn (${items.length} lá)` : sp.label) : '',
+      spreadId: sp ? sp.id : '', spreadLabel: sp ? (sp.free ? `Tự do (${items.length} lá)` : sp.label) + (mode === 'manual' ? ' · nhập' : '') : '',
       mode, question: S.question || '',
       per: S.per,
       cards: items.map(it => ({
         cardId: it.card.id, name_en: it.card.name_en, name_vi: it.card.name_vi || '',
-        reversed: !!it.rev, anchor: !!it.anchor, group: it.group, pos: it.pos || ''
+        reversed: !!it.rev, anchor: !!it.anchor, sig: !!it.sig, group: it.group, pos: it.pos || ''
       }))
     });
     writeJournal();
@@ -1580,7 +1942,7 @@
       if (c.anchor) return { card, anchor: true, group: c.group, label: card.name_en, pos: card.name_en };
       const pos = c.pos || (isAnchors ? '' : (sp.positions && sp.positions[k]) || '');
       k++;
-      return { card, rev: !!c.reversed, group: c.group, pos, label: (!isAnchors && n > 1 && n <= 12) ? pos : '' };
+      return { card, rev: !!c.reversed, sig: !!c.sig, group: c.group, pos, label: (!isAnchors && n > 1 && n <= 12) ? pos : '' };
     }).filter(Boolean);
     if (isAnchors && items.some(it => it.group == null)) return;
     if (!isAnchors) trimLabels(items);
@@ -1595,6 +1957,12 @@
     }
     journal = []; writeJournal(); renderJournal();
   });
+
+  // Thư viện có hai ngăn: Lá bài · Phòng học
+  document.querySelectorAll('.room-tabs [data-tab]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.tab === 'learn') { L.deck = S.room.deck; openOverlay('learn'); showLearn('home'); }
+    else openRoom('library', L.deck);
+  }));
 
   /* ---------------- Phòng học ---------------- */
   const LEARN_KEY = 'chiem-nghiem-learn-v1';
@@ -1614,11 +1982,6 @@
   }
   function knownSet(deckId) { return new Set(learn.known[deckId] || []); }
 
-  async function openLearn() {
-    L.deck = S.deck;
-    openOverlay('learn');
-    await showLearn('home');
-  }
   function setLearnView(v) {
     L.view = v;
     $('learnHome').classList.toggle('show', v === 'home');
@@ -1641,7 +2004,6 @@
       `<button type="button" data-deck="${id}" class="${id === L.deck ? 'active' : ''}">${DECKS[id].title}</button>`).join('');
     $('learnProgress').textContent = `Đã học ${done}/${list.length} bài · Đã nhớ ${known}/${d.cards.length} lá`;
     $('flashMeta').textContent = `${known}/${d.cards.length} lá đã nhớ`;
-    $('libMeta').textContent = `${d.cards.length} lá với đầy đủ diễn giải`;
     $('lessonList').innerHTML = list.map((l, i) => `
       <li><button type="button" class="lesson-item${learn.done[L.deck + ':' + l.id] ? ' done' : ''}" data-lesson="${i}" style="animation-delay:${i * 60}ms">
         <span class="li-no">${two(i + 1)}</span><span class="li-title">${esc(l.title)}</span><span class="li-mark">${learn.done[L.deck + ':' + l.id] ? 'Đã học' : ''}</span>
@@ -1661,7 +2023,6 @@
     const b = e.target.closest('[data-learn]');
     if (!b) return;
     if (b.dataset.learn === 'flash') startFlash();
-    else { S.deck = L.deck; openRoom('library'); }
   });
 
   function openLesson(i) {
@@ -1791,6 +2152,7 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (S.scene === 'draw') { layoutFan(false); relayout(); }
+      else if (S.scene === 'entry') { document.body.style.setProperty('--strip-h', $strip.offsetHeight + 'px'); closePop(); relayout(); }
       else if (S.scene === 'reading') relayout();
       if ($focus.classList.contains('open')) setRect($fc, focusTarget(DECKS[F.deckId].round));
       sizeDust();
