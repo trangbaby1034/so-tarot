@@ -1843,28 +1843,30 @@
   }
 
   function openJournal() {
+    journalQ = '';
+    $('journalSearch').value = '';
+    $('journal').classList.remove('searching');
     renderJournal();
     $('journalClear').classList.remove('armed');
     $('journalClear').textContent = 'Xoá toàn bộ nhật ký';
     openOverlay('journal');
   }
-  let journalFilter = null; // null = tất cả, '' = Tôi, còn lại = tên
-  const nameKey = n => (n || '').trim().toLowerCase();
+  // Tìm trong nhật ký: theo bộ bài, tên, ngày tháng, kiểu trải (và câu hỏi). Luôn xếp mới nhất trước.
+  let journalQ = '';
+  function journalHay(j) {
+    const t = j.time || '';
+    // thêm dạng ngày không có số 0 đứng đầu để gõ "4/12" vẫn khớp "04/12/2026"
+    const loose = t.replace(/\b0(\d)/g, '$1');
+    return fold([j.deckTitle, j.name, t, loose, j.spreadLabel, j.question].join(' '));
+  }
   function renderJournal() {
     const list = $('journalList');
     $('journalClear').style.display = journal.length ? '' : 'none';
-    // Hàng lọc theo người: chỉ hiện khi có từ 2 người trở lên
-    const people = [];
-    const seen = new Set();
-    journal.forEach(j => { const k = nameKey(j.name); if (!seen.has(k)) { seen.add(k); people.push({ k, label: k ? j.name.trim() : 'Tôi' }); } });
-    people.sort((a, b) => (a.k === '' ? -1 : b.k === '' ? 1 : 0));
-    if (journalFilter !== null && !seen.has(journalFilter)) journalFilter = null;
-    const opts = [{ k: null, label: 'Tất cả' }, ...people];
-    $('journalFilter').innerHTML = people.length >= 2 ? opts.map((o, i) =>
-      (i ? '<span class="spread-dot">·</span>' : '') +
-      `<button type="button" data-filter="${o.k === null ? '*' : esc(o.k)}" class="${o.k === journalFilter ? 'active' : ''}">${esc(o.label)}</button>`).join('') : '';
+    $('journal').querySelector('.j-tools').style.display = journal.length ? '' : 'none';
     if (!journal.length) { list.innerHTML = '<li class="j-empty">Chưa có lần trải bài nào được ghi lại.</li>'; return; }
-    const shown = journal.filter(j => journalFilter === null || nameKey(j.name) === journalFilter);
+    const words = fold(journalQ).split(/\s+/).filter(Boolean);
+    const shown = journal.filter(j => { const h = journalHay(j); return words.every(w => h.includes(w)); });
+    if (!shown.length) { list.innerHTML = '<li class="j-empty">Không tìm thấy lần trải bài nào khớp.</li>'; return; }
     list.innerHTML = shown.map((j, i) => `
       <li class="j-item" data-id="${esc(j.id)}" style="animation-delay:${Math.min(i * 50, 600)}ms">
         <div class="j-meta"><span>${esc(j.time)} · ${esc(j.deckTitle)} · ${esc(j.spreadLabel)}</span><span class="j-name${j.name ? '' : ' empty'}" data-edit="name">${esc(j.name || 'Tên')}</span></div>
@@ -1903,12 +1905,17 @@
     inp.addEventListener('click', e => e.stopPropagation());
   }
 
-  $('journalFilter').addEventListener('click', e => {
-    const b = e.target.closest('[data-filter]');
-    if (!b) return;
-    journalFilter = b.dataset.filter === '*' ? null : b.dataset.filter;
-    renderJournal();
+  $('journalSearchBtn').addEventListener('click', () => {
+    const box = $('journal'), inp = $('journalSearch');
+    if (box.classList.contains('searching') && !inp.value) { box.classList.remove('searching'); inp.blur(); return; }
+    box.classList.add('searching');
+    inp.focus();
   });
+  $('journalSearch').addEventListener('input', e => { journalQ = e.target.value.trim(); renderJournal(); });
+  $('journalSearch').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); e.target.value = ''; journalQ = ''; $('journal').classList.remove('searching'); renderJournal(); }
+  });
+  $('journalSearch').addEventListener('blur', e => { if (!e.target.value) $('journal').classList.remove('searching'); });
 
   $('journalList').addEventListener('click', async e => {
     const li = e.target.closest('.j-item');
