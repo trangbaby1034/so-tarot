@@ -561,7 +561,17 @@
       const score = scale * (1 - 0.06 * (rows.length - 1));
       if (!best || score > best.score) best = { rows, rw, rh, W, H, scale, score };
     });
-    const { rows, rw, rh, H, scale: s } = best;
+    const { rows, rh, H, scale: s } = best;
+    let rw = best.rw;
+    // Bàn nhiều lá: nếu chiều cao đã giới hạn cỡ lá mà hai bên còn dư chỗ, nới khoảng cách ngang cho thoáng
+    if (big && !hex) {
+      const maxCols = Math.max(...rows.map(r => r.length));
+      const spare = area.w / s - best.W;
+      if (maxCols > 1 && spare > 0) {
+        gx = Math.min(gx + spare / (maxCols - 1), 0.5);
+        rw = rows.map(r => r.reduce((t, b) => t + b.w, 0) + gx * (r.length - 1));
+      }
+    }
     const pos = [];
     let y = area.top + (area.h - H * s) / 2;
     rows.forEach((r, ri) => {
