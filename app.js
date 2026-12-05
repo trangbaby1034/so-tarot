@@ -1326,6 +1326,7 @@
     S.room.filter = 'all';
     S.room.q = '';
     $('roomSearch').value = '';
+    setRoomFind(false);
     openOverlay('deckroom');
     await renderRoom();
   }
@@ -1341,6 +1342,7 @@
     roomList = searchCards(R.deck, d.cards.filter(c => d.filter(c, R.filter)), R.q);
     $('roomSearch').placeholder = SEARCH_HINT[R.deck];
     $('roomNote').textContent = `${roomList.length} lá`;
+    $('roomFind').classList.toggle('has-q', !!R.q);
     $grid.className = 'room-grid' + (d.round ? ' round' : '') + (R.deck === 'lenormand' ? ' len' : '');
     $grid.innerHTML = thumbsHtml(R.deck, roomList);
     $grid.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
@@ -1354,9 +1356,9 @@
 
   /* Tìm kiếm thông minh: số Lenormand, cách gọi bộ Tarot, số La Mã */
   const SEARCH_HINT = {
-    tarot: 'Tìm: 5 cốc, page kiếm, át tiền, XVI, The Moon…',
-    lenormand: 'Tìm theo số hoặc tên: 5, 28, Cây, Nhẫn…',
-    tealeaf: 'Tìm theo tên hoặc từ khoá…'
+    tarot: '5 cốc, át tiền, XVI, The Moon…',
+    lenormand: 'Số hoặc tên: 5, 28, Cây…',
+    tealeaf: 'Tên hoặc từ khoá…'
   };
   const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
   const SUIT_WORDS = {
@@ -1426,6 +1428,21 @@
     if (!b) return;
     S.room.filter = b.dataset.f;
     renderRoom();
+  });
+  // Kính lúp: chạm để mở ô tìm, chạm lại (hoặc rời ô khi trống) để thu gọn
+  function setRoomFind(open) {
+    $('roomFind').classList.toggle('open', open);
+    $('roomSearch').tabIndex = open ? 0 : -1;
+    if (open) setTimeout(() => $('roomSearch').focus(), 60);
+    else $('roomSearch').blur();
+  }
+  $('roomFindBtn').addEventListener('click', () => {
+    const open = !$('roomFind').classList.contains('open');
+    if (!open && $('roomSearch').value) { $('roomSearch').value = ''; S.room.q = ''; renderRoom(); }
+    setRoomFind(open);
+  });
+  $('roomSearch').addEventListener('blur', () => {
+    setTimeout(() => { if (!$('roomSearch').value && document.activeElement !== $('roomFindBtn')) $('roomFind').classList.remove('open'); }, 150);
   });
   let searchTimer = null;
   $('roomSearch').addEventListener('input', e => {

@@ -113,11 +113,16 @@
   <!-- Thư viện -->
   <section class="overlay deckroom" id="deckroom" aria-hidden="true">
     <button class="close-x" data-close type="button" aria-label="Đóng">✕</button>
+    <div class="room-find" id="roomFind">
+      <button type="button" class="room-find-btn" id="roomFindBtn" aria-label="Tìm lá bài">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </button>
+      <input class="room-search" id="roomSearch" type="search" placeholder="Tìm lá…" autocomplete="off" tabindex="-1">
+    </div>
     <div class="room-scroll">
       <header class="room-head">
         <div class="room-tabs"><button type="button" class="active">Lá bài</button><span class="spread-dot">·</span><button type="button" data-tab="learn">Phòng học</button></div>
         <div class="room-decks" id="roomDecks"></div>
-        <input class="room-search" id="roomSearch" type="search" placeholder="Tìm theo tên hoặc từ khoá…" autocomplete="off">
         <div class="room-filters" id="roomFilters"></div>
         <p class="room-note" id="roomNote"></p>
       </header>

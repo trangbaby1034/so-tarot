@@ -543,11 +543,25 @@ body.scene-reading .card-label, body.scene-draw .card.anchor .card-label { opaci
 .room-decks button { opacity: 0.32; transition: opacity 0.4s, color 0.4s; }
 .room-decks button:hover { opacity: 0.7; }
 .room-decks button.active { opacity: 1; color: var(--ink); }
-.room-search {
-  margin-top: 26px; width: min(420px, 86vw); background: transparent; border: 0;
-  border-bottom: 1px solid var(--gold-faint); padding: 8px 4px; text-align: center;
-  font-family: var(--serif); font-style: italic; font-size: 18px; outline: none; user-select: text;
+/* Kính lúp gọn ở góc trên trái; chạm mới mở ô tìm */
+.room-find {
+  position: fixed; z-index: 5; top: max(14px, env(safe-area-inset-top)); left: clamp(12px, 2.4vw, 32px);
+  display: flex; align-items: center; height: 46px;
 }
+.room-find-btn {
+  position: relative; width: 46px; height: 46px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; color: var(--ink); opacity: 0.7;
+  transition: opacity 0.3s, background 0.3s, color 0.3s;
+}
+.room-find-btn:hover, .room-find.open .room-find-btn { opacity: 1; color: var(--gold); background: rgba(255, 255, 255, 0.05); }
+.room-find.has-q .room-find-btn::after { content: ''; position: absolute; top: 9px; right: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.room-search {
+  width: 0; opacity: 0; pointer-events: none; background: transparent; border: 0;
+  border-bottom: 1px solid var(--gold-faint); padding: 6px 2px; margin-left: 4px;
+  font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); outline: none; user-select: text;
+  transition: width 0.55s var(--ease-out), opacity 0.4s;
+}
+.room-find.open .room-search { width: min(300px, calc(100vw - 150px)); opacity: 1; pointer-events: auto; }
 .room-search:focus { border-color: var(--gold-soft); }
 .room-search::placeholder { color: var(--faint); }
 .room-search::-webkit-search-cancel-button { filter: invert(0.7); }
