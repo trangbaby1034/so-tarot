@@ -229,10 +229,10 @@ body.scene-shuffle #shuffleScene {
 
 .deck-stack {
   position: relative; margin-top: clamp(26px, 5vh, 56px);
-  width: 96px; height: 160px;
+  width: 100px; height: auto; aspect-ratio: 5 / 8;
   animation: float 6s ease-in-out infinite;
 }
-.deck-stack.round { width: 132px; height: 132px; }
+.deck-stack.round { width: 132px; aspect-ratio: 1 / 1; }
 .stack-card {
   position: absolute; inset: 0; border-radius: 9px;
   transition: transform 0.8s var(--ease-out), box-shadow 0.8s;
@@ -252,8 +252,8 @@ body.scene-shuffle #shuffleScene {
 .gold-link:hover { color: #f0d79c; }
 
 /* ---- Xào bài ---- */
-.riffle { position: relative; width: 120px; height: 190px; }
-.riffle.round { width: 150px; height: 150px; }
+.riffle { position: relative; width: 120px; height: auto; aspect-ratio: 5 / 8; }
+.riffle.round { width: 150px; aspect-ratio: 1 / 1; }
 .rf-card { position: absolute; inset: 0; border-radius: 9px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
 .riffle.round .rf-card { border-radius: 50%; }
 .breath {
@@ -867,8 +867,8 @@ select.j-input option { background: #0e0b12; color: var(--ink); }
   .brand-now { font-size: 14px; }
   .scene { padding: 70px 18px 40px; }
   .spread-dot { margin: 0 9px; }
-  .deck-stack { width: 80px; height: 134px; }
-  .deck-stack.round { width: 112px; height: 112px; }
+  .deck-stack { width: 84px; }
+  .deck-stack.round { width: 112px; }
   .cue { font-size: 10.5px; letter-spacing: 0.18em; }
   .cue .sep { margin: 0 9px; }
 
