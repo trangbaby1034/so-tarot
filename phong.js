@@ -404,9 +404,19 @@
   }
 
   /* ---- Chủ phòng ---- */
-  function hostOpen(id) {
+  function hostOpen(id, staleId) {
     setNet('connecting');
-    connectRoom(id, ['g'], (sub, m) => onGuestMsg(m), () => { publishState(); refreshNet(); });
+    connectRoom(id, ['g'], (sub, m) => onGuestMsg(m), c => {
+      publishState(); refreshNet();
+      // Phòng cũ quên kết thúc: báo khách cũ và xoá bàn bài cũ khỏi máy chủ
+      if (staleId && staleId !== id) {
+        const t = TOPIC(staleId) + '/s';
+        try {
+          c.publish(t, JSON.stringify({ t: 'state', phase: 'ended', ver: Date.now(), mid: newMid() }), { qos: 1, retain: false });
+          c.publish(t, '', { qos: 1, retain: true });
+        } catch (e) {}
+      }
+    });
     // định kỳ: cập nhật trạng thái khách, gửi lại bàn bài (để khách mới vào luôn thấy bản mới nhất)
     setInterval(() => { setNet(NET.status); renderCue(); }, 5000);
   }
@@ -652,6 +662,8 @@
     const d = await loadDeck(P.deck);
     const sp = setupSpread();
     const fresh = !R;
+    let staleId = null;
+    if (fresh) { try { const o = JSON.parse(localStorage.getItem(HOST_KEY) || 'null'); if (o && o.id) staleId = o.id; } catch (e) {} }
     R = Object.assign(R || { id: newRoomId(), seq: 0 }, {
       phase: 'draw', deck: P.deck, spreadId: sp.id, plan: setupPlan(), who: setupWho().slice(), per: sp.anchors ? P.per : 0,
       rev: d.reversible && P.rev, name: $('guestName').value.trim(), question: $('guestQuestion').value.trim()
@@ -660,7 +672,7 @@
     const q = new URLSearchParams(location.search); q.set('phong', R.id); q.delete('fbclid');
     history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/local=(&|$)/, 'local$1'));
     body.classList.remove('r-setting');
-    if (fresh) { hostOpen(R.id); openShare(); }
+    if (fresh) { hostOpen(R.id, staleId); openShare(); }
     setNet(NET.status);
   }
   function backToSetup() {
