@@ -1385,6 +1385,7 @@
     else if (go === 'entry') { closeOverlay('menu'); goThreshold(true); }
     else if (go === 'journal') openJournal();
     else if (go === 'fullscreen') toggleFullscreen();
+    else if (go === 'room') location.href = 'phong.html';
   });
 
   function goThreshold(entry) {

@@ -1,0 +1,998 @@
+/* =========================================================
+   PHÒNG BỐC BÀI CÙNG KHÁCH
+   Chủ phòng (Sò) giữ bộ bài đã xào. Khách mở link, chạm chọn
+   phần lá của mình; hai bên thấy cùng một bàn trải bài.
+   Kết nối trực tiếp giữa hai máy (PeerJS), không cần tài khoản.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  const READER = 'Sò';                 // tên người xem bài hiện cho khách
+  const PFX = 'sotarot-room-';         // tiền tố mã phòng trên máy chủ PeerJS
+  const JOURNAL_KEY = 'chiem-nghiem-journal-v1';
+  const HOST_KEY = 'sotarot-room-host-v1';
+
+  const $ = id => document.getElementById(id);
+  const body = document.body;
+  const esc = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const two = n => String(n).padStart(2, '0');
+  function rnd(max) { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % max; }
+  const coin = () => rnd(2) === 0;
+  function shuffled(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const vw = () => window.innerWidth, vh = () => window.innerHeight;
+  const isNarrow = () => vw() <= 760;
+  const nextFrame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  /* ---------------- Vai trò ---------------- */
+  const params = new URLSearchParams(location.search);
+  const LOCAL = params.has('local');                      // chế độ thử trên cùng một máy
+  const guestId = (location.hash || '').replace(/^#/, '').trim();
+  const ROLE = guestId ? 'guest' : 'host';
+  body.classList.add(ROLE === 'host' ? 'r-host' : 'r-guest');
+
+  /* ---------------- Hình ảnh lá bài ---------------- */
+  const RWS_MAJOR = ['00_Fool', '01_Magician', '02_High_Priestess', '03_Empress', '04_Emperor',
+    '05_Hierophant', '06_Lovers', '07_Chariot', '08_Strength', '09_Hermit', '10_Wheel_of_Fortune',
+    '11_Justice', '12_Hanged_Man', '13_Death', '14_Temperance', '15_Devil', '16_Tower', '17_Star',
+    '18_Moon', '19_Sun', '20_Judgement', '21_World'];
+  const RWS_SUIT = { wands: 'Wands', cups: 'Cups', swords: 'Swords', pentacles: 'Pents' };
+  const LOCAL_TAROT = new Set(['major-00', 'major-01', 'major-02']);
+  const WIKI = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+  function imgOf(deckId, c) {
+    if (deckId === 'tarot') {
+      if (LOCAL_TAROT.has(c.id)) return `images/tarot/${c.id}.webp`;
+      const n = parseInt(String(c.id).replace(/\D/g, ''), 10);
+      if (isNaN(n)) return '';
+      if (c.arcana === 'major') return RWS_MAJOR[n] ? WIKI + 'RWS_Tarot_' + RWS_MAJOR[n] + '.jpg?width=420' : '';
+      const p = RWS_SUIT[c.suit];
+      return p ? WIKI + p + two(n) + '.jpg?width=420' : '';
+    }
+    if (deckId === 'lenormand') return `images/lenormand-web/${two(c.number)}.webp`;
+    return `images/tealeaf-web/${c.id}.webp`;
+  }
+
+  /* ---------------- Ba bộ bài ---------------- */
+  const DECKS = {
+    tarot: {
+      id: 'tarot', title: 'Tarot', url: 'data/tarot.json', ratio: 1.72, round: false, reversible: true,
+      pool: cards => cards,
+      spreads: [
+        { id: 'one', label: 'Một lá', hint: 'Một thông điệp', count: 1, positions: ['Thông điệp'] },
+        { id: 'three', label: 'Ba lá', hint: 'Quá khứ · Hiện tại · Tương lai', count: 3, positions: ['Quá khứ', 'Hiện tại', 'Tương lai'] },
+        {
+          id: 'decision', label: 'Ra quyết định', hint: 'Lựa chọn A và B · 5 lá', count: 5,
+          positions: ['Vấn đề', 'A · Diễn biến', 'A · Kết quả', 'B · Diễn biến', 'B · Kết quả'],
+          coords: [[1, 0.5], [0, 0], [0, 1], [2, 0], [2, 1]]
+        },
+        {
+          id: 'love', label: 'Tình cảm', hint: 'Bạn · Đối phương · Kết nối · Thử thách · Hướng đi', count: 5,
+          positions: ['Bạn', 'Đối phương', 'Kết nối', 'Thử thách', 'Hướng đi'],
+          coords: [[0, 0], [2, 0], [1, 0], [0.5, 1], [1.5, 1]]
+        },
+        {
+          id: 'celtic', label: 'Celtic Cross', hint: 'Thập tự Celtic · 10 lá', count: 10,
+          positions: ['Hiện tại', 'Thử thách', 'Gốc rễ', 'Quá khứ', 'Mục tiêu', 'Tương lai gần', 'Thái độ', 'Môi trường', 'Hy vọng & nỗi sợ', 'Kết quả'],
+          coords: [[1, 1.5], [1, 1.5], [1, 2.5], [0, 1.5], [1, 0.5], [2, 1.5], [3.3, 3], [3.3, 2], [3.3, 1], [3.3, 0]],
+          rot: { 1: 90 }, noLabels: true
+        }
+      ]
+    },
+    lenormand: {
+      id: 'lenormand', title: 'Lenormand', url: 'data/lenormand.json', ratio: 1.625, round: false, reversible: false,
+      pool: cards => cards,
+      spreads: [
+        { id: 'one', label: 'Một lá', hint: 'Câu trả lời ngắn gọn', count: 1, positions: [] },
+        { id: 'three', label: 'Ba lá', hint: 'Đọc liền mạch như một câu', count: 3, positions: [] },
+        { id: 'five', label: 'Năm lá', hint: 'Lá ở giữa là trọng tâm', count: 5, positions: [] },
+        { id: 'nine', label: 'Chín lá', hint: 'Ô vuông 3×3 · lá giữa là trọng tâm', count: 9, positions: [], cols: 3 }
+      ]
+    },
+    tealeaf: {
+      id: 'tealeaf', title: 'Tea Leaf', url: 'data/tealeaf.json', ratio: 1, round: true, reversible: false,
+      pool: cards => cards.filter(c => c.group === 'symbol'),
+      spreads: [],
+      onLoad(data) {
+        this.spreads = (data.spreads || [])
+          .filter(sp => sp.count && sp.count <= 12 && !sp.anchors)
+          .map(sp => {
+            const parts = String(sp.name_vi || sp.id).split(' · ');
+            const out = {
+              id: sp.id, label: parts[1] || parts[0], hint: parts[1] ? parts[0] : (sp.note || ''), count: sp.count,
+              positions: (sp.positions || []).map(p => typeof p === 'string' ? p : (p && p.label) || '')
+            };
+            if (sp.layout === 'pyramid' && sp.rows) out.rows = sp.rows;
+            return out;
+          });
+      }
+    }
+  };
+  const DECK_ORDER = ['tarot', 'lenormand', 'tealeaf'];
+
+  async function loadDeck(id) {
+    const d = DECKS[id];
+    if (d.loaded) return d;
+    const res = await fetch(d.url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(d.url);
+    const data = await res.json();
+    d.cards = data.cards || [];
+    d.byId = new Map(d.cards.map(c => [c.id, c]));
+    if (d.onLoad) d.onLoad(data);
+    d.loaded = true;
+    return d;
+  }
+  const spreadOf = (deckId, spId) => {
+    const d = DECKS[deckId];
+    return d.spreads.find(s => s.id === spId) || d.spreads[0];
+  };
+  function posLabels(sp) {
+    return Array.from({ length: sp.count }, (_, i) => sp.positions[i] || (sp.count > 1 ? String(i + 1) : ''));
+  }
+  function defaultWho(n) {
+    const g = Math.max(1, Math.round(n / 3));
+    return Array.from({ length: n }, (_, i) => i < g ? 'g' : 'h');
+  }
+
+  /* ---------------- Bố cục trải bài ---------------- */
+  // Trả về toạ độ (cột, hàng) của từng vị trí
+  function gridOf(sp) {
+    const n = sp.count;
+    if (sp.coords) return sp.coords.slice(0, n);
+    if (sp.rows) {
+      const max = Math.max(...sp.rows.map(r => r.length));
+      const out = new Array(n);
+      sp.rows.forEach((row, r) => row.forEach((p, j) => { out[p - 1] = [(max - row.length) / 2 + j, r]; }));
+      return out.map((v, i) => v || [i, 0]);
+    }
+    let per = sp.cols || (n <= 5 ? n : n === 7 ? 4 : Math.ceil(n / 2));
+    const out = [];
+    const rows = Math.ceil(n / per);
+    for (let i = 0; i < n; i++) {
+      const r = Math.floor(i / per);
+      const inRow = r === rows - 1 ? n - r * per : per;
+      out.push([(per - inRow) / 2 + (i - r * per), r]);
+    }
+    return out;
+  }
+  // Ô chữ nhật cho từng vị trí trong vùng area = {x, y, w, h}
+  function slotRects(sp, ratio, area, cap) {
+    const g = gridOf(sp);
+    const xs = g.map(p => p[0]), ys = g.map(p => p[1]);
+    const minX = Math.min(...xs), minY = Math.min(...ys);
+    const spanX = Math.max(...xs) - minX, spanY = Math.max(...ys) - minY;
+    const labels = !sp.noLabels && sp.count > 1;
+    const sx = 1.22;                              // bước ngang (theo bề rộng lá)
+    const sy = labels ? 1.3 : 1.08;               // bước dọc (theo chiều cao lá)
+    const labelPad = labels ? 22 : 0;
+    const wByW = area.w / (spanX * sx + 1);
+    const wByH = (area.h - labelPad) / ((spanY * sy + 1) * ratio);
+    const w = Math.max(18, Math.min(wByW, wByH, cap || 9999));
+    const h = w * ratio;
+    const totalW = (spanX * sx + 1) * w, totalH = (spanY * sy + 1) * h + labelPad;
+    const ox = area.x + (area.w - totalW) / 2, oy = area.y + (area.h - totalH) / 2;
+    return g.map(([x, y]) => ({ x: ox + (x - minX) * sx * w, y: oy + (y - minY) * sy * h, w, h }));
+  }
+
+  /* ---------------- Vẽ mặt lá lên canvas (có dấu Sò Tarot) ---------------- */
+  // Ảnh không bao giờ nằm trong trang dưới dạng <img>, nên nhấn giữ / chuột phải không lưu được.
+  const imgCache = new Map();
+  function loadImg(src) {
+    if (!src) return Promise.resolve(null);
+    if (!imgCache.has(src)) {
+      imgCache.set(src, new Promise(res => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => res(im);
+        im.onerror = () => res(null);
+        im.src = src;
+      }));
+    }
+    return imgCache.get(src);
+  }
+  async function paintFront(cv, info, round, w, h, maxPx) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let scale = dpr;
+    if (maxPx && w * scale > maxPx) scale = maxPx / w;
+    cv.width = Math.max(1, Math.round(w * scale));
+    cv.height = Math.max(1, Math.round(h * scale));
+    const W = cv.width, H = cv.height;
+    const ctx = cv.getContext('2d');
+    const im = await loadImg(info.i);
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    if (round) { ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) / 2, 0, Math.PI * 2); ctx.clip(); }
+    if (info.r) { ctx.translate(W, H); ctx.rotate(Math.PI); }
+    if (im) {
+      const ir = im.width / im.height, cr = W / H;
+      let dw, dh;
+      if (round ? ir > cr : ir < cr) { dw = W; dh = W / ir; } else { dh = H; dw = H * ir; }
+      if (round) { dw = Math.min(dw, W); dh = dw / ir; if (dh > H) { dh = H; dw = H * ir; } }
+      ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      const grd = ctx.createRadialGradient(W / 2, H * 0.3, 2, W / 2, H / 2, Math.max(W, H));
+      grd.addColorStop(0, '#f8f0dc'); grd.addColorStop(1, '#e2d2ad');
+      ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#3a2a17';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `600 ${Math.round(W * 0.12)}px "Cormorant Garamond", serif`;
+      wrapText(ctx, info.n || '', W / 2, H / 2, W * 0.8, W * 0.14);
+    }
+    ctx.restore();
+    // Dấu chìm: một dòng chéo rất mờ ở giữa + một dòng nhỏ phía dưới
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.translate(W / 2, H / 2); ctx.rotate(-Math.atan2(H, W) * 0.85);
+    ctx.font = `500 ${Math.round(W * 0.15)}px "Cormorant Garamond", serif`;
+    ctx.fillStyle = 'rgba(255, 250, 235, 0.13)';
+    ctx.fillText('Sò Tarot', 0, 0);
+    ctx.restore();
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 ${Math.max(7, Math.round(W * 0.075))}px "Cormorant Garamond", serif`;
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = W * 0.02;
+    ctx.fillStyle = 'rgba(255, 246, 225, 0.62)';
+    ctx.fillText('✦ Sò Tarot', W / 2, round ? H * 0.86 : H * 0.965);
+    ctx.restore();
+  }
+  function wrapText(ctx, text, x, y, maxW, lh) {
+    const words = String(text).split(' ');
+    const lines = []; let line = '';
+    words.forEach(w => {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    lines.forEach((l, i) => ctx.fillText(l, x, y + (i - (lines.length - 1) / 2) * lh));
+  }
+
+  // Chặn lưu ảnh: chuột phải, kéo thả, chọn chữ trên vùng lá bài
+  ['contextmenu', 'dragstart', 'selectstart'].forEach(ev =>
+    document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('canvas, .card, .r-zoom, .fan-card')) e.preventDefault(); }));
+
+  /* =========================================================
+     KẾT NỐI
+     ========================================================= */
+  const NET = { peer: null, conns: new Set(), conn: null, status: 'idle', retry: null };
+
+  function setNet(st) {
+    NET.status = st;
+    const el = $('net');
+    if (ROLE === 'host') {
+      const guests = [...NET.conns].filter(c => c.open).length;
+      if (!R) { el.innerHTML = ''; return; }
+      const on = guests > 0;
+      el.innerHTML = `<button type="button" class="r-pill${on ? ' on' : ''}" id="netBtn"><i></i>${
+        st === 'error' ? 'Mất kết nối' : st === 'connecting' ? 'Đang mở phòng…' : on ? (R.name ? esc(R.name) + ' đã vào' : 'Khách đã vào') : 'Chờ khách'}</button>`;
+      $('netBtn').onclick = openShare;
+    } else {
+      const map = { connecting: 'Đang kết nối…', in: 'Đã vào phòng', lost: 'Đang nối lại…', noroom: 'Chưa thấy phòng' };
+      el.innerHTML = `<span class="r-pill${st === 'in' ? ' on' : ''}"><i></i>${map[st] || ''}</span>`;
+      if (st !== 'in' && !GS) showWait(st === 'noroom' ? 'Phòng chưa mở' : 'Đang vào phòng…',
+        st === 'noroom' ? `Chờ ${READER} mở phòng, trang sẽ tự vào khi phòng sẵn sàng.` : '');
+    }
+  }
+
+  /* ---- Chế độ thử: hai thẻ trình duyệt trên cùng một máy ---- */
+  function localChannel(id) {
+    const bc = new BroadcastChannel(PFX + id);
+    return bc;
+  }
+
+  /* ---- Chủ phòng ---- */
+  function hostOpen(id) {
+    if (LOCAL) {
+      const bc = localChannel(id);
+      const fake = { open: true, send: m => bc.postMessage({ to: 'g', m }) };
+      NET.conns.add(fake);
+      NET.bc = bc;
+      bc.onmessage = e => { if (e.data && e.data.to === 'h') onGuestMsg(e.data.m, fake); };
+      setNet('open');
+      broadcast();
+      return;
+    }
+    if (typeof Peer === 'undefined') { setNet('error'); return; }
+    setNet('connecting');
+    const peer = new Peer(PFX + id, { debug: 0 });
+    NET.peer = peer;
+    peer.on('open', () => { setNet('open'); });
+    peer.on('connection', c => {
+      NET.conns.add(c);
+      c.on('open', () => { c.send(publicState()); setNet("open"); renderCue(); });
+      c.on('data', d => onGuestMsg(d, c));
+      const gone = () => { NET.conns.delete(c); setNet(NET.status); renderCue(); };
+      c.on('close', gone); c.on('error', gone);
+    });
+    peer.on('disconnected', () => { setNet('connecting'); setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+    peer.on('error', e => {
+      if (e.type === 'unavailable-id') {          // phòng cũ chưa được giải phóng (vừa tải lại trang)
+        peer.destroy(); setNet('connecting');
+        setTimeout(() => hostOpen(id), 3000);
+      } else if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) {
+        setNet('error');
+        clearTimeout(NET.retry);
+        NET.retry = setTimeout(() => { if (peer.destroyed) hostOpen(id); else peer.reconnect(); }, 3000);
+      }
+    });
+  }
+  function broadcast() {
+    const st = publicState();
+    NET.conns.forEach(c => { try { if (c.open) c.send(st); } catch (e) {} });
+  }
+
+  /* ---- Khách ---- */
+  function guestJoin(id) {
+    if (LOCAL) {
+      const bc = localChannel(id);
+      NET.bc = bc;
+      NET.conn = { open: true, send: m => bc.postMessage({ to: 'h', m }) };
+      bc.onmessage = e => { if (e.data && e.data.to === 'g') { setNet('in'); onState(e.data.m); } };
+      NET.conn.send({ t: 'hello' });
+      setNet('connecting');
+      return;
+    }
+    if (typeof Peer === 'undefined') { setNet('lost'); setTimeout(() => location.reload(), 5000); return; }
+    setNet('connecting');
+    const peer = new Peer({ debug: 0 });
+    NET.peer = peer;
+    peer.on('open', () => dial(id));
+    peer.on('disconnected', () => { setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+    peer.on('error', e => {
+      if (e.type === 'peer-unavailable') { setNet('noroom'); retryDial(id, 3500); }
+      else if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { setNet('lost'); retryDial(id, 3000); }
+    });
+  }
+  function dial(id) {
+    const peer = NET.peer;
+    if (!peer || peer.destroyed) return guestJoin(id);
+    if (peer.disconnected) { peer.reconnect(); retryDial(id, 2000); return; }
+    if (NET.conn && NET.conn.open) return;
+    const c = peer.connect(PFX + id, { reliable: true });
+    NET.conn = c;
+    c.on('open', () => { setNet('in'); c.send({ t: 'hello' }); });
+    c.on('data', onState);
+    c.on('close', () => { if (NET.conn === c) { setNet('lost'); retryDial(id, 1500); } });
+    c.on('error', () => { if (NET.conn === c) { setNet('lost'); retryDial(id, 2000); } });
+  }
+  function retryDial(id, ms) {
+    clearTimeout(NET.retry);
+    NET.retry = setTimeout(() => dial(id), ms);
+  }
+  function sendHost(m) { if (NET.conn && NET.conn.open) { NET.conn.send(m); return true; } return false; }
+
+  // Chuyển qua lại giữa Instagram và trình duyệt: khi quay lại thì nối lại ngay
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || LOCAL) return;
+    if (ROLE === 'guest' && guestId) {
+      if (!NET.conn || !NET.conn.open) dial(guestId);
+      else NET.conn.send({ t: 'hello' });
+    } else if (ROLE === 'host' && NET.peer && NET.peer.disconnected && !NET.peer.destroyed) NET.peer.reconnect();
+  });
+  setInterval(() => {
+    if (ROLE === 'guest' && guestId && !LOCAL && NET.peer && (!NET.conn || !NET.conn.open) && NET.status === 'in') { setNet('lost'); dial(guestId); }
+  }, 4000);
+
+  /* =========================================================
+     TRẠNG THÁI PHÒNG (chủ phòng giữ, khách chỉ nhận bản công khai)
+     ========================================================= */
+  let R = null;      // chủ phòng
+  let GS = null;     // bản công khai đang hiển thị (cả hai vai trò)
+
+  function newRoomId() {
+    const A = 'abcdefghjkmnpqrstuvwxyz23456789';
+    let s = ''; for (let i = 0; i < 7; i++) s += A[rnd(A.length)];
+    return s;
+  }
+  function publicState() {
+    if (!R) return { t: 'state', phase: 'setup' };
+    return {
+      t: 'state', phase: R.phase, seq: R.seq,
+      deck: R.deck, spreadId: R.spreadId, labels: R.labels, who: R.who,
+      grid: R.grid, rot: R.rot || null, noLabels: !!R.noLabels,
+      name: R.name, question: R.question, poolN: R.pool.length,
+      taken: R.slots.filter(s => s.k != null).map(s => s.k),
+      slots: R.slots.map(s => ({
+        k: s.k, f: !!s.f,
+        c: s.f && s.card ? { n: s.card.name_en, i: imgOf(R.deck, s.card), r: !!s.rev } : null
+      }))
+    };
+  }
+  function saveHost() {
+    if (!R) return;
+    try {
+      localStorage.setItem(HOST_KEY, JSON.stringify(Object.assign({}, R, {
+        pool: R.pool.map(c => c.id),
+        slots: R.slots.map(s => ({ k: s.k, f: s.f, rev: s.rev })),
+        time: Date.now()
+      })));
+    } catch (e) {}
+  }
+  async function restoreHost(id) {
+    try {
+      const o = JSON.parse(localStorage.getItem(HOST_KEY) || 'null');
+      if (!o || o.id !== id) return false;
+      const d = await loadDeck(o.deck);
+      o.pool = o.pool.map(x => d.byId.get(x)).filter(Boolean);
+      o.slots = o.slots.map(s => Object.assign(s, { card: s.k != null ? o.pool[s.k] : null }));
+      R = o;
+      return true;
+    } catch (e) { return false; }
+  }
+  function commit() { saveHost(); broadcast(); applyState(publicState()); }
+
+  function hostPick(k, who) {
+    if (!R || R.phase !== 'draw' || k == null || k < 0 || k >= R.pool.length) return false;
+    if (R.slots.some(s => s.k === k)) return false;
+    const i = R.slots.findIndex((s, j) => s.k == null && R.who[j] === who);
+    if (i < 0) return false;
+    const s = R.slots[i];
+    s.k = k; s.card = R.pool[k];
+    s.rev = DECKS[R.deck].reversible && R.rev && coin();
+    s.f = false;
+    commit();
+    return true;
+  }
+  function hostFlip(i, who) {
+    if (!R) return;
+    const s = R.slots[i];
+    if (!s || s.k == null || s.f) return;
+    if (who === 'g' && R.who[i] !== 'g') return;
+    s.f = true; commit();
+  }
+  function hostFlipAll() {
+    if (!R) return;
+    R.slots.forEach(s => { if (s.k != null) s.f = true; });
+    commit();
+  }
+  function hostShuffle() {
+    if (!R) return;
+    const d = DECKS[R.deck];
+    R.pool = shuffled(d.pool(d.cards)).slice(0, 78);
+    R.slots = R.labels.map(() => ({ k: null, card: null, f: false, rev: false }));
+    R.seq++;
+    R.saved = false;
+    commit();
+  }
+  function onGuestMsg(m, conn) {
+    if (!m || !R) return;
+    if (m.t === 'hello') { try { conn.send(publicState()); } catch (e) {} setNet(NET.status); renderCue(); }
+    else if (m.t === 'pick') { if (!hostPick(Number(m.k), 'g')) try { conn.send(publicState()); } catch (e) {} }
+    else if (m.t === 'flip') hostFlip(Number(m.i), 'g');
+  }
+
+  /* =========================================================
+     MÀN HÌNH CHỦ PHÒNG: CHUẨN BỊ
+     ========================================================= */
+  const P = {
+    deck: 'tarot', spread: { tarot: 'three', lenormand: 'three', tealeaf: 'three-time' },
+    rev: false, who: {}
+  };
+  const whoKey = () => P.deck + ':' + P.spread[P.deck];
+  function setupSpread() { return spreadOf(P.deck, P.spread[P.deck]); }
+  function setupWho() {
+    const sp = setupSpread();
+    const k = whoKey();
+    if (!P.who[k] || P.who[k].length !== sp.count) P.who[k] = defaultWho(sp.count);
+    return P.who[k];
+  }
+
+  async function renderSetup() {
+    try { await loadDeck(P.deck); } catch (e) { $('setupHint').textContent = 'Không tải được dữ liệu bộ bài. Thử tải lại trang.'; return; }
+    const d = DECKS[P.deck];
+    if (!d.spreads.some(s => s.id === P.spread[P.deck])) P.spread[P.deck] = d.spreads[0].id;
+    const sp = setupSpread();
+    $('setupDecks').innerHTML = DECK_ORDER.map(id =>
+      `<button type="button" class="r-chip deck${id === P.deck ? ' on' : ''}" data-deck="${id}">${esc(DECKS[id].title)}</button>`).join('');
+    $('setupSpreads').innerHTML = d.spreads.map(s =>
+      `<button type="button" class="r-chip${s.id === sp.id ? ' on' : ''}" data-spread="${esc(s.id)}">${esc(s.label)}</button>`).join('');
+    $('setupHint').textContent = sp.hint || '';
+    $('setupOpts').innerHTML = d.reversible
+      ? `<button type="button" class="opt-btn${P.rev ? ' active' : ''}" id="revBtn">Có lá ngược: ${P.rev ? 'bật' : 'tắt'}</button>` : '';
+    if ($('revBtn')) $('revBtn').onclick = () => { P.rev = !P.rev; renderSetup(); };
+    renderPreview();
+    $('goBtn').textContent = R ? 'Bắt đầu trải bài' : 'Mở phòng';
+  }
+  function renderPreview() {
+    const sp = setupSpread(), d = DECKS[P.deck], who = setupWho();
+    const box = $('preview');
+    const bw = box.clientWidth || 300, bh = box.clientHeight || 170;
+    const labels = posLabels(sp);
+    const rects = slotRects(Object.assign({}, sp, { noLabels: false }), d.ratio, { x: 0, y: 0, w: bw, h: bh }, 74);
+    box.innerHTML = rects.map((r, i) => {
+      const rot = sp.rot && sp.rot[i] ? ` rotate(${sp.rot[i]}deg)` : '';
+      return `<button type="button" class="r-pslot ${who[i] === 'g' ? 'g' : 'h'}${d.round ? ' round' : ''}" data-i="${i}"
+        style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;transform:${rot || 'none'};z-index:${sp.rot && sp.rot[i] ? 2 : 1}">
+        <span class="r-pwho">${who[i] === 'g' ? 'Khách' : READER}</span>
+        ${sp.count > 1 && !sp.noLabels ? `<span class="r-plab">${esc(labels[i])}</span>` : ''}
+      </button>`;
+    }).join('');
+    const g = who.filter(x => x === 'g').length;
+    $('splitLine').innerHTML = `Khách bốc <b>${g}</b> lá · ${READER} bốc <b>${who.length - g}</b> lá<br><span>Chạm vào ô để đổi người bốc</span>`;
+  }
+  $('setupDecks').addEventListener('click', e => {
+    const b = e.target.closest('[data-deck]'); if (!b) return;
+    P.deck = b.dataset.deck; renderSetup();
+  });
+  $('setupSpreads').addEventListener('click', e => {
+    const b = e.target.closest('[data-spread]'); if (!b) return;
+    P.spread[P.deck] = b.dataset.spread; renderSetup();
+  });
+  $('preview').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const who = setupWho(), i = Number(b.dataset.i);
+    who[i] = who[i] === 'g' ? 'h' : 'g';
+    renderPreview();
+  });
+  $('goBtn').addEventListener('click', startRoom);
+
+  async function startRoom() {
+    const d = await loadDeck(P.deck);
+    const sp = setupSpread();
+    const fresh = !R;
+    R = Object.assign(R || { id: newRoomId(), seq: 0 }, {
+      phase: 'draw', deck: P.deck, spreadId: sp.id, labels: posLabels(sp), who: setupWho().slice(),
+      grid: gridOf(sp), rot: sp.rot || null, noLabels: !!sp.noLabels,
+      rev: d.reversible && P.rev, name: $('guestName').value.trim(), question: $('guestQuestion').value.trim()
+    });
+    hostShuffle();
+    history.replaceState(null, '', location.pathname + '?phong=' + R.id + (LOCAL ? '&local' : ''));
+    body.classList.remove('r-setting');
+    if (fresh) { hostOpen(R.id); openShare(); }
+    setNet(NET.status);
+  }
+  function backToSetup() {
+    if (!R) return;
+    R.phase = 'setup';
+    commit();
+    body.classList.add('r-setting');
+    $('guestName').value = R.name || '';
+    $('guestQuestion').value = R.question || '';
+    renderSetup();
+    setCue([]);
+  }
+
+  /* ---- Gửi link ---- */
+  function guestLink() {
+    const base = location.origin + location.pathname;
+    return base + (LOCAL ? '?local' : '') + '#' + R.id;
+  }
+  function openShare() {
+    if (!R) return;
+    $('shareLink').textContent = guestLink();
+    $('nativeShareBtn').style.display = navigator.share ? '' : 'none';
+    $('share').classList.add('open');
+    $('share').setAttribute('aria-hidden', 'false');
+  }
+  function closeShare() { $('share').classList.remove('open'); $('share').setAttribute('aria-hidden', 'true'); }
+  $('shareClose').onclick = closeShare;
+  $('share').addEventListener('click', e => { if (e.target === $('share')) closeShare(); });
+  $('copyBtn').onclick = async () => {
+    const t = guestLink();
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents($('shareLink'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+    }
+    $('copyBtn').textContent = 'Đã chép ✓';
+    setTimeout(() => { $('copyBtn').textContent = 'Sao chép'; }, 1800);
+  };
+  $('nativeShareBtn').onclick = () => {
+    navigator.share({ title: 'Sò Tarot', text: 'Mời bạn vào phòng bốc bài', url: guestLink() }).catch(() => {});
+  };
+
+  /* ---- Lưu nhật ký (dùng chung nhật ký với trang chính) ---- */
+  function saveJournal() {
+    if (!R || R.saved) return;
+    const items = R.slots.map((s, i) => ({ s, i })).filter(x => x.s.card);
+    if (!items.length) return;
+    let j = [];
+    try { j = JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]'); if (!Array.isArray(j)) j = []; } catch (e) {}
+    const sp = spreadOf(R.deck, R.spreadId);
+    j.unshift({
+      id: Date.now() + '-' + rnd(9999), name: R.name || '',
+      time: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
+      deckId: R.deck, deckTitle: DECKS[R.deck].title,
+      spreadId: R.spreadId, spreadLabel: (sp ? sp.label : '') + ' · cùng khách',
+      mode: 'room', question: R.question || '',
+      cards: items.map(({ s, i }) => ({
+        cardId: s.card.id, name_en: s.card.name_en, name_vi: s.card.name_vi || '',
+        reversed: !!s.rev, pos: (R.labels[i] || '') + (R.who[i] === 'g' ? ' (khách bốc)' : '')
+      }))
+    });
+    try { localStorage.setItem(JOURNAL_KEY, JSON.stringify(j.slice(0, 80))); } catch (e) {}
+    R.saved = true; saveHost();
+    renderCue();
+  }
+
+  /* =========================================================
+     BÀN TRẢI BÀI CHUNG
+     ========================================================= */
+  const $table = $('table'), $fan = $('fan');
+  const V = { seq: -1, cards: [], ghosts: [], fanN: 0, pending: null };
+  const me = () => ROLE === 'host' ? 'h' : 'g';
+
+  function deckMeta(st) { return DECKS[st.deck]; }
+  function spreadFor(st) {
+    return { id: st.spreadId, count: st.labels.length, positions: st.labels, coords: st.grid, rot: st.rot || null, noLabels: st.noLabels };
+  }
+  function fanGeometry(ratio) {
+    const W = vw(), H = vh(), narrow = isNarrow();
+    const fw = narrow ? Math.max(34, W * 0.1) : Math.max(42, Math.min(74, W * 0.05));
+    const fh = fw * ratio;
+    const A = narrow ? 74 : 62;
+    const half = (A / 2) * Math.PI / 180;
+    const rad = (W * (narrow ? 0.44 : 0.4)) / Math.sin(half);
+    const drop = rad * (1 - Math.cos(half));
+    const bottom = drop + (narrow ? 50 : 56);
+    return { fw, fh, A, rad, bottom, top: H - bottom - fh - 30 };
+  }
+  function tableArea(ratio) {
+    const g = fanGeometry(ratio);
+    const top = isNarrow() ? 112 : 104;
+    const bottom = Math.max(top + 120, g.top - 6);
+    const padX = isNarrow() ? 14 : 60;
+    return { x: padX, y: top, w: vw() - padX * 2, h: bottom - top };
+  }
+
+  async function applyState(st) {
+    if (!st || st.t !== 'state') return;
+    const prevSeq = GS && GS.seq, prevPhase = GS && GS.phase;
+    GS = st;
+    if (prevSeq !== st.seq || prevPhase !== st.phase) { $('zoom').classList.remove('open'); $('zoom').setAttribute('aria-hidden', 'true'); }
+    if (st.phase !== 'draw') {
+      clearTableView();
+      if (ROLE === 'guest') showWait(`${READER} đang chuẩn bị trải bài…`, 'Bạn cứ giữ trang này mở nhé.');
+      renderTop(); renderCue();
+      return;
+    }
+    hideWait();
+    if (ROLE === 'host') await loadDeck(st.deck);
+    if (st.seq !== V.seq) await rebuild(st);
+    else syncView(st, true);
+    renderTop(); renderCue();
+  }
+  function onState(st) { applyState(st); }
+
+  function clearTableView() {
+    $table.innerHTML = ''; $fan.innerHTML = '';
+    V.cards = []; V.ghosts = []; V.seq = -1; V.fanN = 0;
+    body.classList.remove('r-drawing');
+  }
+
+  async function rebuild(st) {
+    const d = deckMeta(st);
+    const old = [...$table.children];
+    old.forEach(el => { el.style.opacity = 0; });
+    $fan.classList.add('leaving');
+    if (V.seq !== -1) await new Promise(r => setTimeout(r, 650));
+    old.forEach(el => el.remove());
+    $fan.classList.remove('leaving');
+    $fan.innerHTML = '';
+    V.seq = st.seq; V.cards = []; V.ghosts = []; V.pending = null;
+    body.classList.add('r-drawing');
+    const sp = spreadFor(st);
+    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
+    // ô chờ
+    st.labels.forEach((lab, i) => {
+      const gh = document.createElement('div');
+      gh.className = 'ghost r-ghost' + (d.round ? ' round' : '') + (st.who[i] === me() ? ' mine' : '');
+      const whoTxt = st.who[i] === 'g' ? (ROLE === 'guest' ? 'Bạn' : 'Khách') : READER;
+      gh.innerHTML = `<span class="r-gwho">${esc(whoTxt)}</span>`;
+      placeRect(gh, rects[i], sp.rot && sp.rot[i]);
+      $table.appendChild(gh);
+      V.ghosts[i] = gh;
+      setTimeout(() => gh.classList.add('show'), 200 + i * 40);
+    });
+    // nhãn vị trí
+    if (!sp.noLabels && st.labels.length > 1) {
+      st.labels.forEach((lab, i) => {
+        const l = document.createElement('div');
+        l.className = 'r-lab' + (st.who[i] === 'g' ? ' g' : '');
+        l.textContent = lab;
+        placeLabel(l, rects[i]);
+        $table.appendChild(l);
+        V.ghosts[i].lab = l;
+      });
+    }
+    // quạt bài úp
+    const N = st.poolN;
+    for (let k = 0; k < N; k++) {
+      const f = document.createElement('div');
+      f.className = 'fan-card' + (d.round ? ' round' : '');
+      f.dataset.k = k;
+      $fan.appendChild(f);
+    }
+    V.fanN = N;
+    const g = layoutFan(d.ratio, true);
+    const lift = -(vh() / 2 - g.bottom - g.fh / 2);
+    const fcs = [...$fan.children];
+    fcs.forEach(f => { f.style.transition = 'none'; f.style.setProperty('--a', '0deg'); f.style.setProperty('--lift', lift + 'px'); f.style.opacity = 0; });
+    await nextFrame();
+    fcs.forEach((f, i) => {
+      f.style.transition = '';
+      f.style.transitionDelay = Math.round((i / N) * 650) + 'ms';
+      f.style.opacity = 1;
+      f.style.setProperty('--a', f.dataset.a + 'deg');
+      f.style.removeProperty('--lift');
+    });
+    setTimeout(() => fcs.forEach(f => { f.style.transitionDelay = ''; }), 1900);
+    syncView(st, false);
+  }
+
+  function layoutFan(ratio, intro) {
+    const g = fanGeometry(ratio);
+    const cards = [...$fan.children];
+    const N = cards.length;
+    cards.forEach((el, i) => {
+      el.style.width = g.fw + 'px';
+      el.style.height = g.fh + 'px';
+      el.style.bottom = g.bottom + 'px';
+      el.style.transformOrigin = `50% ${g.fh + g.rad}px`;
+      const a = N > 1 ? -g.A / 2 + (g.A * i) / (N - 1) : 0;
+      el.dataset.a = a;
+      if (!intro) el.style.setProperty('--a', a + 'deg');
+    });
+    return g;
+  }
+
+  function placeRect(el, r, rot) {
+    el.style.width = r.w + 'px';
+    el.style.height = r.h + 'px';
+    el.style.setProperty('--w', r.w + 'px');
+    el.style.transform = `translate(${r.x}px, ${r.y}px)` + (rot ? ` rotate(${rot}deg)` : '');
+  }
+  function placeLabel(l, r) {
+    l.style.left = (r.x + r.w / 2) + 'px';
+    l.style.top = (r.y + r.h + 6) + 'px';
+    l.style.width = Math.max(56, r.w * 1.16) + 'px';
+  }
+
+  function makeCard(i, round) {
+    const el = document.createElement('div');
+    el.className = 'card r-card' + (round ? ' round' : '');
+    el.innerHTML = '<div class="card-inner"><div class="face back"></div><div class="face front"><canvas></canvas></div></div>';
+    el.dataset.i = i;
+    return el;
+  }
+
+  // So bản công khai mới với những gì đang hiện, rồi chỉ thêm phần thay đổi
+  function syncView(st, animate) {
+    const d = deckMeta(st);
+    const sp = spreadFor(st);
+    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
+    const g = fanGeometry(d.ratio);
+    const takenSet = new Set(st.taken);
+    [...$fan.children].forEach(f => {
+      const k = Number(f.dataset.k);
+      f.classList.toggle('taken', takenSet.has(k));
+      f.classList.toggle('pending', V.pending === k && !takenSet.has(k));
+    });
+    if (V.pending != null && takenSet.has(V.pending)) V.pending = null;
+    st.slots.forEach((s, i) => {
+      let it = V.cards[i];
+      if (s.k != null && !it) {
+        const el = makeCard(i, d.round);
+        if (st.who[i] === me()) el.classList.add('mine');
+        const f = $fan.querySelector(`.fan-card[data-k="${s.k}"]`);
+        const fr = f ? f.getBoundingClientRect() : null;
+        el.classList.add('no-anim');
+        if (fr && animate !== false) {
+          const a = Number(f.dataset.a) || 0;
+          placeRect(el, { x: fr.left + fr.width / 2 - g.fw / 2, y: fr.top + fr.height / 2 - g.fh / 2, w: g.fw, h: g.fh }, a);
+        } else {
+          placeRect(el, rects[i], sp.rot && sp.rot[i]);
+        }
+        $table.appendChild(el);
+        it = V.cards[i] = { el, flipped: false, info: null };
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          el.classList.remove('no-anim');
+          placeRect(el, rects[i], sp.rot && sp.rot[i]);
+          const gh = V.ghosts[i];
+          if (gh) gh.classList.remove('show');
+        }));
+      }
+      if (it && s.f && s.c && !it.flipped) {
+        it.flipped = true; it.info = s.c;
+        if (s.c.r) it.el.classList.add('rev');
+        const cv = it.el.querySelector('canvas');
+        const r = rects[i];
+        paintFront(cv, s.c, d.round, r.w, r.h, 520).then(() => setTimeout(() => it.el.classList.add('flipped'), 60));
+      }
+    });
+  }
+
+  function relayout() {
+    if (!GS || GS.phase !== 'draw' || V.seq === -1) { if (body.classList.contains('r-setting')) renderPreview(); return; }
+    const d = deckMeta(GS), sp = spreadFor(GS);
+    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
+    layoutFan(d.ratio, false);
+    V.ghosts.forEach((gh, i) => { if (!gh) return; placeRect(gh, rects[i], sp.rot && sp.rot[i]); if (gh.lab) placeLabel(gh.lab, rects[i]); });
+    V.cards.forEach((it, i) => {
+      if (!it) return;
+      it.el.classList.add('no-anim');
+      placeRect(it.el, rects[i], sp.rot && sp.rot[i]);
+      if (it.info) paintFront(it.el.querySelector('canvas'), it.info, d.round, rects[i].w, rects[i].h, 520);
+      requestAnimationFrame(() => it.el.classList.remove('no-anim'));
+    });
+  }
+  let rt = null;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 160); });
+
+  /* ---- Chạm ---- */
+  const mineLeft = st => st.slots.filter((s, i) => s.k == null && st.who[i] === me()).length;
+  $fan.addEventListener('click', e => {
+    const f = e.target.closest('.fan-card');
+    if (!f || f.classList.contains('taken') || !GS || GS.phase !== 'draw') return;
+    if (V.pending != null) return;
+    const k = Number(f.dataset.k);
+    if (mineLeft(GS) <= 0) { flash(ROLE === 'guest' ? 'Bạn đã chọn đủ lá của mình rồi' : 'Phần của bạn đã đủ lá'); return; }
+    if (ROLE === 'host') hostPick(k, 'h');
+    else {
+      if (!sendHost({ t: 'pick', k })) { flash('Đang nối lại, chạm lại sau giây lát'); return; }
+      V.pending = k;
+      f.classList.add('pending');
+      setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove('pending'); } }, 4000);
+    }
+  });
+  $table.addEventListener('click', e => {
+    const el = e.target.closest('.r-card');
+    if (!el || !GS) return;
+    const i = Number(el.dataset.i);
+    const s = GS.slots[i];
+    if (!s) return;
+    if (s.f && s.c) { openZoom(i); return; }
+    if (ROLE === 'host') hostFlip(i, 'h');
+    else if (GS.who[i] === 'g') sendHost({ t: 'flip', i });
+    else flash(`Lá này ${READER} sẽ lật`);
+  });
+
+  /* ---- Xem lá lớn ---- */
+  function meaningOf(i) {
+    if (ROLE !== 'host' || !R) return '';
+    const s = R.slots[i]; if (!s || !s.card) return '';
+    const c = s.card;
+    if (R.deck === 'tarot') return (s.rev ? c.rev_short || c.reversed : c.up_short || c.upright) || '';
+    if (R.deck === 'lenormand') return c.meaning || (c.keywords || []).join(', ');
+    return c.kw_core || c.meaning || '';
+  }
+  let zoomI = -1;
+  function zoomStep(dir) {
+    const open = GS.slots.map((s, j) => s.c ? j : -1).filter(j => j >= 0);
+    if (open.length < 2) return;
+    const at = open.indexOf(zoomI);
+    openZoom(open[(at + dir + open.length) % open.length]);
+  }
+  function openZoom(i) {
+    const s = GS.slots[i]; if (!s || !s.c) return;
+    zoomI = i;
+    const many = GS.slots.filter(x => x.c).length > 1;
+    $('zoomPrev').style.display = $('zoomNext').style.display = many ? '' : 'none';
+    const d = deckMeta(GS);
+    const maxW = Math.min(vw() * 0.72, 340), maxH = vh() * 0.58;
+    let w = maxW, h = w * d.ratio;
+    if (h > maxH) { h = maxH; w = h / d.ratio; }
+    const cv = $('zoomCanvas');
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cv.classList.toggle('round', d.round);
+    paintFront(cv, s.c, d.round, w, h, 560);
+    $('zoomName').textContent = s.c.n + (s.c.r ? ' · ngược' : '');
+    const lab = GS.labels[i];
+    $('zoomPos').textContent = GS.labels.length > 1 && lab ? lab + (GS.who[i] === 'g' ? ' · khách bốc' : '') : '';
+    $('zoomMean').textContent = meaningOf(i);
+    $('zoom').classList.add('open');
+    $('zoom').setAttribute('aria-hidden', 'false');
+  }
+  $('zoomPrev').addEventListener('click', e => { e.stopPropagation(); zoomStep(-1); });
+  $('zoomNext').addEventListener('click', e => { e.stopPropagation(); zoomStep(1); });
+  $('zoom').addEventListener('click', () => { $('zoom').classList.remove('open'); $('zoom').setAttribute('aria-hidden', 'true'); });
+
+  /* ---- Dòng trên & dòng gợi ý dưới ---- */
+  function renderTop() {
+    const q = GS && GS.phase === 'draw' ? GS.question : '';
+    $('topQuestion').textContent = q ? '“' + q + '”' : '';
+    if (ROLE === 'guest') $('topSub').textContent = GS && GS.name ? 'Phòng của ' + GS.name : 'Phòng bốc bài';
+    else $('topSub').textContent = R ? (R.name ? 'Cùng ' + R.name : 'Phòng bốc bài') : 'Phòng bốc bài';
+  }
+  let flashT = null, flashing = false;
+  function flash(text) {
+    clearTimeout(flashT); flashing = true;
+    setCue([text]);
+    flashT = setTimeout(() => { flashing = false; renderCue(); }, 2200);
+  }
+  function setCue(parts) {
+    const el = $('cue');
+    el.innerHTML = parts.map(p => typeof p === 'string' ? `<span>${esc(p)}</span>`
+      : `<button type="button" data-act="${p.act}" class="${p.gold ? 'gold' : ''}">${esc(p.label)}</button>`).join('<span class="sep">·</span>');
+    el.classList.toggle('show', parts.length > 0);
+  }
+  function renderCue() {
+    if (flashing) return;
+    if (!GS || GS.phase !== 'draw') { if (ROLE === 'host' && !body.classList.contains('r-setting')) setCue([]); if (ROLE === 'guest') setCue([]); return; }
+    const st = GS;
+    const filled = st.slots.filter(s => s.k != null).length;
+    const n = st.slots.length;
+    const gNeed = st.who.filter(w => w === 'g').length, hNeed = n - gNeed;
+    const gGot = st.slots.filter((s, i) => s.k != null && st.who[i] === 'g').length;
+    const hGot = filled - gGot;
+    const allFlipped = st.slots.every(s => s.f);
+    if (ROLE === 'guest') {
+      const left = gNeed - gGot;
+      if (left > 0) setCue([gGot === 0 ? (left === 1 ? 'Nghĩ về câu hỏi, rồi chạm chọn một lá' : `Nghĩ về câu hỏi, rồi chạm chọn ${left} lá`) : `Đã chọn ${gGot} / ${gNeed}`]);
+      else if (filled < n) setCue([`Bạn đã chọn xong · chờ ${READER} bốc phần còn lại`]);
+      else if (allFlipped) setCue(['Trải bài đã mở']);
+      else if (st.slots.some((s, i) => st.who[i] === 'g' && !s.f)) setCue(['Chạm vào lá của bạn để lật']);
+      else setCue([`Chờ ${READER} lật bài`]);
+      return;
+    }
+    const guests = [...NET.conns].filter(c => c.open).length;
+    const parts = [];
+    if (filled < n) {
+      parts.push(`Khách ${gGot}/${gNeed} · ${READER} ${hGot}/${hNeed}`);
+      if (!guests) parts.push({ act: 'share', label: 'Gửi link', gold: true });
+      if (filled === 0) parts.push({ act: 'reshuffle', label: 'Xào lại' });
+      else parts.push({ act: 'reshuffle', label: 'Bốc lại' });
+    } else if (!allFlipped) {
+      parts.push({ act: 'flipall', label: 'Lật tất cả', gold: true });
+      parts.push({ act: 'reshuffle', label: 'Bốc lại' });
+    } else {
+      parts.push(R && R.saved ? 'Đã lưu nhật ký' : { act: 'save', label: 'Lưu nhật ký', gold: true });
+      parts.push({ act: 'new', label: 'Trải mới' });
+    }
+    setCue(parts);
+  }
+  let armT = null;
+  $('cue').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'share') openShare();
+    else if (act === 'flipall') hostFlipAll();
+    else if (act === 'save') saveJournal();
+    else if (act === 'new') backToSetup();
+    else if (act === 'reshuffle') {
+      const filled = GS && GS.slots.some(s => s.k != null);
+      if (filled && !b.classList.contains('armed')) {
+        b.classList.add('armed'); b.textContent = 'Chạm lần nữa để bốc lại';
+        clearTimeout(armT); armT = setTimeout(renderCue, 2600);
+        return;
+      }
+      hostShuffle();
+    }
+  });
+
+  /* ---- Màn chờ (khách) ---- */
+  function showWait(text, sub) {
+    $('waitText').textContent = text;
+    $('waitSub').textContent = sub || '';
+    body.classList.add('r-waiting');
+  }
+  function hideWait() { body.classList.remove('r-waiting'); }
+
+  /* =========================================================
+     KHỞI ĐỘNG
+     ========================================================= */
+  async function boot() {
+    try { await document.fonts.ready; } catch (e) {}
+    if (ROLE === 'guest') {
+      $('brandLink').removeAttribute('href');
+      showWait('Đang vào phòng…', '');
+      guestJoin(guestId);
+      return;
+    }
+    const back = params.get('phong');
+    if (back && await restoreHost(back)) {
+      P.deck = R.deck; P.spread[R.deck] = R.spreadId; P.rev = !!R.rev;
+      P.who[R.deck + ':' + R.spreadId] = R.who.slice();
+      setNet('connecting');
+      hostOpen(R.id);
+      if (R.phase === 'draw') { applyState(publicState()); }
+      else { body.classList.add('r-setting'); renderSetup(); }
+      return;
+    }
+    body.classList.add('r-setting');
+    renderSetup();
+  }
+  boot();
+})();

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060509">
+  <meta name="robots" content="noindex">
+  <title>Sò Tarot · Phòng bốc bài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=53">
+  <link rel="stylesheet" href="phong.css?v=1">
+</head>
+<body class="rp">
+
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="spotlight"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Viền trên -->
+  <header class="chrome chrome-top r-top">
+    <a class="brand" id="brandLink" href="./" aria-label="Sò Tarot">
+      <span class="brand-mark">✦</span>
+      <span class="brand-text">
+        <span class="brand-name">Sò Tarot</span>
+        <span class="r-sub" id="topSub">Phòng bốc bài</span>
+      </span>
+    </a>
+    <div class="r-net" id="net"></div>
+  </header>
+  <p class="r-question" id="topQuestion"></p>
+
+  <!-- Chủ phòng: chuẩn bị trải bài -->
+  <section class="r-setup" id="setup">
+    <div class="r-setup-in">
+      <p class="eyebrow">Bốc bài cùng khách</p>
+      <div class="r-decks" id="setupDecks"></div>
+      <div class="r-spreads" id="setupSpreads"></div>
+      <p class="r-hint" id="setupHint"></p>
+      <div class="r-opts" id="setupOpts"></div>
+      <div class="r-fields">
+        <input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="Tên khách">
+        <input id="guestQuestion" type="text" maxlength="160" autocomplete="off" placeholder="Câu hỏi (khách sẽ thấy)">
+      </div>
+      <div class="r-preview" id="preview"></div>
+      <p class="r-split" id="splitLine"></p>
+      <button type="button" class="r-go" id="goBtn">Mở phòng</button>
+    </div>
+  </section>
+
+  <!-- Khách: màn hình chờ -->
+  <section class="r-wait" id="wait">
+    <div class="r-wait-in">
+      <span class="r-wait-mark">✦</span>
+      <p class="r-wait-text" id="waitText">Đang vào phòng…</p>
+      <p class="r-wait-sub" id="waitSub"></p>
+    </div>
+  </section>
+
+  <!-- Bàn trải bài chung -->
+  <div class="r-table" id="table"></div>
+  <div class="r-fan" id="fan"></div>
+
+  <!-- Xem lá lớn -->
+  <div class="r-zoom" id="zoom" aria-hidden="true">
+    <button type="button" class="r-znav prev" id="zoomPrev" aria-label="Lá trước">‹</button>
+    <button type="button" class="r-znav next" id="zoomNext" aria-label="Lá sau">›</button>
+    <div class="r-zoom-in">
+      <canvas id="zoomCanvas"></canvas>
+      <p class="r-zoom-name" id="zoomName"></p>
+      <p class="r-zoom-pos" id="zoomPos"></p>
+      <p class="r-zoom-mean" id="zoomMean"></p>
+    </div>
+  </div>
+
+  <!-- Gửi link -->
+  <div class="r-share" id="share" aria-hidden="true">
+    <div class="r-share-in">
+      <p class="eyebrow">Link cho khách</p>
+      <p class="r-link" id="shareLink"></p>
+      <div class="r-share-btns">
+        <button type="button" class="gold-link" id="copyBtn">Sao chép</button>
+        <button type="button" class="gold-link" id="nativeShareBtn">Chia sẻ…</button>
+      </div>
+      <p class="r-hint">Dán link vào tin nhắn Instagram. Khách mở bằng trình duyệt là vào được, không cần đăng nhập.</p>
+      <button type="button" class="text-link r-share-close" id="shareClose">Đóng</button>
+    </div>
+  </div>
+
+  <footer class="chrome chrome-bottom">
+    <p class="cue" id="cue"></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="phong.js?v=1"></script>
+</body>
+</html>
