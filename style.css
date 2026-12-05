@@ -921,3 +921,21 @@ select.j-input option { background: #0e0b12; color: var(--ink); }
 }
 
 [hidden] { display: none !important; }
+
+/* Dấu mờ Sò Tarot trên mặt lá (chỉ máy người ngoài) */
+.wm { display: none; }
+body.wm-on .wm { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.wm text {
+  font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; letter-spacing: 0.6px;
+  text-anchor: middle; dominant-baseline: middle;
+  fill: rgba(255, 250, 236, 0.22); stroke: rgba(40, 26, 12, 0.10); stroke-width: 0.35;
+}
+
+/* Tên Instagram */
+.ig-link {
+  display: inline-block; margin-top: 26px; padding: 6px 10px;
+  font-family: var(--sans); font-size: 11px; letter-spacing: 0.22em; color: var(--mute);
+  text-decoration: none; opacity: 0.75; transition: opacity .3s, color .3s;
+}
+.ig-link:hover, .ig-link:active { opacity: 1; color: var(--gold, #d6b270); }
+.menu-list .menu-small .ig-link { margin-top: 10px; letter-spacing: 0.24em; }

@@ -52,11 +52,7 @@
   function imgOf(deckId, c) {
     if (deckId === 'tarot') {
       if (LOCAL_TAROT.has(c.id)) return `images/tarot/${c.id}.webp`;
-      const n = parseInt(String(c.id).replace(/\D/g, ''), 10);
-      if (isNaN(n)) return '';
-      if (c.arcana === 'major') return RWS_MAJOR[n] ? WIKI + 'RWS_Tarot_' + RWS_MAJOR[n] + '.jpg?width=420' : '';
-      const p = RWS_SUIT[c.suit];
-      return p ? WIKI + p + two(n) + '.jpg?width=420' : '';
+      return `images/tarot-web/${c.id}.webp`;          // ảnh lưu ngay trên trang, không phụ thuộc Wikimedia
     }
     if (deckId === 'lenormand') return `images/lenormand-web/${two(c.number)}.webp`;
     return `images/tealeaf-web/${c.id}.webp`;
@@ -237,6 +233,14 @@
 
   /* ---------------- Vẽ mặt lá lên canvas (có dấu Sò Tarot) ---------------- */
   // Ảnh không bao giờ nằm trong trang dưới dạng <img>, nên nhấn giữ / chuột phải không lưu được.
+  // Khi xem to lá Tarot: thử bản nét hơn trên Wikimedia, lỗi thì dùng bản trên trang
+  function tarotHd(src) {
+    const m = /^images\/tarot-web\/(major|wands|cups|swords|pentacles)-(\d\d)\.webp$/.exec(src);
+    if (!m) return '';
+    const n = parseInt(m[2], 10);
+    if (m[1] === 'major') return RWS_MAJOR[n] ? WIKI + 'RWS_Tarot_' + RWS_MAJOR[n] + '.jpg?width=900' : '';
+    return WIKI + RWS_SUIT[m[1]] + m[2] + '.jpg?width=900';
+  }
   const imgCache = new Map();
   function loadImg(src) {
     if (!src) return Promise.resolve(null);
@@ -262,7 +266,9 @@
     // chỉ nhận ảnh lá bài của chính trang Sò Tarot (hoặc Tarot gốc trên Wikimedia)
     const src = String(info.i || '');
     const safe = /^images\/[\w-]+\/[\w.-]+$/.test(src) || src.startsWith(WIKI);
-    const im = safe ? await loadImg(src) : null;
+    let im = null;
+    if (safe && maxPx >= 700 && tarotHd(src)) im = await loadImg(tarotHd(src));
+    if (!im && safe) im = await loadImg(src);
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     if (round) { ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) / 2, 0, Math.PI * 2); ctx.clip(); }
@@ -283,20 +289,17 @@
       wrapText(ctx, info.n || '', W / 2, H / 2, W * 0.8, W * 0.14);
     }
     ctx.restore();
-    // Dấu chìm: một dòng chéo rất mờ ở giữa + một dòng nhỏ phía dưới
+    // Dấu mờ: một dòng chéo nhạt ở giữa, chỉ trên máy khách (máy Sò để ảnh sạch)
+    if (ROLE !== 'guest') return;
     ctx.save();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.translate(W / 2, H / 2); ctx.rotate(-Math.atan2(H, W) * 0.85);
-    ctx.font = `500 ${Math.round(W * 0.15)}px "Cormorant Garamond", serif`;
-    ctx.fillStyle = 'rgba(255, 250, 235, 0.13)';
+    ctx.translate(W / 2, H / 2); ctx.rotate(round ? -0.52 : -1.01);
+    ctx.font = `600 ${Math.round(W * 0.15)}px "Cormorant Garamond", serif`;
+    ctx.lineWidth = Math.max(0.5, W * 0.0035);
+    ctx.strokeStyle = 'rgba(40, 26, 12, 0.10)';
+    ctx.fillStyle = 'rgba(255, 250, 236, 0.22)';
+    ctx.strokeText('Sò Tarot', 0, 0);
     ctx.fillText('Sò Tarot', 0, 0);
-    ctx.restore();
-    ctx.save();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.font = `600 ${Math.max(7, Math.round(W * 0.075))}px "Cormorant Garamond", serif`;
-    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = W * 0.02;
-    ctx.fillStyle = 'rgba(255, 246, 225, 0.62)';
-    ctx.fillText('✦ Sò Tarot', W / 2, round ? H * 0.86 : H * 0.965);
     ctx.restore();
   }
   function wrapText(ctx, text, x, y, maxW, lh) {

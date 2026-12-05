@@ -56,8 +56,10 @@
   }
   function imgPair(deckId, c, hd) {
     if (deckId === 'tarot') {
-      const w = tarotWiki(c, hd ? 900 : 420);
-      return LOCAL_TAROT.has(c.id) ? [`images/tarot/${c.id}.webp`, w] : [w, ''];
+      // Ảnh lưu ngay trên trang (luôn có); bản nét hơn trên Wikimedia chỉ dùng khi xem to, lỗi thì quay về bản trên trang
+      const local = `images/tarot-web/${c.id}.webp`;
+      if (LOCAL_TAROT.has(c.id)) return [`images/tarot/${c.id}.webp`, local];
+      return hd ? [tarotWiki(c, 900), local] : [local, ''];
     }
     if (deckId === 'lenormand') return [`images/lenormand-${hd ? 'hd' : 'web'}/${two(c.number)}.webp`, lenWiki(c, hd ? 900 : 420)];
     return [`images/tealeaf-${hd ? 'hd' : 'web'}/${c.id}.webp`, hd ? `images/tealeaf-web/${c.id}.webp` : ''];
@@ -69,10 +71,14 @@
     document.addEventListener('dragstart', e => { if (onArt(e.target)) e.preventDefault(); });
   })();
 
-  window.__fb = function (img) {
+  // Ảnh lỗi: thử ảnh dự phòng, không có thì gỡ ảnh để hiện khung tên lá (không hiện biểu tượng ảnh hỏng).
+  // Bắt sự kiện ở cấp trang vì chính sách bảo mật của trang không cho chạy onerror viết trong HTML.
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
     const fb = img.dataset.fb;
     if (fb) { img.dataset.fb = ''; img.src = fb; } else img.remove();
-  };
+  }, true);
   function fallbackHtml(deckId, c) {
     const d = DECKS[deckId];
     return `<div class="fallback">
@@ -80,10 +86,17 @@
       <span class="fb-name">${esc(c.name_en)}</span>
       <span class="fb-en">${esc(c.name_vi || '')}</span></div>`;
   }
+  // Dấu mờ "Sò Tarot" phủ lên mặt lá: chỉ hiện trên máy người ngoài, máy của chủ (đã mở khoá) thì ẩn
+  function wmHtml(deckId) {
+    const d = DECKS[deckId];
+    const H = d.round ? 100 : Math.round(100 * d.ratio);
+    return `<svg class="wm" viewBox="0 0 100 ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` +
+      `<text x="50" y="${H / 2}" transform="rotate(-${d.round ? 30 : 58} 50 ${H / 2})">Sò Tarot</text></svg>`;
+  }
   function artHtml(deckId, c, hd) {
     const [src, fb] = imgPair(deckId, c, hd);
     return fallbackHtml(deckId, c) +
-      (src ? `<img src="${esc(src)}" data-fb="${esc(fb)}" alt="${esc(c.name_en)}" draggable="false" onerror="__fb(this)">` : '');
+      (src ? `<img src="${esc(src)}" data-fb="${esc(fb)}" alt="${esc(c.name_en)}" draggable="false">` : '') + wmHtml(deckId);
   }
 
   /* ---------------- Ba bộ bài ---------------- */
@@ -2192,6 +2205,7 @@
     let mine = false;
     try { mine = localStorage.getItem(OWNER_KEY) === '1'; } catch (e) {}
     $('roomItem').hidden = !mine;
+    document.body.classList.toggle('wm-on', !mine);
     return mine;
   }
   async function checkOwner() {
@@ -2204,6 +2218,14 @@
     showOwner();
   }
   checkOwner();
+  // Tên Instagram: chạm là sao chép tên (để tìm trong Instagram) rồi mở trang Instagram
+  document.querySelectorAll('.ig-link').forEach(a => a.addEventListener('click', () => {
+    try { navigator.clipboard && navigator.clipboard.writeText('soo20.04').catch(() => {}); } catch (e) {}
+    const t = a.textContent;
+    if (a.dataset.busy) return;
+    a.dataset.busy = '1'; a.textContent = 'Đã sao chép ✦';
+    setTimeout(() => { a.textContent = t; delete a.dataset.busy; }, 1600);
+  }));
   window.addEventListener('hashchange', checkOwner);
   // Ứng dụng ngoài màn hình chính (iPhone/iPad) không có thanh địa chỉ:
   // chạm nhanh 5 lần vào chữ Sò Tarot để dán link / mã mở khoá.
