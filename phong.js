@@ -932,8 +932,8 @@
     sp.labels.forEach((lab, i) => {
       if (st.who[i] === 'a') return;
       const gh = document.createElement('div');
-      // ô chờ giống hệt Trải bài mới: viền mảnh + ✦ ở giữa, không ghi tên
-      gh.className = 'ghost r-ghost' + (d.round ? ' round' : '');
+      // ô chờ giống Trải bài mới, không ghi tên; ô của khách viền sáng + ✦ sáng (cả hai máy)
+      gh.className = 'ghost r-ghost' + (d.round ? ' round' : '') + (st.who[i] === 'g' ? ' g' : '');
       placeRect(gh, rects[i], rotOf(sp, i));
       $table.appendChild(gh);
       V.ghosts[i] = gh;

@@ -108,6 +108,9 @@ body.r-waiting .r-wait { opacity: 1; visibility: visible; transition: opacity 0.
   content: '✦'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   color: rgba(216, 184, 115, 0.2); font-size: clamp(8px, calc(var(--w, 100px) * 0.13), 17px);
 }
+/* Ô khách cần bốc: viền sáng + ✦ sáng, không chữ */
+.r-ghost.g { border-style: solid; border-color: rgba(216, 184, 115, 0.6); background: rgba(216, 184, 115, 0.05); box-shadow: 0 0 22px rgba(216, 184, 115, 0.16); }
+.r-ghost.g::after { color: var(--gold); text-shadow: 0 0 10px rgba(232, 205, 150, 0.7); }
 .r-lab {
   position: absolute; transform: translateX(-50%); text-align: center; pointer-events: none;
   font-size: clamp(8px, 2.2vw, 10.5px); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute);
