@@ -2,13 +2,13 @@
    PHÒNG BỐC BÀI CÙNG KHÁCH
    Chủ phòng (Sò) giữ bộ bài đã xào. Khách mở link, chạm chọn
    phần lá của mình; hai bên thấy cùng một bàn trải bài.
-   Kết nối trực tiếp giữa hai máy (PeerJS), không cần tài khoản.
+   Hai máy trao đổi qua máy chủ chuyển tin MQTT công cộng, không cần tài khoản.
    ========================================================= */
 (function () {
   'use strict';
 
   const READER = 'Sò';                 // tên người xem bài hiện cho khách
-  const PFX = 'sotarot-room-';         // tiền tố mã phòng trên máy chủ PeerJS
+  const PFX = 'sotarot-room-';         // tên kênh cho chế độ thử trên một máy
   const JOURNAL_KEY = 'chiem-nghiem-journal-v1';
   const HOST_KEY = 'sotarot-room-host-v1';
 
@@ -307,124 +307,142 @@
   /* =========================================================
      KẾT NỐI
      ========================================================= */
-  const NET = { peer: null, conns: new Set(), conn: null, status: 'idle', retry: null };
+  // Hai bên cùng nối tới máy chủ chuyển tin (MQTT công cộng, qua cổng web bảo mật).
+  // Nối song song tới hai máy chủ: máy chủ nào chạy thì tin đi qua máy chủ đó.
+  const BROKERS = params.get('broker') ? [params.get('broker')]
+    : ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+  const TOPIC = id => 'sotarot/v2/' + id;
+  const CID = 'st' + Date.now().toString(36) + rnd(1e9).toString(36);
+  const NET = { clients: [], status: 'idle', seen: new Map(), mids: [], midSet: new Set(), ver: 0, gotState: false, noroomT: null };
+
+  const newMid = () => Date.now().toString(36) + rnd(1e9).toString(36);
+  function seenMid(mid) {
+    if (NET.midSet.has(mid)) return true;
+    NET.midSet.add(mid); NET.mids.push(mid);
+    if (NET.mids.length > 400) NET.midSet.delete(NET.mids.shift());
+    return false;
+  }
+  const anyConnected = () => NET.clients.some(c => c.connected);
+  function guestsOnline() {
+    const now = Date.now();
+    let n = 0;
+    NET.seen.forEach(t => { if (now - t < 25000) n++; });
+    return n;
+  }
+  function pub(sub, m, retain) {
+    if (!NET.topic) return false;
+    m.mid = m.mid || newMid();
+    const s = JSON.stringify(m);
+    NET.clients.forEach(c => { try { c.publish(NET.topic + '/' + sub, s, { qos: 1, retain: !!retain }); } catch (e) {} });
+    return anyConnected();
+  }
+
+  function connectRoom(id, subs, onMsg, onConnect, will) {
+    NET.topic = TOPIC(id);
+    if (LOCAL) {
+      const bc = new BroadcastChannel(PFX + id);
+      const fake = {
+        connected: true,
+        publish: (topic, s) => bc.postMessage({ topic, s })
+      };
+      bc.onmessage = e => {
+        const sub = e.data.topic.slice(NET.topic.length + 1);
+        if (!subs.includes(sub)) return;
+        let m; try { m = JSON.parse(e.data.s); } catch (x) { return; }
+        if (m.mid && seenMid(m.mid)) return;
+        onMsg(sub, m);
+      };
+      NET.clients = [fake];
+      setTimeout(() => onConnect(fake), 50);
+      return;
+    }
+    if (typeof mqtt === 'undefined') { setNet('error'); setTimeout(() => location.reload(), 6000); return; }
+    NET.clients = BROKERS.map((url, i) => {
+      const c = mqtt.connect(url, {
+        clientId: CID + '-' + i, clean: true, keepalive: 20, reconnectPeriod: 2500, connectTimeout: 12000,
+        protocolVersion: 4,
+        will: will ? { topic: NET.topic + '/' + will.sub, payload: JSON.stringify(will.m), qos: 0, retain: false } : undefined
+      });
+      c.on('connect', () => {
+        c.subscribe(subs.map(x => NET.topic + '/' + x), { qos: 1 });
+        onConnect(c);
+        refreshNet();
+      });
+      c.on('message', (topic, payload) => {
+        let m; try { m = JSON.parse(payload.toString()); } catch (x) { return; }
+        if (m.mid && seenMid(m.mid)) return;
+        onMsg(topic.slice(NET.topic.length + 1), m);
+      });
+      ['close', 'offline', 'error'].forEach(ev => c.on(ev, () => refreshNet()));
+      return c;
+    });
+  }
+  function refreshNet() {
+    if (ROLE === 'host') setNet(anyConnected() ? 'open' : 'connecting');
+    else if (!anyConnected()) setNet(NET.gotState ? 'lost' : 'connecting');
+    else if (NET.gotState) setNet('in');
+  }
 
   function setNet(st) {
     NET.status = st;
     const el = $('net');
     if (ROLE === 'host') {
-      const guests = [...NET.conns].filter(c => c.open).length;
       if (!R) { el.innerHTML = ''; return; }
-      const on = guests > 0;
-      el.innerHTML = `<button type="button" class="r-pill${on ? ' on' : ''}" id="netBtn"><i></i>${
-        st === 'error' ? 'Mất kết nối' : st === 'connecting' ? 'Đang mở phòng…' : on ? (R.name ? esc(R.name) + ' đã vào' : 'Khách đã vào') : 'Chờ khách'}</button>`;
+      const on = guestsOnline() > 0;
+      const live = st === 'open';
+      el.innerHTML = `<button type="button" class="r-pill${on && live ? ' on' : ''}" id="netBtn"><i></i>${
+        st === 'error' ? 'Lỗi kết nối' : !live ? 'Đang kết nối…' : on ? (R.name ? esc(R.name) + ' đã vào' : 'Khách đã vào') : 'Chờ khách'}</button>`;
       $('netBtn').onclick = openShare;
     } else {
-      const map = { connecting: 'Đang kết nối…', in: 'Đã vào phòng', lost: 'Đang nối lại…', noroom: 'Chưa thấy phòng' };
+      const map = { connecting: 'Đang kết nối…', in: 'Đã vào phòng', lost: 'Đang nối lại…', noroom: 'Chưa thấy phòng', error: 'Lỗi kết nối' };
       el.innerHTML = `<span class="r-pill${st === 'in' ? ' on' : ''}"><i></i>${map[st] || ''}</span>`;
-      if (st !== 'in' && !GS) showWait(st === 'noroom' ? 'Phòng chưa mở' : 'Đang vào phòng…',
-        st === 'noroom' ? `Chờ ${READER} mở phòng, trang sẽ tự vào khi phòng sẵn sàng.` : '');
+      if (st !== 'in' && !GS) showWait(st === 'noroom' ? 'Chưa thấy phòng' : 'Đang vào phòng…',
+        st === 'noroom' ? `Có thể ${READER} chưa mở phòng. Trang sẽ tự vào khi phòng sẵn sàng.` :
+        st === 'error' ? 'Mạng đang chặn kết nối. Thử tắt VPN hoặc đổi sang 4G / Wi‑Fi khác.' : '');
     }
-  }
-
-  /* ---- Chế độ thử: hai thẻ trình duyệt trên cùng một máy ---- */
-  function localChannel(id) {
-    const bc = new BroadcastChannel(PFX + id);
-    return bc;
   }
 
   /* ---- Chủ phòng ---- */
   function hostOpen(id) {
-    if (LOCAL) {
-      const bc = localChannel(id);
-      const fake = { open: true, send: m => bc.postMessage({ to: 'g', m }) };
-      NET.conns.add(fake);
-      NET.bc = bc;
-      bc.onmessage = e => { if (e.data && e.data.to === 'h') onGuestMsg(e.data.m, fake); };
-      setNet('open');
-      broadcast();
-      return;
-    }
-    if (typeof Peer === 'undefined') { setNet('error'); return; }
     setNet('connecting');
-    const peer = new Peer(PFX + id, { debug: 0 });
-    NET.peer = peer;
-    peer.on('open', () => { setNet('open'); });
-    peer.on('connection', c => {
-      NET.conns.add(c);
-      c.on('open', () => { c.send(publicState()); setNet("open"); renderCue(); });
-      c.on('data', d => onGuestMsg(d, c));
-      const gone = () => { NET.conns.delete(c); setNet(NET.status); renderCue(); };
-      c.on('close', gone); c.on('error', gone);
-    });
-    peer.on('disconnected', () => { setNet('connecting'); setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
-    peer.on('error', e => {
-      if (e.type === 'unavailable-id') {          // phòng cũ chưa được giải phóng (vừa tải lại trang)
-        peer.destroy(); setNet('connecting');
-        setTimeout(() => hostOpen(id), 3000);
-      } else if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) {
-        setNet('error');
-        clearTimeout(NET.retry);
-        NET.retry = setTimeout(() => { if (peer.destroyed) hostOpen(id); else peer.reconnect(); }, 3000);
-      }
-    });
+    connectRoom(id, ['g'], (sub, m) => onGuestMsg(m), () => { publishState(); refreshNet(); });
+    // định kỳ: cập nhật trạng thái khách, gửi lại bàn bài (để khách mới vào luôn thấy bản mới nhất)
+    setInterval(() => { setNet(NET.status); renderCue(); }, 5000);
   }
-  function broadcast() {
-    const st = publicState();
-    NET.conns.forEach(c => { try { if (c.open) c.send(st); } catch (e) {} });
+  function publishState() {
+    if (!R) return;
+    R.ver = Math.max((R.ver || 0) + 1, Date.now());   // luôn tăng, kể cả sau khi tải lại trang
+    pub('s', Object.assign(publicState(), { ver: R.ver, mid: null }), true);
   }
+  const broadcast = publishState;
 
   /* ---- Khách ---- */
   function guestJoin(id) {
-    if (LOCAL) {
-      const bc = localChannel(id);
-      NET.bc = bc;
-      NET.conn = { open: true, send: m => bc.postMessage({ to: 'h', m }) };
-      bc.onmessage = e => { if (e.data && e.data.to === 'g') { setNet('in'); onState(e.data.m); } };
-      NET.conn.send({ t: 'hello' });
-      setNet('connecting');
-      return;
-    }
-    if (typeof Peer === 'undefined') { setNet('lost'); setTimeout(() => location.reload(), 5000); return; }
     setNet('connecting');
-    const peer = new Peer({ debug: 0 });
-    NET.peer = peer;
-    peer.on('open', () => dial(id));
-    peer.on('disconnected', () => { setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
-    peer.on('error', e => {
-      if (e.type === 'peer-unavailable') { setNet('noroom'); retryDial(id, 3500); }
-      else if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { setNet('lost'); retryDial(id, 3000); }
-    });
+    connectRoom(id, ['s'], (sub, m) => {
+      if (m.t !== 'state') return;
+      if (m.ver != null && m.ver < NET.ver) return;   // bản cũ đến trễ
+      if (m.ver != null) NET.ver = m.ver;
+      NET.gotState = true; clearTimeout(NET.noroomT);
+      setNet('in');
+      onState(m);
+    }, () => {
+      sendHost({ t: 'hello' });
+      clearTimeout(NET.noroomT);
+      NET.noroomT = setTimeout(() => { if (!NET.gotState) setNet('noroom'); }, 7000);
+    }, { sub: 'g', m: { t: 'bye', cid: CID } });
+    setInterval(() => { if (anyConnected()) sendHost({ t: 'ping' }); }, 8000);
+    // Không nối được máy chủ nào sau 20 giây → báo mạng chặn
+    setTimeout(() => { if (!anyConnected() && !NET.gotState) setNet('error'); }, 20000);
   }
-  function dial(id) {
-    const peer = NET.peer;
-    if (!peer || peer.destroyed) return guestJoin(id);
-    if (peer.disconnected) { peer.reconnect(); retryDial(id, 2000); return; }
-    if (NET.conn && NET.conn.open) return;
-    const c = peer.connect(PFX + id, { reliable: true });
-    NET.conn = c;
-    c.on('open', () => { setNet('in'); c.send({ t: 'hello' }); });
-    c.on('data', onState);
-    c.on('close', () => { if (NET.conn === c) { setNet('lost'); retryDial(id, 1500); } });
-    c.on('error', () => { if (NET.conn === c) { setNet('lost'); retryDial(id, 2000); } });
-  }
-  function retryDial(id, ms) {
-    clearTimeout(NET.retry);
-    NET.retry = setTimeout(() => dial(id), ms);
-  }
-  function sendHost(m) { if (NET.conn && NET.conn.open) { NET.conn.send(m); return true; } return false; }
+  function sendHost(m) { return pub('g', Object.assign({ cid: CID }, m)); }
 
   // Chuyển qua lại giữa Instagram và trình duyệt: khi quay lại thì nối lại ngay
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || LOCAL) return;
-    if (ROLE === 'guest' && guestId) {
-      if (!NET.conn || !NET.conn.open) dial(guestId);
-      else NET.conn.send({ t: 'hello' });
-    } else if (ROLE === 'host' && NET.peer && NET.peer.disconnected && !NET.peer.destroyed) NET.peer.reconnect();
+    NET.clients.forEach(c => { if (!c.connected && c.reconnect) { try { c.reconnect(); } catch (e) {} } });
+    if (ROLE === 'guest') sendHost({ t: 'hello' });
   });
-  setInterval(() => {
-    if (ROLE === 'guest' && guestId && !LOCAL && NET.peer && (!NET.conn || !NET.conn.open) && NET.status === 'in') { setNet('lost'); dial(guestId); }
-  }, 4000);
 
   /* =========================================================
      TRẠNG THÁI PHÒNG (chủ phòng giữ, khách chỉ nhận bản công khai)
@@ -508,10 +526,15 @@
     R.saved = false;
     commit();
   }
-  function onGuestMsg(m, conn) {
-    if (!m || !R) return;
-    if (m.t === 'hello') { try { conn.send(publicState()); } catch (e) {} setNet(NET.status); renderCue(); }
-    else if (m.t === 'pick') { if (!hostPick(Number(m.k), 'g')) try { conn.send(publicState()); } catch (e) {} }
+  function onGuestMsg(m) {
+    if (!m) return;
+    if (m.cid) {
+      if (m.t === 'bye') NET.seen.delete(m.cid); else NET.seen.set(m.cid, Date.now());
+    }
+    if (!R) return;
+    if (m.t === 'hello') { publishState(); setNet(NET.status); renderCue(); }
+    else if (m.t === 'ping') { setNet(NET.status); }
+    else if (m.t === 'pick') { if (!hostPick(Number(m.k), 'g')) publishState(); }
     else if (m.t === 'flip') hostFlip(Number(m.i), 'g');
   }
 
@@ -619,7 +642,8 @@
       rev: d.reversible && P.rev, name: $('guestName').value.trim(), question: $('guestQuestion').value.trim()
     });
     hostShuffle();
-    history.replaceState(null, '', location.pathname + '?phong=' + R.id + (LOCAL ? '&local' : ''));
+    const q = new URLSearchParams(location.search); q.set('phong', R.id); q.delete('fbclid');
+    history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/local=(&|$)/, 'local$1'));
     body.classList.remove('r-setting');
     if (fresh) { hostOpen(R.id); openShare(); }
     setNet(NET.status);
@@ -638,7 +662,8 @@
   /* ---- Gửi link ---- */
   function guestLink() {
     const base = location.origin + location.pathname;
-    return base + (LOCAL ? '?local' : '') + '#' + R.id;
+    const extra = LOCAL ? '?local' : params.get('broker') ? '?broker=' + encodeURIComponent(params.get('broker')) : '';
+    return base + extra + '#' + R.id;
   }
   function openShare() {
     if (!R) return;
@@ -926,7 +951,7 @@
       if (!sendHost({ t: 'pick', k })) { flash('Đang nối lại, chạm lại sau giây lát'); return; }
       V.pending = k;
       f.classList.add('pending');
-      setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove('pending'); } }, 4000);
+      setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove("pending"); flash("Chưa gửi được, chạm lại giúp mình nhé"); } }, 8000);
     }
   });
   $table.addEventListener('click', e => {
@@ -1019,7 +1044,7 @@
       else setCue([`Chờ ${READER} lật bài`]);
       return;
     }
-    const guests = [...NET.conns].filter(c => c.open).length;
+    const guests = guestsOnline();
     const parts = [];
     if (filled < n) {
       parts.push(`Khách ${gGot}/${gNeed} · ${READER} ${hGot}/${hNeed}`);
