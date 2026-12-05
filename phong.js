@@ -606,7 +606,7 @@
     const big = plan.labels.length > 12;
     box.classList.toggle('big', big);
     const bw = box.clientWidth || 300, bh = box.clientHeight || 170;
-    const rects = slotRects(plan, d.ratio, { x: 0, y: 0, w: bw, h: bh }, 74);
+    const rects = slotRects(plan, d.ratio, { x: 0, y: 0, w: bw, h: bh }, vw() >= 900 ? 104 : 74);
     box.innerHTML = rects.map((r, i) => {
       const rot = plan.rot && plan.rot[i] ? ` rotate(${plan.rot[i]}deg)` : '';
       const tiny = r.w < 40 ? ' tiny' : '';
