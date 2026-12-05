@@ -103,13 +103,11 @@ body.r-waiting .r-wait { opacity: 1; visibility: visible; transition: opacity 0.
 .fan-card.pending { --lift: -30px; filter: brightness(1.3); }
 .r-card .face.front canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .r-card.round .face.front { background: transparent; }
-.r-ghost { display: flex; align-items: center; justify-content: center; }
-.r-gwho {
-  font-size: clamp(8px, calc(var(--w, 80px) * 0.11), 11px); letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--faint); transition: opacity 0.5s;
+/* Ô chờ: giống Trải bài mới — viền đứt mảnh, ✦ mờ ở giữa */
+.r-ghost::after {
+  content: '✦'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: rgba(216, 184, 115, 0.2); font-size: clamp(8px, calc(var(--w, 100px) * 0.13), 17px);
 }
-.r-ghost.mine { border-style: solid; border-color: rgba(216, 184, 115, 0.5); background: rgba(216, 184, 115, 0.05); box-shadow: 0 0 22px rgba(216, 184, 115, 0.1); }
-.r-ghost.mine .r-gwho { color: var(--gold); }
 .r-lab {
   position: absolute; transform: translateX(-50%); text-align: center; pointer-events: none;
   font-size: clamp(8px, 2.2vw, 10.5px); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute);
