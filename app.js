@@ -2255,6 +2255,28 @@
   sizeDust();
   tick();
 
+  /* ---------------- Máy của chủ: mới thấy mục Bốc cùng khách ----------------
+     Mở trang với link riêng (#mo-…) một lần để đánh dấu máy này; #an-phong để ẩn lại.
+     Trong code chỉ lưu dấu băm của mã, nên đọc code cũng không biết mã. */
+  const OWNER_KEY = 'sotarot-owner-v1';
+  const OWNER_HASH = '0ecaace424ba94f7c65e9a9559c84c601e9cf9c77e166a1b5a8767d9700e07f0';
+  async function checkOwner() {
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+    try {
+      if (h.startsWith('mo-') && crypto.subtle) {
+        const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(h)));
+        if ([...d].map(x => x.toString(16).padStart(2, '0')).join('') === OWNER_HASH) localStorage.setItem(OWNER_KEY, '1');
+        clearHash();
+      } else if (h === 'an-phong') { localStorage.removeItem(OWNER_KEY); clearHash(); }
+    } catch (e) {}
+    let mine = false;
+    try { mine = localStorage.getItem(OWNER_KEY) === '1'; } catch (e) {}
+    $('roomItem').hidden = !mine;
+  }
+  checkOwner();
+  window.addEventListener('hashchange', checkOwner);
+
   /* ---------------- Khởi động ---------------- */
   renderJournalCount();
   Promise.all(DECK_ORDER.map(id => loadDeck(id).catch(() => null))).then(() => {

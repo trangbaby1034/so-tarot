@@ -905,3 +905,5 @@ select.j-input option { background: #0e0b12; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
 }
+
+[hidden] { display: none !important; }
