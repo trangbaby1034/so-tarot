@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="style.css?v=53">
-  <link rel="stylesheet" href="phong.css?v=4">
+  <link rel="stylesheet" href="phong.css?v=5">
 </head>
 <body class="rp">
 
@@ -87,7 +87,10 @@
         <button type="button" class="gold-link" id="nativeShareBtn">Chia sẻ…</button>
       </div>
       <p class="r-hint">Dán link vào tin nhắn Instagram. Khách mở bằng trình duyệt là vào được, không cần đăng nhập.</p>
-      <button type="button" class="text-link r-share-close" id="shareClose">Đóng</button>
+      <div class="r-share-btns">
+        <button type="button" class="text-link r-share-close" id="shareClose">Đóng</button>
+        <button type="button" class="text-link r-share-close" id="shareEnd">Kết thúc phòng</button>
+      </div>
     </div>
   </div>
 
@@ -96,6 +99,6 @@
   </footer>
 
   <script src="vendor/mqtt.min.js?v=5.17.0"></script>
-  <script src="phong.js?v=4"></script>
+  <script src="phong.js?v=5"></script>
 </body>
 </html>

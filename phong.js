@@ -384,6 +384,7 @@
   }
 
   function setNet(st) {
+    if (NET.ended && ROLE === 'guest') return;
     NET.status = st;
     const el = $('net');
     if (ROLE === 'host') {
@@ -416,6 +417,20 @@
   }
   const broadcast = publishState;
 
+  // Kết thúc phòng: báo khách, xoá bàn bài khỏi máy chủ, đóng kết nối
+  function endRoom() {
+    if (!R) return;
+    pub('s', { t: 'state', phase: 'ended', ver: Math.max((R.ver || 0) + 1, Date.now()) }, false);
+    NET.clients.forEach(c => { try { c.publish(NET.topic + '/s', '', { qos: 1, retain: true }); } catch (e) {} });
+    try { localStorage.removeItem(HOST_KEY); } catch (e) {}
+    setTimeout(() => {
+      NET.clients.forEach(c => { try { c.end && c.end(true); } catch (e) {} });
+      const q = new URLSearchParams(location.search); q.delete('phong'); q.delete('fbclid');
+      const qs = q.toString().replace(/local=(&|$)/, 'local$1');
+      location.href = location.pathname + (qs ? '?' + qs : '');
+    }, 1200);
+  }
+
   /* ---- Khách ---- */
   function guestJoin(id) {
     setNet('connecting');
@@ -439,7 +454,7 @@
 
   // Chuyển qua lại giữa Instagram và trình duyệt: khi quay lại thì nối lại ngay
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden || LOCAL) return;
+    if (document.hidden || LOCAL || NET.ended) return;
     NET.clients.forEach(c => { if (!c.connected && c.reconnect) { try { c.reconnect(); } catch (e) {} } });
     if (ROLE === 'guest') sendHost({ t: 'hello' });
   });
@@ -674,6 +689,15 @@
   }
   function closeShare() { $('share').classList.remove('open'); $('share').setAttribute('aria-hidden', 'true'); }
   $('shareClose').onclick = closeShare;
+  $('shareEnd').onclick = () => {
+    const b = $('shareEnd');
+    if (!b.classList.contains('armed')) {
+      b.classList.add('armed'); b.textContent = 'Chạm lần nữa để kết thúc';
+      setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Kết thúc phòng'; }, 2600);
+      return;
+    }
+    endRoom();
+  };
   $('share').addEventListener('click', e => { if (e.target === $('share')) closeShare(); });
   $('copyBtn').onclick = async () => {
     const t = guestLink();
@@ -751,6 +775,15 @@
     const prevSeq = GS && GS.seq, prevPhase = GS && GS.phase;
     GS = st;
     if (prevSeq !== st.seq || prevPhase !== st.phase) { $('zoom').classList.remove('open'); $('zoom').setAttribute('aria-hidden', 'true'); }
+    if (st.phase === 'ended') {
+      clearTableView(); GS = null;
+      showWait('Buổi xem bài đã kết thúc', `Cảm ơn bạn đã bốc bài cùng ${READER} ✦`);
+      NET.ended = true;
+      setTimeout(() => NET.clients.forEach(c => { try { c.end && c.end(true); } catch (e) {} }), 500);
+      $('net').innerHTML = '';
+      setCue([]); $('topQuestion').textContent = '';
+      return;
+    }
     if (st.phase !== 'draw') {
       clearTableView();
       if (ROLE === 'guest') showWait(`${READER} đang chuẩn bị trải bài…`, 'Bạn cứ giữ trang này mở nhé.');
@@ -1075,6 +1108,7 @@
     } else {
       parts.push(R && R.saved ? 'Đã lưu nhật ký' : { act: 'save', label: 'Lưu nhật ký', gold: true });
       parts.push({ act: 'new', label: 'Trải mới' });
+      parts.push({ act: 'end', label: 'Kết thúc phòng' });
     }
     setCue(parts);
   }
@@ -1086,6 +1120,14 @@
     else if (act === 'flipall') hostFlipAll();
     else if (act === 'save') saveJournal();
     else if (act === 'new') backToSetup();
+    else if (act === 'end') {
+      if (!b.classList.contains('armed')) {
+        b.classList.add('armed'); b.textContent = 'Chạm lần nữa để kết thúc';
+        clearTimeout(armT); armT = setTimeout(renderCue, 2600);
+        return;
+      }
+      endRoom();
+    }
     else if (act === 'reshuffle') {
       const filled = GS && GS.slots.some(s => s.k != null);
       if (filled && !b.classList.contains('armed')) {

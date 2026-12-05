@@ -182,3 +182,4 @@ body.r-setting .chrome-bottom { opacity: 0; pointer-events: none; }
 .r-fan.gone .fan-card { pointer-events: none; }
 .r-lab { transition: left 1.05s var(--ease-out), top 1.05s var(--ease-out), width 1.05s var(--ease-out); }
 .r-ghost { transition: opacity 0.9s var(--ease), transform 1.05s var(--ease-out), width 1.05s var(--ease-out), height 1.05s var(--ease-out); }
+.r-share-close.armed, #shareEnd.armed { color: var(--gold); }
