@@ -939,3 +939,16 @@ body.wm-on .wm { display: block; position: absolute; inset: 0; width: 100%; heig
 }
 .ig-link:hover, .ig-link:active { opacity: 1; color: var(--gold, #d6b270); }
 .menu-list .menu-small .ig-link { margin-top: 10px; letter-spacing: 0.24em; }
+
+/* Tên Instagram dưới chữ Sò Tarot (chỉ ở màn hình đầu, chỗ dòng phụ của tên trang) */
+.chrome-top .ig-top {
+  position: absolute; margin: 0; padding: 4px 0;
+  top: calc(max(18px, env(safe-area-inset-top)) + 33px);
+  left: calc(clamp(18px, 3vw, 40px) + 26px);
+  font-size: 10.5px; letter-spacing: 0.2em;
+  opacity: 0; pointer-events: none; transition: opacity 0.6s;
+}
+body.scene-threshold .chrome-top .ig-top { opacity: 0.75; pointer-events: auto; }
+@media (max-width: 760px) {
+  .chrome-top .ig-top { top: calc(max(18px, env(safe-area-inset-top)) + 29px); left: calc(clamp(18px, 3vw, 40px) + 24px); }
+}
