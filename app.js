@@ -122,53 +122,7 @@
       filter: (c, f) => f === 'all' || (f === 'major' ? c.arcana === 'major' : c.suit === f),
       drawPool: cards => cards,
       mark: c => c.arcana === 'major' ? roman(parseInt(String(c.id).replace(/\D/g, ''), 10) || 0) : (SUIT_VI[c.suit] || ''),
-      text(c, rev) {
-        const major = c.arcana === 'major';
-        const num = parseInt(String(c.id).replace(/\D/g, ''), 10) || 0;
-        const ex = this.extra || {};
-        const sections = [];
-        // Ý nghĩa
-        let mean = '';
-        const lead = rev ? c.rev_short : c.up_short;
-        if (lead) mean += `<p class="ft-lead">${esc(lead)}</p>`;
-        const long = major ? (rev ? c.rev_long : c.up_long) : '';
-        mean += `<p class="ft-body">${esc(long || (rev ? c.reversed : c.upright))}</p>`;
-        if (c.advice) mean += `<p class="ft-body"><b>Lời khuyên</b> — ${esc(c.advice)}</p>`;
-        sections.push({ id: 'mean', label: 'Ý nghĩa', html: mean });
-        // Ngữ cảnh
-        if (c.ctx && Object.keys(c.ctx).length) {
-          sections.push({
-            id: 'ctx', label: 'Ngữ cảnh',
-            html: Object.entries(c.ctx).map(([k, v]) =>
-              `<p class="ft-body"><b>${esc(k)}</b> — ${esc(rev ? (v.rev || v.up) : v.up)}</p>` +
-              (v.rev ? `<p class="ft-other">${rev ? 'Khi xuôi' : 'Khi ngược'}: ${esc(rev ? v.up : v.rev)}</p>` : '')).join('')
-          });
-        }
-        // Biểu tượng
-        let sym = '';
-        if (major && c.symbol) sym += `<p class="ft-body">${esc(c.symbol)}</p>`;
-        if (!major && ex.suits && ex.suits[c.suit]) {
-          const s = ex.suits[c.suit];
-          sym += `<p class="ft-body"><b>${esc(SUIT_VI[c.suit])}</b> — ${esc(s.element)}. ${esc(s.domain)}</p>` +
-            `<p class="ft-body"><b>Tốc độ</b> — ${esc(s.speed)}</p>`;
-        }
-        if (!major && ex.numbers) {
-          const keys = Object.keys(ex.numbers);
-          const k = keys[num - 1];
-          if (k) sym += `<p class="ft-body"><b>${esc(k)}</b> — ${esc(ex.numbers[k])}</p>`;
-        }
-        if (sym) sections.push({ id: 'sym', label: 'Biểu tượng', html: sym });
-        const tags = [];
-        if (c.element) tags.push(c.element);
-        else if (ex.suits && ex.suits[c.suit]) tags.push(ex.suits[c.suit].element.replace(/\s*\(.*\)/, ''));
-        return {
-          sub: `${c.name_vi || ''} · ${major ? 'Ẩn Chính ' + roman(num) : (SUIT_VI[c.suit] || '')}`,
-          tags,
-          kw: (rev ? c.kw_rev : c.kw_up) || c.keywords || [],
-          sections,
-          quote: c.message
-        };
-      }
+      text(c, rev) { return SoCardText.tarot(this, c, rev); }
     },
     lenormand: {
       id: 'lenormand', title: 'Lenormand', sub: '36 lá · Petit Lenormand', url: 'data/lenormand.json',
@@ -187,33 +141,7 @@
       drawPool: cards => cards,
       mark: c => String(c.number),
       pairKey: (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`,
-      text(c, rev, entry) {
-        const ex = this.extra || {};
-        const pairs = ex.pairs || {};
-        const sections = [];
-        sections.push({ id: 'mean', label: 'Ý nghĩa', html: `<p class="ft-body">${esc(c.overview || c.meaning)}</p>` });
-        const ctx = c.ctx || { 'Tình cảm': c.love, 'Công việc': c.work, 'Con người': c.as_person };
-        sections.push({
-          id: 'ctx', label: 'Ngữ cảnh',
-          html: Object.entries(ctx).filter(([, v]) => v).map(([k, v]) => `<p class="ft-body"><b>${esc(k)}</b> — ${esc(v)}</p>`).join('')
-        });
-        // Cặp bài: những lá đang nằm cạnh trên bàn trước, rồi toàn bộ cặp trong sách
-        const byNum = new Map(this.cards.map(x => [x.number, x]));
-        const nearby = (entry && entry.neighbors || []).map(n => n.number).filter(n => pairs[this.pairKey(c.number, n)]);
-        const all = Object.keys(pairs).map(k => k.split('-').map(Number)).filter(([a, b]) => a === c.number || b === c.number)
-          .map(([a, b]) => (a === c.number ? b : a)).sort((a, b) => a - b);
-        const row = (n, on) => {
-          const o = byNum.get(n);
-          return `<p class="ft-pair${on ? ' on' : ''}"><b>+ ${esc(o ? o.name_en : n)}</b> — ${esc(pairs[this.pairKey(c.number, n)])}</p>`;
-        };
-        let ph = '';
-        if (nearby.length) ph += '<p class="ft-note">Đang nằm cạnh lá này trên bàn</p>' + nearby.map(n => row(n, true)).join('');
-        const rest = all.filter(n => !nearby.includes(n));
-        if (rest.length) ph += (nearby.length ? '<p class="ft-note">Các cặp khác trong sách</p>' : '') + rest.map(n => row(n, false)).join('');
-        if (ph) sections.push({ id: 'pairs', label: 'Cặp bài', count: nearby.length, html: ph });
-        const tags = [c.tone, c.playing ? 'Bài Tây ' + c.playing : '', c.timing ? '⏳ ' + c.timing : ''].filter(Boolean);
-        return { sub: `${c.number} · ${c.name_vi || ''}`, tags, kw: c.kw_full || c.keywords || [], sections, quote: c.message };
-      }
+      text(c, rev, entry) { return SoCardText.lenormand(this, c, rev, entry); }
     },
     tealeaf: {
       id: 'tealeaf', title: 'Tea Leaf', sub: '200 lá · Lá trà', url: 'data/tealeaf.json',
@@ -223,19 +151,7 @@
       filter: (c, f) => f === 'all' || c.group === f,
       drawPool: cards => cards.filter(c => c.group === 'symbol'),
       mark: c => GROUP_VI[c.group] || '',
-      text: c => {
-        const sections = [{ id: 'mean', label: 'Ý nghĩa', html: `<p class="ft-body">${esc(c.interp || c.meaning)}</p>` }];
-        if (c.ctx && Object.keys(c.ctx).length) {
-          sections.push({ id: 'ctx', label: 'Ngữ cảnh', html: Object.entries(c.ctx).map(([k, v]) => `<p class="ft-body"><b>${esc(k)}</b> — ${esc(v)}</p>`).join('') });
-        }
-        return {
-          sub: `${c.name_vi || ''} · ${GROUP_VI[c.group] || ''}`,
-          tags: [c.tone].filter(t => t && !['Thời gian', 'Cung chiêm tinh'].includes(t)),
-          kw: c.kw_core ? [c.kw_core] : (c.keywords || []),
-          sections,
-          quote: c.caption && c.group === 'symbol' ? c.caption : ''
-        };
-      },
+      text(c) { return SoCardText.tealeaf(this, c); },
       onLoad(data) {
         this.spreads = (data.spreads || []).map(sp => {
           const parts = String(sp.name_vi || sp.id).split(' · ');
@@ -1218,22 +1134,10 @@
 
   let focusTab = 'mean';
   function renderFocusText(entry) {
-    const d = DECKS[F.deckId];
-    const t = d.text(entry.card, entry.rev, entry);
-    const secs = t.sections.slice();
-    if (entry.around) secs.unshift({ id: 'around', label: 'Xung quanh', html: aroundHtml(entry.around) });
-    if (!secs.some(s => s.id === focusTab)) focusTab = secs[0].id;
-    $ft.innerHTML =
-      (entry.pos ? `<p class="ft-pos">${esc(entry.pos)}</p>` : '') +
-      `<h2 class="ft-title">${esc(entry.card.name_en)}</h2>` +
-      `<p class="ft-sub">${esc(t.sub)}${entry.rev ? '<span class="rev">Ngược</span>' : ''}</p>` +
-      (t.tags && t.tags.length ? `<p class="ft-tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : '') +
-      (t.kw.length ? `<p class="ft-kw">${t.kw.map(esc).join(' · ')}</p>` : '') +
-      (secs.length > 1
-        ? `<div class="ft-tabs">${secs.map(s => `<button type="button" data-tab="${s.id}" class="${s.id === focusTab ? 'active' : ''}">${esc(s.label)}${s.count ? `<i>${s.count}</i>` : ''}</button>`).join('')}</div>`
-        : '<div class="ft-rule"></div>') +
-      secs.map(s => `<section class="ft-sec${s.id === focusTab ? ' show' : ''}" data-sec="${s.id}">${s.html}</section>`).join('') +
-      (t.quote ? `<p class="ft-quote">“${esc(t.quote)}”</p>` : '');
+    const extra = entry.around ? [{ id: 'around', label: 'Xung quanh', html: aroundHtml(entry.around) }] : [];
+    const out = SoCardText.html(F.deckId, DECKS[F.deckId], entry, focusTab, extra);
+    focusTab = out.tab;
+    $ft.innerHTML = out.html;
     $ft.scrollTop = 0;
   }
   $ft.addEventListener('click', e => {

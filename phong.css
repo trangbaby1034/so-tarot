@@ -200,3 +200,24 @@ body.r-setting .chrome-bottom { opacity: 0; pointer-events: none; }
 .r-pslot.a.tiny .r-pwho { font-size: 0; }
 .r-preview { width: min(860px, 100%); height: clamp(200px, 40vh, 440px); }
 .r-preview.big { width: min(1040px, 100%); height: clamp(320px, 74vh, 780px); }
+
+/* ---- Máy Sò: xem lá kèm bảng chi tiết đầy đủ ---- */
+.r-ztext { display: none; }
+.r-zoom.full { justify-content: center; gap: 5vw; padding: 24px 7vw; text-align: left; }
+.r-zoom.full .r-zoom-name { display: none; }
+.r-zoom.full .r-zoom-in { flex-shrink: 0; max-width: none; }
+.r-zoom.full .r-ztext {
+  display: block; flex: 0 1 560px; max-height: 80vh; overflow-y: auto; scrollbar-width: none;
+  user-select: text; -webkit-user-select: text; cursor: auto;
+}
+.r-zoom.full .r-ztext::-webkit-scrollbar { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .r-zoom.full { flex-direction: column; justify-content: flex-start; gap: 14px; padding: 64px 7vw 0; }
+  .r-zoom.full .r-ztext {
+    flex: 1 1 auto; width: 100%; max-height: none; min-height: 0;
+    padding: 18px 0 max(56px, calc(env(safe-area-inset-bottom) + 40px));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+  }
+  .r-zoom.full .r-znav { top: 26vh; }
+}

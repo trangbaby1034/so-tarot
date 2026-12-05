@@ -134,6 +134,7 @@
     const data = await res.json();
     d.cards = data.cards || [];
     d.byId = new Map(d.cards.map(c => [c.id, c]));
+    d.extra = { suits: data.suits, numbers: data.numbers, pairs: data.pairs };
     if (d.onLoad) d.onLoad(data);
     d.loaded = true;
     return d;
@@ -1121,15 +1122,43 @@
     else flash(`Lá này ${READER} sẽ lật`);
   });
 
-  /* ---- Xem lá lớn ---- */
-  function meaningOf(i) {
-    if (ROLE !== 'host' || !R) return '';
-    const s = R.slots[i]; if (!s || !s.card) return '';
-    const c = s.card;
-    if (R.deck === 'tarot') return (s.rev ? c.rev_short || c.reversed : c.up_short || c.upright) || '';
-    if (R.deck === 'lenormand') return c.meaning || (c.keywords || []).join(', ');
-    return c.kw_core || c.meaning || '';
+  /* ---- Xem lá lớn ----
+     Máy Sò: ảnh lá + bảng chi tiết đầy đủ như trang chính (Ý nghĩa, Ngữ cảnh, Biểu tượng, Cặp bài…).
+     Máy khách: chỉ ảnh lá và tên lá. */
+  // Những lá đã mở nằm sát bên cạnh (trái/phải hoặc trên/dưới) trên bàn — để đọc cặp Lenormand
+  function neighborsOf(i) {
+    const me0 = V.cards[i]; if (!me0 || !R) return [];
+    const a = me0.el.getBoundingClientRect();
+    const ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    const out = [];
+    V.cards.forEach((it, j) => {
+      if (!it || j === i || !GS.slots[j] || !GS.slots[j].f || !R.slots[j] || !R.slots[j].card) return;
+      const b = it.el.getBoundingClientRect();
+      const dx = Math.abs(b.left + b.width / 2 - ax), dy = Math.abs(b.top + b.height / 2 - ay);
+      const w = Math.min(a.width, b.width), h = Math.min(a.height, b.height);
+      if ((dy < h * 0.3 && dx < w * 1.75) || (dx < w * 0.3 && dy < h * 1.6)) out.push(R.slots[j].card);
+    });
+    return out;
   }
+  let zoomTab = 'mean';
+  function renderZoomText(i) {
+    const box = $('zoomText');
+    if (ROLE !== 'host' || !R || !R.slots[i] || !R.slots[i].card || !window.SoCardText) { box.innerHTML = ''; return; }
+    const s = R.slots[i], lab = GS.plan.labels[i];
+    const pos = GS.plan.labels.length > 1 && lab ? lab + (GS.who[i] === 'g' ? ' · khách bốc' : GS.who[i] === 'a' ? ' · lá neo' : '') : '';
+    const entry = { card: s.card, rev: !!s.rev, pos, neighbors: neighborsOf(i) };
+    const out = SoCardText.html(R.deck, DECKS[R.deck], entry, zoomTab);
+    zoomTab = out.tab;
+    box.innerHTML = out.html;
+    box.scrollTop = 0;
+  }
+  $('zoomText').addEventListener('click', e => {
+    e.stopPropagation();
+    const b = e.target.closest('[data-tab]'); if (!b) return;
+    zoomTab = b.dataset.tab;
+    $('zoomText').querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+    $('zoomText').querySelectorAll('.ft-sec').forEach(x => x.classList.toggle('show', x.dataset.sec === zoomTab));
+  });
   let zoomI = -1;
   function zoomStep(dir) {
     const open = GS.slots.map((s, j) => s.c ? j : -1).filter(j => j >= 0);
@@ -1140,20 +1169,22 @@
   function openZoom(i) {
     const s = GS.slots[i]; if (!s || !s.c) return;
     zoomI = i;
+    const full = ROLE === 'host';
+    $('zoom').classList.toggle('full', full);
     const many = GS.slots.filter(x => x.c).length > 1;
     $('zoomPrev').style.display = $('zoomNext').style.display = many ? '' : 'none';
     const d = deckMeta(GS);
-    const maxW = Math.min(vw() * 0.72, 340), maxH = vh() * 0.58;
+    const wide = !isNarrow() && vw() / vh() >= 0.9;
+    const maxW = full ? (wide ? Math.min(vw() * 0.34, 380) : Math.min(vw() * 0.5, 220)) : Math.min(vw() * 0.72, 340);
+    const maxH = full ? (wide ? vh() * 0.78 : vh() * 0.36) : vh() * 0.58;
     let w = maxW, h = w * d.ratio;
     if (h > maxH) { h = maxH; w = h / d.ratio; }
     const cv = $('zoomCanvas');
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
     cv.classList.toggle('round', d.round);
-    paintFront(cv, s.c, d.round, w, h, 560);
+    paintFront(cv, s.c, d.round, w, h, 760);
     $('zoomName').textContent = s.c.n + (s.c.r ? ' · ngược' : '');
-    const lab = GS.plan.labels[i];
-    $('zoomPos').textContent = GS.plan.labels.length > 1 && lab ? lab + (GS.who[i] === 'g' ? ' · khách bốc' : GS.who[i] === 'a' ? ' · lá neo' : '') : '';
-    $('zoomMean').textContent = meaningOf(i);
+    renderZoomText(i);
     $('zoom').classList.add('open');
     $('zoom').setAttribute('aria-hidden', 'false');
   }
