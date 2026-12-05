@@ -162,3 +162,16 @@ body.r-setting .chrome-bottom { opacity: 0; pointer-events: none; }
 }
 .r-znav.prev { left: 4px; } .r-znav.next { right: 4px; }
 .r-znav:hover { color: var(--gold); }
+
+/* ---- Trải lớn (Grand Tableau, 6 Nhà, 12 Tháng) ---- */
+.r-preview.big { height: clamp(220px, 38vh, 360px); }
+.r-pslot.tiny .r-pwho { font-size: 0; }
+.r-pslot.tiny.g::after { content: '✦'; color: var(--gold); font-size: 9px; }
+.r-pslot.a { border: 1px solid rgba(238, 230, 214, 0.22); background: rgba(238, 230, 214, 0.08); }
+.r-pslot.a .r-pwho { font-size: 8px; letter-spacing: 0.04em; text-transform: none; color: var(--ink); opacity: 0.7; }
+.r-pslot.a.tiny .r-pwho { font-size: 0; }
+.r-presets { display: inline-block; margin-top: 4px; }
+.r-presets button { font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: 0.02em; text-transform: none; color: var(--gold); opacity: 0.85; }
+.r-lab.a { color: var(--ink); opacity: 0.8; font-family: var(--serif); text-transform: none; letter-spacing: 0.03em; font-size: clamp(11px, 3vw, 14px); }
+.r-opts .sep { margin: 0 10px; opacity: 0.4; }
+.r-opts span { color: var(--mute); }

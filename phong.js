@@ -89,7 +89,9 @@
         { id: 'one', label: 'Một lá', hint: 'Câu trả lời ngắn gọn', count: 1, positions: [] },
         { id: 'three', label: 'Ba lá', hint: 'Đọc liền mạch như một câu', count: 3, positions: [] },
         { id: 'five', label: 'Năm lá', hint: 'Lá ở giữa là trọng tâm', count: 5, positions: [] },
-        { id: 'nine', label: 'Chín lá', hint: 'Ô vuông 3×3 · lá giữa là trọng tâm', count: 9, positions: [], cols: 3 }
+        { id: 'nine', label: 'Chín lá', hint: 'Ô vuông 3×3 · lá giữa là trọng tâm', count: 9, positions: [], cols: 3 },
+        { id: 'gt', label: 'Grand Tableau 9×4', hint: 'Toàn cảnh 36 lá · 4 hàng, mỗi hàng 9 lá', count: 36, positions: [], houses: true, cols: 9 },
+        { id: 'gt84', label: 'Grand Tableau 8×4+4', hint: '4 hàng 8 lá + 4 lá cuối là hàng định mệnh', count: 36, positions: [], houses: true, cols: 8 }
       ]
     },
     tealeaf: {
@@ -98,14 +100,19 @@
       spreads: [],
       onLoad(data) {
         this.spreads = (data.spreads || [])
-          .filter(sp => sp.count && sp.count <= 12 && !sp.anchors)
+          .filter(sp => sp.count || sp.anchors)
           .map(sp => {
             const parts = String(sp.name_vi || sp.id).split(' · ');
             const out = {
-              id: sp.id, label: parts[1] || parts[0], hint: parts[1] ? parts[0] : (sp.note || ''), count: sp.count,
+              id: sp.id, label: parts[1] || parts[0], hint: parts[1] ? parts[0] + (sp.note ? ' — ' + sp.note : '') : (sp.note || ''), count: sp.count || 0,
               positions: (sp.positions || []).map(p => typeof p === 'string' ? p : (p && p.label) || '')
             };
             if (sp.layout === 'pyramid' && sp.rows) out.rows = sp.rows;
+            if (sp.anchors) {
+              out.anchors = sp.anchors; out.anchorOrder = sp.anchor_order; out.start = sp.start;
+              out.per = sp.per_anchor || [2, 3];
+              out.perWord = sp.anchors === 'house' ? 'Mỗi nhà' : 'Mỗi tháng';
+            }
             return out;
           });
       }
@@ -129,12 +136,40 @@
     const d = DECKS[deckId];
     return d.spreads.find(s => s.id === spId) || d.spreads[0];
   };
-  function posLabels(sp) {
-    return Array.from({ length: sp.count }, (_, i) => sp.positions[i] || (sp.count > 1 ? String(i + 1) : ''));
+  // Lá neo của Tea Leaf (6 Nhà, 12 Tháng) — nằm ngửa sẵn trên bàn
+  function anchorsFor(d, sp) {
+    let a = d.cards.filter(c => c.group === sp.anchors);
+    if (sp.anchorOrder) a = sp.anchorOrder.map(n => a.find(x => x.name_en.toLowerCase() === String(n).toLowerCase())).filter(Boolean);
+    if (sp.start === 'current-month') { const m = new Date().getMonth(); a = a.slice(m).concat(a.slice(0, m)); }
+    return a;
   }
-  function defaultWho(n) {
+  // Kế hoạch một trải bài: tên vị trí, chữ hiện dưới lá, lá neo, bố cục
+  function planOf(deckId, sp, per) {
+    const d = DECKS[deckId];
+    if (sp.anchors) {
+      const labels = [], caps = [], anchor = [], groups = [];
+      anchorsFor(d, sp).forEach((a, g) => {
+        labels.push(a.name_en); caps.push(a.name_en); anchor.push(a.id); groups.push(g);
+        for (let k = 0; k < per; k++) { labels.push(a.name_en); caps.push(''); anchor.push(null); groups.push(g); }
+      });
+      return { labels, caps, anchor, groups, grid: null, rot: null };
+    }
+    const n = sp.count;
+    const labels = Array.from({ length: n }, (_, i) => {
+      if (sp.houses) { const h = d.cards.find(c => c.number === i + 1); return `Nhà ${i + 1}${h ? ' · ' + h.name_en : ''}`; }
+      return sp.positions[i] || (n > 1 ? String(i + 1) : '');
+    });
+    const caps = labels.map(l => (sp.noLabels || sp.houses || n < 2) ? '' : l);
+    return { labels, caps, anchor: labels.map(() => null), groups: null, grid: gridOf(sp), rot: sp.rot || null };
+  }
+  function defaultWho(plan) {
+    if (plan.groups) {
+      // mỗi nhóm: khách bốc lá đầu tiên, Sò bốc phần còn lại
+      return plan.anchor.map((a, i) => a ? 'a' : (plan.anchor[i - 1] ? 'g' : 'h'));
+    }
+    const n = plan.labels.length;
     const g = Math.max(1, Math.round(n / 3));
-    return Array.from({ length: n }, (_, i) => i < g ? 'g' : 'h');
+    return plan.labels.map((_, i) => i < g ? 'g' : 'h');
   }
 
   /* ---------------- Bố cục trải bài ---------------- */
@@ -158,15 +193,31 @@
     }
     return out;
   }
+  // Nhóm (lá neo + lá bốc) xếp thành lưới; toạ độ tính theo đơn vị bề rộng / chiều cao lá
+  function groupCoords(plan, round, narrowBox) {
+    const sizes = [];
+    plan.groups.forEach(g => { sizes[g] = (sizes[g] || 0) + 1; });
+    const G = sizes.length, maxS = Math.max(...sizes);
+    const cols = G <= 6 ? (narrowBox ? 2 : 3) : (narrowBox ? 3 : 4);
+    const ov = round ? 0.58 : 0.5;
+    const gw = 1 + ov * (maxS - 1) + 0.32, gh = 1 + 0.07 * (maxS - 1) + 0.42;
+    const seen = [];
+    return plan.groups.map(g => {
+      const k = seen[g] = (seen[g] == null ? 0 : seen[g] + 1);
+      const c = g % cols, r = Math.floor(g / cols);
+      return [c * gw + k * ov, r * gh + k * 0.07];
+    });
+  }
   // Ô chữ nhật cho từng vị trí trong vùng area = {x, y, w, h}
-  function slotRects(sp, ratio, area, cap) {
-    const g = gridOf(sp);
+  function slotRects(plan, ratio, area, cap) {
+    const units = !!plan.groups;
+    const g = units ? groupCoords(plan, ratio === 1, area.w < 620) : plan.grid;
     const xs = g.map(p => p[0]), ys = g.map(p => p[1]);
     const minX = Math.min(...xs), minY = Math.min(...ys);
     const spanX = Math.max(...xs) - minX, spanY = Math.max(...ys) - minY;
-    const labels = !sp.noLabels && sp.count > 1;
-    const sx = 1.22;                              // bước ngang (theo bề rộng lá)
-    const sy = labels ? 1.3 : 1.08;               // bước dọc (theo chiều cao lá)
+    const labels = plan.caps.some(Boolean);
+    const sx = units ? 1 : 1.22;                              // bước ngang (theo bề rộng lá)
+    const sy = units ? 1 : labels ? 1.3 : 1.08;               // bước dọc (theo chiều cao lá)
     const labelPad = labels ? 22 : 0;
     const wByW = area.w / (spanX * sx + 1);
     const wByH = (area.h - labelPad) / ((spanY * sy + 1) * ratio);
@@ -390,12 +441,11 @@
     if (!R) return { t: 'state', phase: 'setup' };
     return {
       t: 'state', phase: R.phase, seq: R.seq,
-      deck: R.deck, spreadId: R.spreadId, labels: R.labels, who: R.who,
-      grid: R.grid, rot: R.rot || null, noLabels: !!R.noLabels,
+      deck: R.deck, spreadId: R.spreadId, plan: R.plan, who: R.who,
       name: R.name, question: R.question, poolN: R.pool.length,
       taken: R.slots.filter(s => s.k != null).map(s => s.k),
       slots: R.slots.map(s => ({
-        k: s.k, f: !!s.f,
+        k: s.k, f: !!s.f, a: s.a ? 1 : 0,
         c: s.f && s.card ? { n: s.card.name_en, i: imgOf(R.deck, s.card), r: !!s.rev } : null
       }))
     };
@@ -405,7 +455,7 @@
     try {
       localStorage.setItem(HOST_KEY, JSON.stringify(Object.assign({}, R, {
         pool: R.pool.map(c => c.id),
-        slots: R.slots.map(s => ({ k: s.k, f: s.f, rev: s.rev })),
+        slots: R.slots.map(s => ({ k: s.k, f: s.f, rev: s.rev, a: s.a })),
         time: Date.now()
       })));
     } catch (e) {}
@@ -416,7 +466,7 @@
       if (!o || o.id !== id) return false;
       const d = await loadDeck(o.deck);
       o.pool = o.pool.map(x => d.byId.get(x)).filter(Boolean);
-      o.slots = o.slots.map(s => Object.assign(s, { card: s.k != null ? o.pool[s.k] : null }));
+      o.slots = o.slots.map((s, i) => Object.assign(s, { card: s.a ? d.byId.get(o.plan.anchor[i]) : s.k != null ? o.pool[s.k] : null }));
       R = o;
       return true;
     } catch (e) { return false; }
@@ -451,7 +501,9 @@
     if (!R) return;
     const d = DECKS[R.deck];
     R.pool = shuffled(d.pool(d.cards)).slice(0, 78);
-    R.slots = R.labels.map(() => ({ k: null, card: null, f: false, rev: false }));
+    R.slots = R.plan.anchor.map(aid => aid
+      ? { k: null, card: d.byId.get(aid), f: true, rev: false, a: true }
+      : { k: null, card: null, f: false, rev: false });
     R.seq++;
     R.saved = false;
     commit();
@@ -468,15 +520,26 @@
      ========================================================= */
   const P = {
     deck: 'tarot', spread: { tarot: 'three', lenormand: 'three', tealeaf: 'three-time' },
-    rev: false, who: {}
+    rev: false, per: 3, who: {}
   };
-  const whoKey = () => P.deck + ':' + P.spread[P.deck];
   function setupSpread() { return spreadOf(P.deck, P.spread[P.deck]); }
+  function setupPlan() { const sp = setupSpread(); return planOf(P.deck, sp, sp.anchors ? P.per : 0); }
+  const whoKey = () => P.deck + ':' + P.spread[P.deck] + (setupSpread().anchors ? ':' + P.per : '');
   function setupWho() {
-    const sp = setupSpread();
+    const plan = setupPlan();
     const k = whoKey();
-    if (!P.who[k] || P.who[k].length !== sp.count) P.who[k] = defaultWho(sp.count);
+    if (!P.who[k] || P.who[k].length !== plan.labels.length) P.who[k] = defaultWho(plan);
     return P.who[k];
+  }
+  // Chia nhanh: khách bốc 1/3 đầu, hoặc cứ 3 lá thì khách bốc 1
+  function presetWho(kind) {
+    const plan = setupPlan();
+    const drawn = plan.anchor.map((a, i) => a ? -1 : i).filter(i => i >= 0);
+    const who = plan.anchor.map(a => a ? 'a' : 'h');
+    if (kind === 'group') return defaultWho(plan);
+    const g = Math.max(1, Math.round(drawn.length / 3));
+    drawn.forEach((i, j) => { if (kind === 'first' ? j < g : j % 3 === 0) who[i] = 'g'; });
+    return who;
   }
 
   async function renderSetup() {
@@ -490,27 +553,40 @@
       `<button type="button" class="r-chip${s.id === sp.id ? ' on' : ''}" data-spread="${esc(s.id)}">${esc(s.label)}</button>`).join('');
     $('setupHint').textContent = sp.hint || '';
     $('setupOpts').innerHTML = d.reversible
-      ? `<button type="button" class="opt-btn${P.rev ? ' active' : ''}" id="revBtn">Có lá ngược: ${P.rev ? 'bật' : 'tắt'}</button>` : '';
+      ? `<button type="button" class="opt-btn${P.rev ? ' active' : ''}" id="revBtn">Có lá ngược: ${P.rev ? 'bật' : 'tắt'}</button>`
+      : sp.anchors ? `<span>${esc(sp.perWord)}</span>&nbsp;&nbsp;` + sp.per.map(n =>
+        `<button type="button" class="opt-btn${P.per === n ? ' active' : ''}" data-per="${n}">${n} lá</button>`).join('<span class="sep">·</span>') : '';
     if ($('revBtn')) $('revBtn').onclick = () => { P.rev = !P.rev; renderSetup(); };
+    $('setupOpts').querySelectorAll('[data-per]').forEach(b => { b.onclick = () => { P.per = Number(b.dataset.per); renderSetup(); }; });
+    if (sp.anchors && !sp.per.includes(P.per)) P.per = sp.per[sp.per.length - 1];
     renderPreview();
     $('goBtn').textContent = R ? 'Bắt đầu trải bài' : 'Mở phòng';
   }
   function renderPreview() {
-    const sp = setupSpread(), d = DECKS[P.deck], who = setupWho();
+    const sp = setupSpread(), d = DECKS[P.deck], who = setupWho(), plan = setupPlan();
     const box = $('preview');
+    const big = plan.labels.length > 12;
+    box.classList.toggle('big', big);
     const bw = box.clientWidth || 300, bh = box.clientHeight || 170;
-    const labels = posLabels(sp);
-    const rects = slotRects(Object.assign({}, sp, { noLabels: false }), d.ratio, { x: 0, y: 0, w: bw, h: bh }, 74);
+    const rects = slotRects(plan, d.ratio, { x: 0, y: 0, w: bw, h: bh }, 74);
     box.innerHTML = rects.map((r, i) => {
-      const rot = sp.rot && sp.rot[i] ? ` rotate(${sp.rot[i]}deg)` : '';
-      return `<button type="button" class="r-pslot ${who[i] === 'g' ? 'g' : 'h'}${d.round ? ' round' : ''}" data-i="${i}"
-        style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;transform:${rot || 'none'};z-index:${sp.rot && sp.rot[i] ? 2 : 1}">
+      const rot = plan.rot && plan.rot[i] ? ` rotate(${plan.rot[i]}deg)` : '';
+      const tiny = r.w < 40 ? ' tiny' : '';
+      const style = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;transform:${rot || 'none'};z-index:${rot ? 2 : 1}`;
+      if (who[i] === 'a') {
+        return `<div class="r-pslot a${d.round ? ' round' : ''}${tiny}" style="${style}"><span class="r-pwho">${esc(plan.labels[i])}</span></div>`;
+      }
+      return `<button type="button" class="r-pslot ${who[i] === 'g' ? 'g' : 'h'}${d.round ? ' round' : ''}${tiny}" data-i="${i}" style="${style}">
         <span class="r-pwho">${who[i] === 'g' ? 'Khách' : READER}</span>
-        ${sp.count > 1 && !sp.noLabels ? `<span class="r-plab">${esc(labels[i])}</span>` : ''}
+        ${plan.caps[i] && !big ? `<span class="r-plab">${esc(plan.caps[i])}</span>` : ''}
       </button>`;
     }).join('');
-    const g = who.filter(x => x === 'g').length;
-    $('splitLine').innerHTML = `Khách bốc <b>${g}</b> lá · ${READER} bốc <b>${who.length - g}</b> lá<br><span>Chạm vào ô để đổi người bốc</span>`;
+    const g = who.filter(x => x === 'g').length, h = who.filter(x => x === 'h').length;
+    const presets = plan.groups
+      ? [['group', 'Lá đầu mỗi nhóm'], ['spread', 'Xen kẽ'], ['first', 'Đầu trải']]
+      : plan.labels.length > 3 ? [['first', 'Đầu trải'], ['spread', 'Xen kẽ']] : [];
+    $('splitLine').innerHTML = `Khách bốc <b>${g}</b> lá · ${READER} bốc <b>${h}</b> lá<br><span>Chạm vào ô để đổi người bốc</span>` +
+      (presets.length ? `<br><span class="r-presets">Chia nhanh: ${presets.map(([k, l]) => `<button type="button" class="text-link" data-preset="${k}">${l}</button>`).join(' · ')}</span>` : '');
   }
   $('setupDecks').addEventListener('click', e => {
     const b = e.target.closest('[data-deck]'); if (!b) return;
@@ -520,9 +596,15 @@
     const b = e.target.closest('[data-spread]'); if (!b) return;
     P.spread[P.deck] = b.dataset.spread; renderSetup();
   });
+  $('splitLine').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]'); if (!b) return;
+    P.who[whoKey()] = presetWho(b.dataset.preset);
+    renderPreview();
+  });
   $('preview').addEventListener('click', e => {
     const b = e.target.closest('[data-i]'); if (!b) return;
     const who = setupWho(), i = Number(b.dataset.i);
+    if (who[i] === 'a') return;
     who[i] = who[i] === 'g' ? 'h' : 'g';
     renderPreview();
   });
@@ -533,8 +615,7 @@
     const sp = setupSpread();
     const fresh = !R;
     R = Object.assign(R || { id: newRoomId(), seq: 0 }, {
-      phase: 'draw', deck: P.deck, spreadId: sp.id, labels: posLabels(sp), who: setupWho().slice(),
-      grid: gridOf(sp), rot: sp.rot || null, noLabels: !!sp.noLabels,
+      phase: 'draw', deck: P.deck, spreadId: sp.id, plan: setupPlan(), who: setupWho().slice(), per: sp.anchors ? P.per : 0,
       rev: d.reversible && P.rev, name: $('guestName').value.trim(), question: $('guestQuestion').value.trim()
     });
     hostShuffle();
@@ -595,11 +676,12 @@
       id: Date.now() + '-' + rnd(9999), name: R.name || '',
       time: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
       deckId: R.deck, deckTitle: DECKS[R.deck].title,
-      spreadId: R.spreadId, spreadLabel: (sp ? sp.label : '') + ' · cùng khách',
+      spreadId: R.spreadId, spreadLabel: (sp ? sp.label : '') + ' · cùng khách', per: R.per || undefined,
       mode: 'room', question: R.question || '',
       cards: items.map(({ s, i }) => ({
         cardId: s.card.id, name_en: s.card.name_en, name_vi: s.card.name_vi || '',
-        reversed: !!s.rev, pos: (R.labels[i] || '') + (R.who[i] === 'g' ? ' (khách bốc)' : '')
+        reversed: !!s.rev, anchor: !!s.a, group: R.plan.groups ? R.plan.groups[i] : undefined,
+        pos: (R.plan.labels[i] || '') + (R.who[i] === 'g' ? ' (khách bốc)' : '')
       }))
     });
     try { localStorage.setItem(JOURNAL_KEY, JSON.stringify(j.slice(0, 80))); } catch (e) {}
@@ -615,9 +697,8 @@
   const me = () => ROLE === 'host' ? 'h' : 'g';
 
   function deckMeta(st) { return DECKS[st.deck]; }
-  function spreadFor(st) {
-    return { id: st.spreadId, count: st.labels.length, positions: st.labels, coords: st.grid, rot: st.rot || null, noLabels: st.noLabels };
-  }
+  const spreadFor = st => st.plan;
+  const rotOf = (sp, i) => (sp.rot && sp.rot[i]) || 0;
   function fanGeometry(ratio) {
     const W = vw(), H = vh(), narrow = isNarrow();
     const fw = narrow ? Math.max(34, W * 0.1) : Math.max(42, Math.min(74, W * 0.05));
@@ -676,27 +757,28 @@
     const sp = spreadFor(st);
     const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
     // ô chờ
-    st.labels.forEach((lab, i) => {
+    sp.labels.forEach((lab, i) => {
+      if (st.who[i] === 'a') return;
       const gh = document.createElement('div');
       gh.className = 'ghost r-ghost' + (d.round ? ' round' : '') + (st.who[i] === me() ? ' mine' : '');
       const whoTxt = st.who[i] === 'g' ? (ROLE === 'guest' ? 'Bạn' : 'Khách') : READER;
       gh.innerHTML = `<span class="r-gwho">${esc(whoTxt)}</span>`;
-      placeRect(gh, rects[i], sp.rot && sp.rot[i]);
+      placeRect(gh, rects[i], rotOf(sp, i));
       $table.appendChild(gh);
       V.ghosts[i] = gh;
       setTimeout(() => gh.classList.add('show'), 200 + i * 40);
     });
     // nhãn vị trí
-    if (!sp.noLabels && st.labels.length > 1) {
-      st.labels.forEach((lab, i) => {
-        const l = document.createElement('div');
-        l.className = 'r-lab' + (st.who[i] === 'g' ? ' g' : '');
-        l.textContent = lab;
-        placeLabel(l, rects[i]);
-        $table.appendChild(l);
-        V.ghosts[i].lab = l;
-      });
-    }
+    V.labs = [];
+    sp.caps.forEach((cap, i) => {
+      if (!cap) return;
+      const l = document.createElement('div');
+      l.className = 'r-lab' + (st.who[i] === 'g' ? ' g' : st.who[i] === 'a' ? ' a' : '');
+      l.textContent = cap;
+      placeLabel(l, rects[i], !!sp.groups);
+      $table.appendChild(l);
+      V.labs[i] = l;
+    });
     // quạt bài úp
     const N = st.poolN;
     for (let k = 0; k < N; k++) {
@@ -744,10 +826,10 @@
     el.style.setProperty('--w', r.w + 'px');
     el.style.transform = `translate(${r.x}px, ${r.y}px)` + (rot ? ` rotate(${rot}deg)` : '');
   }
-  function placeLabel(l, r) {
+  function placeLabel(l, r, wide) {
     l.style.left = (r.x + r.w / 2) + 'px';
     l.style.top = (r.y + r.h + 6) + 'px';
-    l.style.width = Math.max(56, r.w * 1.16) + 'px';
+    l.style.width = (wide ? Math.max(56, r.w * 1.8) : Math.max(56, r.w * 1.16)) + 'px';
   }
 
   function makeCard(i, round) {
@@ -773,6 +855,15 @@
     if (V.pending != null && takenSet.has(V.pending)) V.pending = null;
     st.slots.forEach((s, i) => {
       let it = V.cards[i];
+      if (s.a && !it) {
+        const el = makeCard(i, d.round);
+        el.classList.add('no-anim', 'anchor');
+        placeRect(el, rects[i], 0);
+        el.style.opacity = 0;
+        $table.appendChild(el);
+        it = V.cards[i] = { el, flipped: false, info: null };
+        setTimeout(() => { el.classList.remove('no-anim'); el.style.opacity = 1; }, 150 + i * 25);
+      }
       if (s.k != null && !it) {
         const el = makeCard(i, d.round);
         if (st.who[i] === me()) el.classList.add('mine');
@@ -783,13 +874,13 @@
           const a = Number(f.dataset.a) || 0;
           placeRect(el, { x: fr.left + fr.width / 2 - g.fw / 2, y: fr.top + fr.height / 2 - g.fh / 2, w: g.fw, h: g.fh }, a);
         } else {
-          placeRect(el, rects[i], sp.rot && sp.rot[i]);
+          placeRect(el, rects[i], rotOf(sp, i));
         }
         $table.appendChild(el);
         it = V.cards[i] = { el, flipped: false, info: null };
         requestAnimationFrame(() => requestAnimationFrame(() => {
           el.classList.remove('no-anim');
-          placeRect(el, rects[i], sp.rot && sp.rot[i]);
+          placeRect(el, rects[i], rotOf(sp, i));
           const gh = V.ghosts[i];
           if (gh) gh.classList.remove('show');
         }));
@@ -809,11 +900,12 @@
     const d = deckMeta(GS), sp = spreadFor(GS);
     const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
     layoutFan(d.ratio, false);
-    V.ghosts.forEach((gh, i) => { if (!gh) return; placeRect(gh, rects[i], sp.rot && sp.rot[i]); if (gh.lab) placeLabel(gh.lab, rects[i]); });
+    V.ghosts.forEach((gh, i) => { if (gh) placeRect(gh, rects[i], rotOf(sp, i)); });
+    (V.labs || []).forEach((l, i) => { if (l) placeLabel(l, rects[i], !!sp.groups); });
     V.cards.forEach((it, i) => {
       if (!it) return;
       it.el.classList.add('no-anim');
-      placeRect(it.el, rects[i], sp.rot && sp.rot[i]);
+      placeRect(it.el, rects[i], rotOf(sp, i));
       if (it.info) paintFront(it.el.querySelector('canvas'), it.info, d.round, rects[i].w, rects[i].h, 520);
       requestAnimationFrame(() => it.el.classList.remove('no-anim'));
     });
@@ -879,8 +971,8 @@
     cv.classList.toggle('round', d.round);
     paintFront(cv, s.c, d.round, w, h, 560);
     $('zoomName').textContent = s.c.n + (s.c.r ? ' · ngược' : '');
-    const lab = GS.labels[i];
-    $('zoomPos').textContent = GS.labels.length > 1 && lab ? lab + (GS.who[i] === 'g' ? ' · khách bốc' : '') : '';
+    const lab = GS.plan.labels[i];
+    $('zoomPos').textContent = GS.plan.labels.length > 1 && lab ? lab + (GS.who[i] === 'g' ? ' · khách bốc' : GS.who[i] === 'a' ? ' · lá neo' : '') : '';
     $('zoomMean').textContent = meaningOf(i);
     $('zoom').classList.add('open');
     $('zoom').setAttribute('aria-hidden', 'false');
@@ -913,7 +1005,7 @@
     if (!GS || GS.phase !== 'draw') { if (ROLE === 'host' && !body.classList.contains('r-setting')) setCue([]); if (ROLE === 'guest') setCue([]); return; }
     const st = GS;
     const filled = st.slots.filter(s => s.k != null).length;
-    const n = st.slots.length;
+    const n = st.slots.filter(s => !s.a).length;
     const gNeed = st.who.filter(w => w === 'g').length, hNeed = n - gNeed;
     const gGot = st.slots.filter((s, i) => s.k != null && st.who[i] === 'g').length;
     const hGot = filled - gGot;
@@ -984,7 +1076,8 @@
     const back = params.get('phong');
     if (back && await restoreHost(back)) {
       P.deck = R.deck; P.spread[R.deck] = R.spreadId; P.rev = !!R.rev;
-      P.who[R.deck + ':' + R.spreadId] = R.who.slice();
+      if (R.per) P.per = R.per;
+      P.who[R.deck + ':' + R.spreadId + (R.per ? ':' + R.per : '')] = R.who.slice();
       setNet('connecting');
       hostOpen(R.id);
       if (R.phase === 'draw') { applyState(publicState()); }
