@@ -388,8 +388,8 @@ body.scene-reading .card-label, body.scene-draw .card.anchor .card-label { opaci
 }
 .fan-card.round { border-radius: 50%; }
 .fan-card:hover { --lift: -26px; filter: brightness(1.25); transition: transform 0.35s var(--ease-out), filter 0.3s; }
-.fan.leaving .fan-card { opacity: 0; --lift: 120px; transition: transform 1s var(--ease), opacity 0.8s var(--ease); }
-.fan-card.taken { opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.fan.leaving .fan-card { opacity: 0 !important; --lift: 120px; transition: transform 1s var(--ease), opacity 0.8s var(--ease); }
+.fan-card.taken { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.15s, visibility 0s 0.15s; }
 
 /* ---------------- Xem chi tiết ---------------- */
 .focus { position: fixed; inset: 0; z-index: 50; visibility: hidden; transition: visibility 0s linear 0.9s; }

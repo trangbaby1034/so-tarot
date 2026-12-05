@@ -1064,7 +1064,7 @@
     if (ROLE === 'guest') $('topSub').textContent = GS && GS.name ? 'Phòng của ' + GS.name : 'Phòng bốc bài';
     else $('topSub').textContent = R ? (R.name ? 'Cùng ' + R.name : 'Phòng bốc bài') : 'Phòng bốc bài';
   }
-  let flashT = null, flashing = false;
+  let flashT = null, flashing = false, quickT = null;
   function flash(text) {
     clearTimeout(flashT); flashing = true;
     setCue([text]);
@@ -1088,7 +1088,8 @@
     const allFlipped = st.slots.every(s => s.f);
     if (ROLE === 'guest') {
       const left = gNeed - gGot;
-      if (left > 0) setCue([gGot === 0 ? (left === 1 ? 'Nghĩ về câu hỏi, rồi chạm chọn một lá' : `Nghĩ về câu hỏi, rồi chạm chọn ${left} lá`) : `Đã chọn ${gGot} / ${gNeed}`]);
+      if (left > 0) setCue([gGot === 0 ? (left === 1 ? 'Nghĩ về câu hỏi, rồi chạm chọn một lá' : `Nghĩ về câu hỏi, rồi chạm chọn ${left} lá`) : `Đã chọn ${gGot} / ${gNeed}`,
+        quickT ? 'Đang bốc…' : { act: 'quick', label: gGot ? 'Bốc nhanh phần còn lại' : 'Bốc nhanh' }]);
       else if (filled < n) setCue([`Bạn đã chọn xong · chờ ${READER} bốc phần còn lại`]);
       else if (allFlipped) setCue(['Trải bài đã mở']);
       else if (st.slots.some((s, i) => st.who[i] === 'g' && !s.f)) setCue(['Chạm vào lá của bạn để lật']);
@@ -1099,6 +1100,7 @@
     const parts = [];
     if (filled < n) {
       parts.push(`Khách ${gGot}/${gNeed} · ${READER} ${hGot}/${hNeed}`);
+      if (hGot < hNeed) parts.push(quickT ? 'Đang bốc…' : { act: 'quick', label: hGot ? 'Bốc nhanh phần còn lại' : 'Bốc nhanh phần mình', gold: !!guests });
       if (!guests) parts.push({ act: 'share', label: 'Gửi link', gold: true });
       if (filled === 0) parts.push({ act: 'reshuffle', label: 'Xào lại' });
       else parts.push({ act: 'reshuffle', label: 'Bốc lại' });
@@ -1116,7 +1118,8 @@
   $('cue').addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
-    if (act === 'share') openShare();
+    if (act === 'quick') quickDraw();
+    else if (act === 'share') openShare();
     else if (act === 'flipall') hostFlipAll();
     else if (act === 'save') saveJournal();
     else if (act === 'new') backToSetup();
@@ -1138,6 +1141,31 @@
       hostShuffle();
     }
   });
+
+  /* ---- Bốc nhanh: tự chọn ngẫu nhiên các lá còn lại của phần mình ---- */
+  function stopQuick() { clearInterval(quickT); quickT = null; renderCue(); }
+  function quickDraw() {
+    if (quickT || !GS || GS.phase !== 'draw' || mineLeft(GS) <= 0) return;
+    const seq = GS.seq;
+    const step = () => {
+      if (!GS || GS.phase !== 'draw' || GS.seq !== seq || mineLeft(GS) <= 0) { stopQuick(); return; }
+      if (V.pending != null) return;
+      const free = [...$fan.querySelectorAll('.fan-card:not(.taken):not(.pending)')];
+      if (!free.length) { stopQuick(); return; }
+      const f = free[rnd(free.length)];
+      const k = Number(f.dataset.k);
+      if (ROLE === 'host') hostPick(k, 'h');
+      else {
+        if (!sendHost({ t: 'pick', k })) { stopQuick(); flash('Đang nối lại, chạm lại sau giây lát'); return; }
+        V.pending = k;
+        f.classList.add('pending');
+        setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove('pending'); } }, 8000);
+      }
+    };
+    quickT = setInterval(step, 420);
+    renderCue();
+    step();
+  }
 
   /* ---- Màn chờ (khách) ---- */
   function showWait(text, sub) {
