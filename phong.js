@@ -1359,8 +1359,14 @@
       guestJoin(guestId, guestKey);
       return;
     }
-    const back = params.get('phong');
+    // Không có mã phòng trên link nhưng máy còn giữ phòng đang mở (lỡ đóng app) → mở lại phòng đó
+    let back = params.get('phong');
+    if (!back) { try { const o = JSON.parse(localStorage.getItem(HOST_KEY) || 'null'); if (o && o.id) back = o.id; } catch (e) {} }
     if (back && await restoreHost(back)) {
+      if (!params.get('phong')) {
+        const q = new URLSearchParams(location.search); q.set('phong', back); q.delete('fbclid');
+        history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/local=(&|$)/, 'local$1'));
+      }
       P.deck = R.deck; P.spread[R.deck] = R.spreadId; P.rev = !!R.rev;
       if (R.per) P.per = R.per;
       P.who[R.deck + ':' + R.spreadId + (R.per ? ':' + R.per : '')] = R.who.slice();
