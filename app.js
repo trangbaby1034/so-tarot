@@ -2220,7 +2220,7 @@
   checkOwner();
   // Tên Instagram: chạm là sao chép tên (để tìm trong Instagram) rồi mở trang Instagram
   document.querySelectorAll('.ig-link').forEach(a => a.addEventListener('click', () => {
-    try { navigator.clipboard && navigator.clipboard.writeText('soo20.04').catch(() => {}); } catch (e) {}
+    try { navigator.clipboard && navigator.clipboard.writeText('soo24.04').catch(() => {}); } catch (e) {}
     const t = a.textContent;
     if (a.dataset.busy) return;
     a.dataset.busy = '1'; a.textContent = 'Đã sao chép ✦';
