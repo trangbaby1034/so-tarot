@@ -606,10 +606,10 @@
     const big = plan.labels.length > 12;
     box.classList.toggle('big', big);
     const bw = box.clientWidth || 300, bh = box.clientHeight || 170;
-    const rects = slotRects(plan, d.ratio, { x: 0, y: 0, w: bw, h: bh }, vw() >= 900 ? 104 : 74);
+    const rects = slotRects(plan, d.ratio, { x: 0, y: 0, w: bw, h: bh }, vw() >= 760 ? 120 : 80);
     box.innerHTML = rects.map((r, i) => {
       const rot = plan.rot && plan.rot[i] ? ` rotate(${plan.rot[i]}deg)` : '';
-      const tiny = r.w < 40 ? ' tiny' : '';
+      const tiny = r.w < 40 ? ' tiny' : r.w < 64 ? ' small' : '';
       const style = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;transform:${rot || 'none'};z-index:${rot ? 2 : 1}`;
       if (who[i] === 'a') {
         return `<div class="r-pslot a${d.round ? ' round' : ''}${tiny}" style="${style}"><span class="r-pwho">${esc(plan.labels[i])}</span></div>`;

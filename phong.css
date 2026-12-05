@@ -184,33 +184,10 @@ body.r-setting .chrome-bottom { opacity: 0; pointer-events: none; }
 .r-ghost { transition: opacity 0.9s var(--ease), transform 1.05s var(--ease-out), width 1.05s var(--ease-out), height 1.05s var(--ease-out); }
 .r-share-close.armed, #shareEnd.armed { color: var(--gold); }
 
-/* ---- Màn chuẩn bị: bố cục mới ---- */
+/* ---- Hình xem trước "ai bốc lá nào" to hơn ---- */
 .r-setup-in { justify-content: safe center; }
-.r-col { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
-.r-col-b { margin-top: 18px; }
-.r-who-title { margin-bottom: -4px; }
-.r-fields { gap: 18px; margin-top: 10px; }
-.r-field { display: flex; flex-direction: column; gap: 4px; text-align: left; }
-.r-field span { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); padding-left: 2px; }
-.r-field input { text-align: left; font-size: 19px; padding: 6px 2px 8px; }
-.r-split { margin-top: 6px; }
-
-@media (min-width: 900px) {
-  .r-setup-in {
-    display: grid; grid-template-columns: minmax(340px, 1fr) minmax(420px, 1.25fr);
-    align-items: center; justify-content: center; column-gap: clamp(48px, 6vw, 110px);
-    max-width: 1240px; margin: 0 auto; text-align: left;
-    padding-left: clamp(40px, 5vw, 80px); padding-right: clamp(40px, 5vw, 80px);
-  }
-  .r-col-a { align-items: flex-start; gap: 18px; }
-  .r-col-a .r-decks, .r-col-a .r-spreads { justify-content: flex-start; }
-  .r-col-a .r-spreads { gap: 10px 22px; }
-  .r-col-a .r-hint { text-align: left; min-height: 2.6em; }
-  .r-col-a .r-fields { width: 100%; max-width: 440px; }
-  .r-col-b {
-    margin-top: 0; padding: 26px 24px 28px; border-left: 1px solid var(--gold-faint);
-    min-height: min(68vh, 640px); justify-content: center;
-  }
-  .r-col-b .r-preview { width: 100%; height: clamp(260px, 46vh, 460px); }
-  .r-col-b .r-preview.big { height: clamp(300px, 52vh, 520px); }
-}
+.r-preview { width: min(760px, 100%); height: clamp(170px, 34vh, 400px); margin-top: 16px; }
+.r-preview.big { height: clamp(240px, 48vh, 560px); }
+.r-pwho { font-size: 10.5px; }
+.r-plab { font-size: 10px; }
+.r-pslot.small .r-pwho { font-size: 8.5px; letter-spacing: 0.04em; }

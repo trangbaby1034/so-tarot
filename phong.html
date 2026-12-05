@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="style.css?v=53">
-  <link rel="stylesheet" href="phong.css?v=6">
+  <link rel="stylesheet" href="phong.css?v=7">
 </head>
 <body class="rp">
 
@@ -37,23 +37,18 @@
   <!-- Chủ phòng: chuẩn bị trải bài -->
   <section class="r-setup" id="setup">
     <div class="r-setup-in">
-      <div class="r-col r-col-a">
-        <p class="eyebrow">Bốc bài cùng khách</p>
-        <div class="r-decks" id="setupDecks"></div>
-        <div class="r-spreads" id="setupSpreads"></div>
-        <p class="r-hint" id="setupHint"></p>
-        <div class="r-opts" id="setupOpts"></div>
-        <div class="r-fields">
-          <label class="r-field"><span>Tên khách</span><input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="Tên gọi ngắn"></label>
-          <label class="r-field"><span>Câu hỏi · khách sẽ thấy</span><input id="guestQuestion" type="text" maxlength="160" autocomplete="off" placeholder="Không bắt buộc"></label>
-        </div>
+      <p class="eyebrow">Bốc bài cùng khách</p>
+      <div class="r-decks" id="setupDecks"></div>
+      <div class="r-spreads" id="setupSpreads"></div>
+      <p class="r-hint" id="setupHint"></p>
+      <div class="r-opts" id="setupOpts"></div>
+      <div class="r-fields">
+        <input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="Tên khách">
+        <input id="guestQuestion" type="text" maxlength="160" autocomplete="off" placeholder="Câu hỏi (khách sẽ thấy)">
       </div>
-      <div class="r-col r-col-b">
-        <p class="eyebrow r-who-title">Ai bốc lá nào</p>
-        <div class="r-preview" id="preview"></div>
-        <p class="r-split" id="splitLine"></p>
-        <button type="button" class="r-go" id="goBtn">Mở phòng</button>
-      </div>
+      <div class="r-preview" id="preview"></div>
+      <p class="r-split" id="splitLine"></p>
+      <button type="button" class="r-go" id="goBtn">Mở phòng</button>
     </div>
   </section>
 
@@ -104,6 +99,6 @@
   </footer>
 
   <script src="vendor/mqtt.min.js?v=5.17.0"></script>
-  <script src="phong.js?v=6"></script>
+  <script src="phong.js?v=7"></script>
 </body>
 </html>
