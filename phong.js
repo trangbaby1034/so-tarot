@@ -363,7 +363,9 @@
     };
   }
   const CID = 'st' + Date.now().toString(36) + rnd(1e9).toString(36);
-  const NET = { clients: [], status: 'idle', seen: new Map(), mids: [], midSet: new Set(), ver: 0, gotState: false, noroomT: null };
+  const NET = { clients: [], status: 'idle', seen: new Map(), mids: [], midSet: new Set(), ver: 0, gotState: false, noroomT: null, hostSeen: 0, joinAt: Date.now() };
+  // Khách: Sò có đang mở trang phòng không (trang của Sò bị ẩn/khoá màn hình thì không nhận được lá khách chọn)
+  const hostAway = () => ROLE === 'guest' && NET.gotState && Date.now() - NET.joinAt > 7000 && Date.now() - NET.hostSeen > 11000;
 
   const newMid = () => Date.now().toString(36) + rnd(1e9).toString(36);
   function seenMid(mid) {
@@ -409,7 +411,7 @@
         if (!e.data.topic.startsWith(NET.topic + '/')) return;
         const sub = e.data.topic.slice(NET.topic.length + 1);
         if (!subs.includes(sub)) return;
-        receive(cipher, e.data.s, m => onMsg(sub, m));
+        receive(cipher, e.data.s, m => onMsg(sub, m, false));
       };
       NET.clients = [fake];
       setTimeout(() => onConnect(fake), 50);
@@ -427,9 +429,9 @@
         onConnect(c);
         refreshNet();
       });
-      c.on('message', (topic, payload) => {
+      c.on('message', (topic, payload, packet) => {
         const sub = topic.slice(NET.topic.length + 1);
-        receive(cipher, payload.toString(), m => onMsg(sub, m));
+        receive(cipher, payload.toString(), m => onMsg(sub, m, !!(packet && packet.retain)));
       });
       ['close', 'offline', 'error'].forEach(ev => c.on(ev, () => refreshNet()));
       return c;
@@ -454,7 +456,8 @@
       $('netBtn').onclick = openShare;
     } else {
       const map = { connecting: 'Đang kết nối…', in: 'Đã vào phòng', lost: 'Đang nối lại…', noroom: 'Chưa thấy phòng', error: 'Lỗi kết nối' };
-      el.innerHTML = `<span class="r-pill${st === 'in' ? ' on' : ''}"><i></i>${map[st] || ''}</span>`;
+      const away = st === 'in' && hostAway();
+      el.innerHTML = `<span class="r-pill${st === 'in' && !away ? ' on' : ''}"><i></i>${away ? 'Chờ ' + READER + '…' : map[st] || ''}</span>`;
       if (st !== 'in' && !GS) showWait(st === 'noroom' ? 'Chưa thấy phòng' : 'Đang vào phòng…',
         st === 'noroom' ? `Có thể ${READER} chưa mở phòng. Trang sẽ tự vào khi phòng sẵn sàng.` :
         st === 'error' ? 'Mạng đang chặn kết nối. Thử tắt VPN hoặc đổi sang 4G / Wi‑Fi khác.' : '');
@@ -486,7 +489,7 @@
       }
     });
     // định kỳ: cập nhật trạng thái khách, gửi lại bàn bài (để khách mới vào luôn thấy bản mới nhất)
-    setInterval(() => { setNet(NET.status); renderCue(); }, 5000);
+    setInterval(() => { pub('s', { t: 'alive' }, false); setNet(NET.status); renderCue(); }, 4000);
   }
   function publishState() {
     if (!R) return;
@@ -520,7 +523,9 @@
     try { cipher = await makeCipher(id, keyStr); }
     catch (e) { showWait('Link phòng chưa đúng', `Nhờ ${READER} gửi lại link mới nhé.`); return; }
     const bye = await cipher.enc({ t: 'bye', cid: CID, mid: newMid() });
-    connectRoom(cipher, ['s'], (sub, m) => {
+    connectRoom(cipher, ['s'], (sub, m, retained) => {
+      if (!retained) { const was = hostAway(); NET.hostSeen = Date.now(); if (was) { setNet(NET.status); renderCue(); } }
+      if (m.t === 'alive') { guestRetry(); return; }
       if (m.t !== 'state' || !validState(m)) return;
       if (m.ver != null && m.ver < NET.ver) return;   // bản cũ đến trễ
       if (m.ver != null) NET.ver = m.ver;
@@ -533,6 +538,13 @@
       NET.noroomT = setTimeout(() => { if (!NET.gotState) setNet('noroom'); }, 7000);
     }, { sub: 'g', s: bye });
     setInterval(() => { if (anyConnected()) sendHost({ t: 'ping' }); }, 8000);
+    // Kiểm tra Sò còn trong phòng không; lá đang chờ thì gửi lại cho tới khi Sò nhận
+    let lastAway = false;
+    setInterval(() => {
+      const a = hostAway();
+      if (a !== lastAway) { lastAway = a; setNet(NET.status); renderCue(); }
+      guestRetry();
+    }, 1500);
     // Không nối được máy chủ nào sau 20 giây → báo mạng chặn
     setTimeout(() => { if (!anyConnected() && !NET.gotState) setNet('error'); }, 20000);
   }
@@ -552,6 +564,8 @@
     if (document.hidden || LOCAL || NET.ended) return;
     NET.clients.forEach(c => { if (!c.connected && c.reconnect) { try { c.reconnect(); } catch (e) {} } });
     if (ROLE === 'guest') sendHost({ t: 'hello' });
+    // Sò quay lại trang: báo ngay cho khách và gửi lại bàn bài mới nhất
+    else if (R && NET.cipher) { pub('s', { t: 'alive' }, false); publishState(); }
   });
 
   /* =========================================================
@@ -642,7 +656,7 @@
       if (m.t === 'bye') NET.seen.delete(m.cid); else NET.seen.set(m.cid, Date.now());
     }
     if (!R) return;
-    if (m.t === 'hello') { publishState(); setNet(NET.status); renderCue(); }
+    if (m.t === 'hello') { pub('s', { t: 'alive' }, false); publishState(); setNet(NET.status); renderCue(); }
     else if (m.t === 'ping') { setNet(NET.status); }
     else if (m.t === 'pick' || m.t === 'flip') {
       // chỉ nhận lá thuộc đúng lượt trải đang mở; tin của lượt cũ (đến trễ, bị phát lại) bỏ qua
@@ -1106,12 +1120,30 @@
     if (mineLeft(GS) <= 0) { flash(ROLE === 'guest' ? 'Bạn đã chọn đủ lá của mình rồi' : 'Phần của bạn đã đủ lá'); return; }
     if (ROLE === 'host') hostPick(k, 'h');
     else {
+      if (hostAway()) { flash(`${READER} đang tạm rời phòng, chờ chút rồi chạm lại nhé`); return; }
       if (!sendHost({ t: 'pick', k, seq: GS.seq })) { flash('Đang nối lại, chạm lại sau giây lát'); return; }
-      V.pending = k;
-      f.classList.add('pending');
-      setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove("pending"); flash("Chưa gửi được, chạm lại giúp mình nhé"); } }, 8000);
+      guestPending(k, f);
     }
   });
+  // Lá khách vừa chạm: giữ nổi lên tới khi Sò nhận; chưa nhận thì tự gửi lại
+  function guestPending(k, f) {
+    V.pending = k; V.pendingAt = Date.now(); V.pendingTries = 0; V.pendingSeq = GS.seq;
+    f.classList.add('pending');
+  }
+  function guestRetry() {
+    if (ROLE !== 'guest' || V.pending == null || !GS) return;
+    const k = V.pending;
+    const clear = msg => {
+      V.pending = null;
+      const f = $fan.querySelector(`.fan-card[data-k="${k}"]`); if (f) f.classList.remove('pending');
+      if (msg) flash(msg);
+    };
+    if (GS.phase !== 'draw' || GS.seq !== V.pendingSeq) { clear(); return; }
+    if (hostAway() || Date.now() - V.pendingAt < 2500) return;   // Sò vắng: giữ lá, gửi khi Sò quay lại
+    if (V.pendingTries >= 4) { clear('Chưa gửi được, chạm lại giúp mình nhé'); return; }
+    V.pendingTries++; V.pendingAt = Date.now();
+    sendHost({ t: 'pick', k, seq: V.pendingSeq });
+  }
   $table.addEventListener('click', e => {
     const el = e.target.closest('.r-card');
     if (!el || !GS) return;
@@ -1226,7 +1258,8 @@
     const allFlipped = st.slots.every(s => s.f);
     if (ROLE === 'guest') {
       const left = gNeed - gGot;
-      if (left > 0) setCue([gGot === 0 ? (left === 1 ? 'Nghĩ về câu hỏi, rồi chạm chọn một lá' : `Nghĩ về câu hỏi, rồi chạm chọn ${left} lá`) : `Đã chọn ${gGot} / ${gNeed}`,
+      if (left > 0 && hostAway()) setCue([`Chờ ${READER} quay lại phòng…`]);
+      else if (left > 0) setCue([gGot === 0 ? (left === 1 ? 'Nghĩ về câu hỏi, rồi chạm chọn một lá' : `Nghĩ về câu hỏi, rồi chạm chọn ${left} lá`) : `Đã chọn ${gGot} / ${gNeed}`,
         quickT ? 'Đang bốc…' : { act: 'quick', label: gGot ? 'Bốc nhanh phần còn lại' : 'Bốc nhanh' }]);
       else if (filled < n) setCue([`Bạn đã chọn xong · chờ ${READER} bốc phần còn lại`]);
       else if (allFlipped) setCue(['Trải bài đã mở']);
@@ -1286,10 +1319,12 @@
   function stopQuick() { clearInterval(quickT); quickT = null; renderCue(); }
   function quickDraw() {
     if (quickT || !GS || GS.phase !== 'draw' || mineLeft(GS) <= 0) return;
+    if (hostAway()) { flash(`${READER} đang tạm rời phòng, chờ chút nhé`); return; }
     const seq = GS.seq;
     const step = () => {
       if (!GS || GS.phase !== 'draw' || GS.seq !== seq || mineLeft(GS) <= 0) { stopQuick(); return; }
       if (V.pending != null) return;
+      if (hostAway()) { stopQuick(); return; }
       const free = [...$fan.querySelectorAll('.fan-card:not(.taken):not(.pending)')];
       if (!free.length) { stopQuick(); return; }
       const f = free[rnd(free.length)];
@@ -1297,9 +1332,7 @@
       if (ROLE === 'host') hostPick(k, 'h');
       else {
         if (!sendHost({ t: 'pick', k, seq })) { stopQuick(); flash('Đang nối lại, chạm lại sau giây lát'); return; }
-        V.pending = k;
-        f.classList.add('pending');
-        setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove('pending'); } }, 8000);
+        guestPending(k, f);
       }
     };
     quickT = setInterval(step, 420);
