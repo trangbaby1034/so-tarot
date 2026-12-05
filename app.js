@@ -2260,22 +2260,47 @@
      Trong code chỉ lưu dấu băm của mã, nên đọc code cũng không biết mã. */
   const OWNER_KEY = 'sotarot-owner-v1';
   const OWNER_HASH = '0ecaace424ba94f7c65e9a9559c84c601e9cf9c77e166a1b5a8767d9700e07f0';
+  async function tryOwnerCode(code) {
+    if (!code || !crypto.subtle) return false;
+    const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)));
+    if ([...d].map(x => x.toString(16).padStart(2, '0')).join('') !== OWNER_HASH) return false;
+    try { localStorage.setItem(OWNER_KEY, '1'); } catch (e) {}
+    return true;
+  }
+  function showOwner() {
+    let mine = false;
+    try { mine = localStorage.getItem(OWNER_KEY) === '1'; } catch (e) {}
+    $('roomItem').hidden = !mine;
+    return mine;
+  }
   async function checkOwner() {
     const h = decodeURIComponent((location.hash || '').slice(1));
     const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
     try {
-      if (h.startsWith('mo-') && crypto.subtle) {
-        const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(h)));
-        if ([...d].map(x => x.toString(16).padStart(2, '0')).join('') === OWNER_HASH) localStorage.setItem(OWNER_KEY, '1');
-        clearHash();
-      } else if (h === 'an-phong') { localStorage.removeItem(OWNER_KEY); clearHash(); }
+      if (h.startsWith('mo-')) { await tryOwnerCode(h); clearHash(); }
+      else if (h === 'an-phong') { localStorage.removeItem(OWNER_KEY); clearHash(); }
     } catch (e) {}
-    let mine = false;
-    try { mine = localStorage.getItem(OWNER_KEY) === '1'; } catch (e) {}
-    $('roomItem').hidden = !mine;
+    showOwner();
   }
   checkOwner();
   window.addEventListener('hashchange', checkOwner);
+  // Ứng dụng ngoài màn hình chính (iPhone/iPad) không có thanh địa chỉ:
+  // chạm nhanh 5 lần vào chữ Sò Tarot để dán link / mã mở khoá.
+  let ownerTaps = 0, ownerT = null;
+  $('brandBtn').addEventListener('click', () => {
+    ownerTaps++; clearTimeout(ownerT);
+    ownerT = setTimeout(() => { ownerTaps = 0; }, 1500);
+    if (ownerTaps < 5) return;
+    ownerTaps = 0;
+    setTimeout(async () => {
+      const v = prompt('Dán link hoặc mã mở khoá');
+      if (v == null) return;
+      const m = String(v).match(/mo-[\w-]+/);
+      const ok = m && await tryOwnerCode(m[0]).catch(() => false);
+      showOwner();
+      alert(ok ? 'Đã mở khoá máy này ✦' : 'Mã chưa đúng');
+    }, 50);
+  });
 
   /* ---------------- Khởi động ---------------- */
   renderJournalCount();
