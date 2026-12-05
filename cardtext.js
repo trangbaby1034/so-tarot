@@ -100,6 +100,8 @@ window.SoCardText = (function () {
     if (c.ctx && Object.keys(c.ctx).length) {
       sections.push({ id: 'ctx', label: 'Ngữ cảnh', html: Object.entries(c.ctx).map(([k, v]) => `<p class="ft-body"><b>${esc(k)}</b> — ${esc(v)}</p>`).join('') });
     }
+    if (c.advice) sections.push({ id: 'advice', label: 'Lời khuyên', html: `<p class="ft-body">${esc(c.advice)}</p>` });
+    if (c.origin) sections.push({ id: 'origin', label: 'Gốc tích', html: `<p class="ft-body">${esc(c.origin)}</p>` });
     return {
       sub: `${c.name_vi || ''} · ${GROUP_VI[c.group] || ''}`,
       tags: [c.tone].filter(t => t && !['Thời gian', 'Cung chiêm tinh'].includes(t)),

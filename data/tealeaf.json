@@ -576,7 +576,15 @@
     "khen thưởng",
     "thành quả"
    ],
-   "meaning": "Năng lực và sự đóng góp của bạn sắp được ghi nhận xứng đáng bằng lời khen, danh tiếng hoặc phần thưởng vật chất cụ thể."
+   "meaning": "Năng lực và sự đóng góp của bạn sắp được ghi nhận xứng đáng bằng lời khen, danh tiếng hoặc phần thưởng vật chất cụ thể.",
+   "tone": "Tích cực",
+   "interp": "Những nỗ lực thầm lặng của bạn cuối cùng đã lọt vào mắt xanh của người có thẩm quyền hoặc mang lại kết quả thực tế. Đây là lá bài của 'gieo nhân nào gặt quả nấy' theo hướng tốt đẹp: bạn không nhận được may mắn từ trên trời rơi xuống, mà nhận lại đúng phần thưởng tương xứng với năng lực, sự tận tâm và uy tín bạn đã xây dựng.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ bước vào giai đoạn đơm hoa kết trái. Nếu đang tìm hiểu, đối phương đánh giá cao sự chân thành và tử tế của bạn. Trong gia đình, có tin vui sum họp, quà tặng từ người thân, hoặc sự biết ơn, trân trọng lẫn nhau được thể hiện rõ ràng qua hành động chăm sóc thiết thực.",
+    "Công việc & Tài chính": "Được cấp trên ghi nhận, thăng chức, tăng lương, nhận thưởng dự án hoặc trúng thầu/ký kết hợp đồng béo bở. Với người kinh doanh, đây là dấu hiệu doanh thu tăng trưởng, khách hàng trung thành quay lại và giới thiệu thêm khách mới. Có thể nhận được quà biếu, hoa hồng hoặc khoản lợi nhuận vượt kỳ vọng."
+   },
+   "advice": "Hãy tự tin đón nhận lời khen và quyền lợi thuộc về mình, đừng từ chối vì khiêm tốn quá mức. Nếu đi cùng các lá tiền bạc (Coins, Goldfish, Treasure Chest), phần thưởng mang tính vật chất rất lớn. Nếu đứng cạnh lá cảnh báo, hãy kiểm tra kỹ chất lượng 'món quà' xem có điều kiện ràng buộc đi kèm hay không.",
+   "origin": "Trong truyền thống bã trà châu Âu, chiếc giỏ đan tượng trưng cho sự thu hoạch mùa màng, khả năng chứa đựng, tích lũy thành quả và những món quà được trao tặng. Chiếc giỏ càng đầy đặn thì phúc lộc càng sung túc; nó đại diện cho những giá trị hữu hình được đong đếm sau quá trình lao động bền bỉ."
   },
   {
    "id": "tealeaf-028",
@@ -589,7 +597,15 @@
     "âm mưu",
     "cảnh giác cao độ"
    ],
-   "meaning": "Lời cảnh báo rõ ràng về sự đố kỵ hoặc hành động phá hoại sau lưng. Đừng dễ dàng tin người và hãy bảo mật các kế hoạch quan trọng."
+   "meaning": "Lời cảnh báo rõ ràng về sự đố kỵ hoặc hành động phá hoại sau lưng. Đừng dễ dàng tin người và hãy bảo mật các kế hoạch quan trọng.",
+   "tone": "Thử thách",
+   "interp": "Có những yếu tố hoặc con người đang vận hành sau lưng bạn mà bạn chưa nhìn thấy rõ. Không nhất thiết là một kẻ thù truyền kiếp, đôi khi đó là đồng nghiệp cạnh tranh không lành mạnh, người hai mặt tỏ ra thân thiện trước mặt nhưng nói xấu sau lưng, hoặc một rủi ro tiềm ẩn chưa lộ diện vào ban ngày.",
+   "ctx": {
+    "Tình cảm": "Có sự thiếu minh bạch, giấu giếm hoặc tác động từ bên thứ ba (người ngoài gièm pha, chia rẽ). Tránh nghe lời đồn thổi chưa kiểm chứng về người yêu/bạn đời, đồng thời giữ kín chuyện riêng tư của hai người thay vì tâm sự với những người không đáng tin.",
+    "Công việc & Tài chính": "Cẩn trọng với việc chia sẻ ý tưởng, bí mật kinh doanh hoặc kế hoạch thăng tiến cho người khác. Đề phòng bị cướp công, chơi xấu, tung tin đồn làm giảm uy tín hoặc đối thủ cạnh tranh tung chiêu ngầm. Kiểm tra kỹ giấy tờ, hợp đồng và các giao dịch diễn ra vào giờ chót."
+   },
+   "advice": "Giữ thái độ 'ngoài ấm trong lạnh': quan sát nhiều hơn nói, bảo mật thông tin cá nhân và tài chính. Khi kết hợp với Fox (Cáo) hoặc Snake (Rắn), mức độ lừa dối rất cao. Nếu đi cùng Light/Torch/Sun, âm mưu ngầm sẽ sớm bị phơi bày ra ánh sáng.",
+   "origin": "Dơi là loài vật hoạt động về đêm, ẩn mình trong bóng tối và di chuyển không tiếng động. Trong Tasseography cổ, hình ảnh con dơi báo hiệu những điều khuất tất sau lưng, sự đố kỵ ngầm, tin đồn thất thiệt hoặc những kế hoạch phá hoại diễn ra khi bạn mất cảnh giác."
   },
   {
    "id": "tealeaf-029",
@@ -623,7 +639,15 @@
     "cát lành",
     "thuận lợi"
    ],
-   "meaning": "Một dấu hiệu may mắn đang đến gần. Mọi việc bạn đang theo đuổi có xu hướng diễn biến thuận lợi và mang lại kết quả tích cực."
+   "meaning": "Một dấu hiệu may mắn đang đến gần. Mọi việc bạn đang theo đuổi có xu hướng diễn biến thuận lợi và mang lại kết quả tích cực.",
+   "tone": "Trung tính",
+   "interp": "Vận may của bạn trong giai đoạn này không đến từ đường tắt hay sự may rủi, mà được rèn đúc từ mồ hôi, kỷ luật và sự lì lợm. Bạn có thể phải đối mặt với những việc lặt vặt, lặp đi lặp lại hoặc áp lực âm ỉ, nhưng chính lớp 'vỏ giáp' kiên nhẫn sẽ giúp bạn vượt qua và thu về thành quả chắc chắn.",
+   "ctx": {
+    "Tình cảm": "Tình cảm cần sự vun đắp kiên nhẫn và bao dung trước những va chạm nhỏ nhặt đời thường. Một mối quan hệ bền chặt không chỉ có sự lãng mạn mà còn là khả năng cùng nhau vượt qua giai đoạn khó khăn, tẻ nhạt.",
+    "Công việc & Tài chính": "Giai đoạn cày cuốc, xử lý khối lượng công việc lớn hoặc xây dựng nền móng từ đầu. Đừng nản lòng nếu tiến độ chậm; từng bước đi chắc chắn của bạn đang tạo ra lợi thế bền vững. Rất tốt cho việc học kỹ năng mới, tích lũy vốn và hoàn thiện quy trình."
+   },
+   "advice": "Tập trung vào kỷ luật cá nhân và hoàn thành từng việc nhỏ mỗi ngày. Đừng so sánh tốc độ của mình với người khác. Nếu đi cùng Ant (Kiến) hoặc Ox (Trâu), thành công đòi hỏi sự bền bỉ dài hạn nhưng kết quả cực kỳ vững chắc.",
+   "origin": "Bọ cánh cứng (đặc biệt là bọ hung Scarab trong văn hóa cổ) sở hữu lớp vỏ giáp cứng cáp, tượng trưng cho sức bền phi thường, khả năng sinh tồn, tái sinh và sự kiên trì đẩy từng khối nặng về đích từng chút một."
   },
   {
    "id": "tealeaf-031",
@@ -881,7 +905,15 @@
     "chấm dứt hợp tác",
     "rạn nứt"
    ],
-   "meaning": "Dấu hiệu của sự chia ly, kết thúc một mối quan hệ tình cảm hoặc chấm dứt hợp đồng hợp tác làm ăn."
+   "meaning": "Dấu hiệu của sự chia ly, kết thúc một mối quan hệ tình cảm hoặc chấm dứt hợp đồng hợp tác làm ăn.",
+   "tone": "Thử thách",
+   "interp": "Một sự rạn nứt, chấm dứt cam kết hoặc tách hướng đi là điều khó tránh khỏi. Sự chia ly này có thể gây hụt hẫng ban đầu, nhưng về bản chất là sự giải thoát khỏi một cấu trúc đã mục ruỗng hoặc không còn chung mục tiêu để mỗi bên tìm được con đường phù hợp hơn.",
+   "ctx": {
+    "Tình cảm": "Chia tay, ly thân, hủy hôn hoặc chấm dứt một mối quan hệ mập mờ kéo dài. Với các cặp đôi đang gặp khủng hoảng, lá bài này cho thấy hai người đang nhìn về hai hướng khác nhau; nếu không có nỗ lực hàn gắn triệt để từ cả hai phía, đường ai nấy đi là kết cục tự nhiên.",
+    "Công việc & Tài chính": "Chấm dứt hợp đồng, chia tay đối tác làm ăn, nghỉ việc, giải thể nhóm dự án hoặc khách hàng thân thiết ngừng hợp tác. Đây là lúc cần thanh lý dứt điểm các ràng buộc cũ để tránh dây dưa thiệt hại tài chính."
+   },
+   "advice": "Chấp nhận thực tế một cách văn minh và rõ ràng về mặt giấy tờ/tài chính khi chia tách. Đừng cố níu giữ một chiếc nhẫn đã gãy vì nó chỉ làm đau tay. Đi cùng Door (Cánh cửa) hoặc Sunrise (Bình minh) báo hiệu sau chia tay là một khởi đầu tốt đẹp hơn hẳn.",
+   "origin": "Chiếc nhẫn nguyên vẹn tượng trưng cho lời thề ước, sự gắn kết vĩnh cửu và cam kết hợp tác. Khi chiếc nhẫn bị gãy đôi, vòng tròn liên kết bị đứt đoạn, báo hiệu một giao kèo, mối quan hệ hoặc sự hợp tác không còn giữ được sự trọn vẹn ban đầu."
   },
   {
    "id": "tealeaf-044",
@@ -1204,7 +1236,15 @@
     "rủi ro cao",
     "tránh liều lĩnh"
    ],
-   "meaning": "Cảnh báo tình huống đang tiềm ẩn sự tấn công hoặc bẫy rập. Tuyệt đối không mạo hiểm hay đưa ra quyết định liều lĩnh lúc này."
+   "meaning": "Cảnh báo tình huống đang tiềm ẩn sự tấn công hoặc bẫy rập. Tuyệt đối không mạo hiểm hay đưa ra quyết định liều lĩnh lúc này.",
+   "tone": "Thử thách",
+   "interp": "Đây là tín hiệu đèn đỏ yêu cầu bạn dừng ngay các quyết định liều lĩnh. Xung quanh bạn đang có thế lực mạnh hơn, sắc bén hơn hoặc một tình huống đầy rủi ro chỉ chực chờ sơ hở của bạn để 'vồ' lấy. Sự chủ quan lúc này sẽ phải trả giá đắt.",
+   "ctx": {
+    "Tình cảm": "Cảnh báo về sự kiểm soát độc hại, ghen tuông thái quá, lời nói sát thương hoặc một người có ý đồ lợi dụng tình cảm/tiền bạc. Nếu đang định bước vào một mối quan hệ vội vã, hãy chậm lại để quan sát bản chất thật của đối phương.",
+    "Công việc & Tài chính": "Tuyệt đối tránh đầu tư mạo hiểm, vay nợ nóng, ký kết hợp đồng chưa đọc kỹ điều khoản phạt hoặc đối đầu trực diện với người đang nắm quyền lực. Đề phòng bị chèn ép, tước đoạt quyền lợi hoặc vướng vào tranh chấp pháp lý."
+   },
+   "advice": "Thu mình vào thế phòng thủ an toàn, giữ chặt tài sản và bí mật của bạn. Trì hoãn các bước đi lớn cho đến khi qua giai đoạn này. Kết hợp với Cat (Mèo) hoặc Tiger (Hổ) càng nhấn mạnh sự cảnh giác trước những người sắc sảo nhưng thiếu thiện chí.",
+   "origin": "Móng vuốt sắc nhọn của mãnh thú hoặc chim săn mồi đại diện cho sự tấn công bất ngờ, sự chiếm đoạt, cạm bẫy nguy hiểm và những tổn thương sắc lẹm nếu bạn bước sai một bước."
   },
   {
    "id": "tealeaf-060",
@@ -1301,7 +1341,15 @@
     "rạn nứt",
     "thất vọng"
    ],
-   "meaning": "Bạn đang cảm thấy chán nản, không thỏa mãn với một khía cạnh nào đó trong cuộc sống hoặc mối quan hệ hiện tại."
+   "meaning": "Bạn đang cảm thấy chán nản, không thỏa mãn với một khía cạnh nào đó trong cuộc sống hoặc mối quan hệ hiện tại.",
+   "tone": "Thử thách",
+   "interp": "Bạn đang rơi vào trạng thái chán nản, thất vọng hoặc cảm thấy cuộc sống hiện tại không như kỳ vọng. Nguồn năng lượng tinh thần của bạn đang bị 'rò rỉ' bởi những chuyện nhỏ nhặt tích tụ lâu ngày, khiến bạn nhìn đâu cũng thấy khiếm khuyết.",
+   "ctx": {
+    "Tình cảm": "Cảm giác nhạt nhẽo, hụt hẫng vì đối phương không tinh tế như bạn mong muốn, hoặc những vết nứt nhỏ trong giao tiếp chưa được hàn gắn. Nếu bỏ mặc, vết nứt sẽ lớn dần; nếu chủ động chia sẻ, mối quan hệ vẫn có thể cứu vãn.",
+    "Công việc & Tài chính": "Chán việc, cảm thấy công sức bỏ ra không được đền đáp tương xứng, môi trường làm việc tù túng hoặc dự án đạt kết quả nửa vời khiến bạn không vui. Tuy nhiên, đây chưa phải thảm họa mà là tín hiệu cho thấy bạn cần điều chỉnh lại kỳ vọng hoặc cách làm."
+   },
+   "advice": "Dừng lại để xác định xem điều gì đang làm rò rỉ niềm vui của bạn. Học cách biết ơn những gì đang có thay vì chỉ nhìn vào vết nứt, đồng thời sửa chữa ngay các vấn đề nhỏ trước khi chúng vỡ vụn.",
+   "origin": "Chiếc cốc (Chalice/Cup) là vật chứa đựng cảm xúc, niềm vui và nguồn nuôi dưỡng tinh thần. Một vết nứt khiến nước bên trong rò rỉ dần: tuy cốc chưa vỡ tan tành nhưng không còn giữ được sự trọn vẹn, gây cảm giác hụt hẫng, thiếu thốn âm ỉ."
   },
   {
    "id": "tealeaf-065",
@@ -1314,7 +1362,15 @@
     "dự án mới",
     "tin vui con cái"
    ],
-   "meaning": "Báo hiệu sự thai nghén và ra đời của một ý tưởng kinh doanh mới, một dự án tâm huyết hoặc tin vui về đường con cái."
+   "meaning": "Báo hiệu sự thai nghén và ra đời của một ý tưởng kinh doanh mới, một dự án tâm huyết hoặc tin vui về đường con cái.",
+   "tone": "Tích cực",
+   "interp": "Một điều hoàn toàn mới mẻ đang được thai nghén hoặc vừa chính thức chào đời trong cuộc sống của bạn. Nó có thể là một sinh linh bé bỏng, nhưng trong trải bài công việc và cuộc sống, nó đại diện cho một ý tưởng kinh doanh, một dự án khởi nghiệp, một tài năng mới hoặc một chương đời tươi mới.",
+   "ctx": {
+    "Tình cảm": "Tin vui về việc mang thai, sinh con, đón thành viên mới trong gia đình. Với người độc thân hoặc đang yêu, đây là sự nảy mầm của một tình cảm thuần khiết, ngây thơ và đầy hy vọng.",
+    "Công việc & Tài chính": "Khởi động dự án mới, ra mắt sản phẩm/dịch vụ, thành lập công ty/cửa hàng mới hoặc nhận một vai trò hoàn toàn mới. Vì còn ở giai đoạn 'nằm nôi', dự án này cần sự chăm chút tỉ mỉ, kiên nhẫn nuôi dưỡng thay vì ép chín sớm."
+   },
+   "advice": "Hãy bao bọc và nuôi dưỡng 'đứa con tinh thần' của bạn bằng sự tận tâm, tránh phô trương quá sớm khi nền móng còn non yếu. Đi cùng Stork (Con cò) gần như chắc chắn báo tin hỷ về con cái hoặc dự án lớn thành hình.",
+   "origin": "Cái nôi tượng trưng cho sự sống mới, mầm non non nớt cần được che chở, nuôi dưỡng và bảo vệ trong những ngày đầu tiên bước ra thế giới."
   },
   {
    "id": "tealeaf-066",
@@ -1476,7 +1532,15 @@
     "trung thành",
     "quý nhân bảo vệ"
    ],
-   "meaning": "Bạn có một người bạn hoặc đồng minh trung thành, có tiếng nói sẵn sàng đứng ra bảo vệ và hỗ trợ bạn."
+   "meaning": "Bạn có một người bạn hoặc đồng minh trung thành, có tiếng nói sẵn sàng đứng ra bảo vệ và hỗ trợ bạn.",
+   "tone": "Tích cực",
+   "interp": "Bạn không đơn độc. Trong cuộc sống của bạn có ít nhất một người bạn, đồng nghiệp hoặc quý nhân thực sự chân thành, đáng tin cậy và sẵn sàng đứng ra bảo vệ, hỗ trợ bạn khi cần. Lá bài này cũng nhắc bạn giữ vững sự chính trực và lòng trung tín của chính mình.",
+   "ctx": {
+    "Tình cảm": "Một mối quan hệ dựa trên nền tảng tình bạn vững chắc, sự thủy chung, tin tưởng và đồng hành lâu dài. Đối phương là người đáng tin cậy, luôn đứng về phía bạn.",
+    "Công việc & Tài chính": "Có cộng sự đắc lực, đồng nghiệp tốt bụng sẵn sàng gánh vác hoặc cấp dưới trung thành. Khi gặp khó khăn, bạn sẽ nhận được sự hỗ trợ nhiệt tình từ mạng lưới quan hệ thân thiết."
+   },
+   "advice": "Hãy trân trọng và đáp lại tấm lòng của những người bạn chân chính xung quanh. Lưu ý phân biệt lá Dog tổng quát này với 3 biến thể bên dưới (Barking, Close Up, Far Away) để đọc sắc thái chi tiết hơn.",
+   "origin": "Từ ngàn đời nay, loài chó là biểu tượng kinh điển của lòng trung thành tuyệt đối, sự bảo vệ vô điều kiện, tình bạn chân chính và trực giác nhạy bén trước nguy hiểm."
   },
   {
    "id": "tealeaf-074",
@@ -1509,7 +1573,15 @@
     "Lời khuyên từ bạn bè",
     "cảnh báo kịp thời"
    ],
-   "meaning": "Một người bạn tốt sẽ đưa ra lời khuyên chân thành hoặc cảnh báo giúp bạn tránh được rắc rối. Hãy lắng nghe họ."
+   "meaning": "Một người bạn tốt sẽ đưa ra lời khuyên chân thành hoặc cảnh báo giúp bạn tránh được rắc rối. Hãy lắng nghe họ.",
+   "tone": "Thử thách",
+   "interp": "Một người bạn tốt, người thân hoặc người có kinh nghiệm sẽ đưa ra cho bạn lời khuyên, lời cảnh tỉnh hoặc thông tin quan trọng. Đôi khi lời nói ấy nghe hơi thẳng thắn, ồn ào hoặc khó lọt tai lúc đầu, nhưng xuất phát từ thiện ý muốn bảo vệ bạn.",
+   "ctx": {
+    "Tình cảm": "Bạn bè hoặc người thân góp ý về chuyện tình cảm hoặc người bạn đang quen. Đừng vội tự ái hay bảo thủ; góc nhìn khách quan từ người ngoài cuộc đang giúp bạn nhìn rõ vấn đề.",
+    "Công việc & Tài chính": "Hãy lắng nghe góp ý từ đồng nghiệp kỳ cựu, cố vấn hoặc đối tác tin cậy trước khi ra quyết định. Có thể có người báo tin cho bạn về một thay đổi hoặc rủi ro trong công việc."
+   },
+   "advice": "Mở lòng lắng nghe lời khuyên của những người thực sự quan tâm đến bạn. Nếu đứng cạnh các lá cảnh báo (Bat, Claw, Fox), lời khuyên đó đang cứu bạn khỏi một bàn thua trông thấy.",
+   "origin": "Tiếng chó sủa vang trong đêm là tín hiệu báo động của người gác cổng trung thành: không phải để cắn bạn, mà để đánh thức bạn dậy trước một sự việc đang diễn ra."
   },
   {
    "id": "tealeaf-076",
@@ -1522,7 +1594,15 @@
     "tri kỷ",
     "niềm vui gần gũi"
    ],
-   "meaning": "Bạn sẽ có khoảng thời gian ấm áp, tin cậy và đầy niềm vui bên cạnh một người bạn rất thân thiết."
+   "meaning": "Bạn sẽ có khoảng thời gian ấm áp, tin cậy và đầy niềm vui bên cạnh một người bạn rất thân thiết.",
+   "tone": "Tích cực",
+   "interp": "Niềm vui, sự an ủi và năng lượng tích cực đang ở ngay bên cạnh bạn thông qua những cuộc gặp gỡ, trò chuyện hoặc hợp tác với bạn thân/người thân cận. Bạn không cần tìm kiếm sự giúp đỡ ở đâu xa, quý nhân đang ở ngay trong vòng tròn thân thiết nhất.",
+   "ctx": {
+    "Tình cảm": "Những khoảnh khắc ấm áp, vui vẻ, thoải mái khi ở bên người yêu hoặc tri kỷ. Tình cảm phát triển tự nhiên từ sự thấu hiểu và gắn bó hằng ngày.",
+    "Công việc & Tài chính": "Làm việc ăn ý với đồng nghiệp ngồi cạnh hoặc cộng sự thân thiết; không khí nơi làm việc vui vẻ, cởi mở. Có thể nhận được lời mời hợp tác hoặc cơ hội tốt qua lời giới thiệu của bạn thân."
+   },
+   "advice": "Dành thời gian gặp mặt, trò chuyện và chia sẻ niềm vui với bạn bè thân thiết. Sự kết nối trực tiếp lúc này sẽ tiếp thêm rất nhiều năng lượng chữa lành cho bạn.",
+   "origin": "Hình ảnh chú chó quấn quýt ngay bên chân chủ nhân biểu thị sự hiện diện trực tiếp, hơi ấm của tình thân, những buổi gặp gỡ vui vẻ và sự đồng hành sát cánh ngay trong hiện tại."
   },
   {
    "id": "tealeaf-077",
@@ -1535,7 +1615,15 @@
     "nhớ nhung",
     "kết nối lại"
    ],
-   "meaning": "Một người bạn ở phương xa hoặc lâu ngày chưa gặp đang nhớ tới bạn và có thể sắp liên lạc lại."
+   "meaning": "Một người bạn ở phương xa hoặc lâu ngày chưa gặp đang nhớ tới bạn và có thể sắp liên lạc lại.",
+   "tone": "Trung tính",
+   "interp": "Có một người bạn cũ, người thân hoặc mối quan hệ ở xa (khác thành phố, khác quốc gia hoặc lâu ngày chưa liên lạc) đang nhớ đến bạn, quan tâm đến tình hình của bạn hoặc sắp gửi tin tức/ghé thăm bạn.",
+   "ctx": {
+    "Tình cảm": "Nỗi nhớ trong tình yêu xa, hoặc người cũ/người bạn tâm giao ở xa đang hướng suy nghĩ về bạn. Một cuộc gọi, tin nhắn bất ngờ từ phương xa có thể làm ấm lòng bạn.",
+    "Công việc & Tài chính": "Cơ hội, tin tức hoặc sự hỗ trợ đến từ đối tác, khách hàng hoặc đồng nghiệp cũ ở phương xa. Mở rộng kết nối trực tuyến hoặc liên hệ lại với mạng lưới quan hệ cũ sẽ mang lại tín hiệu tốt."
+   },
+   "advice": "Nếu bạn cũng đang nhớ đến ai đó lâu ngày chưa hỏi thăm, hãy chủ động nhắn tin kết nối lại. Đi cùng Letter (Lá thư) hoặc Bird (Chim) báo hiệu tin tức từ xa sắp đến rất nhanh.",
+   "origin": "Bóng dáng chú chó ở phía xa đường chân trời gợi lên sợi dây liên kết vượt qua khoảng cách địa lý và thời gian: lòng trung thành và sự nhớ nhung không hề phai nhạt dù xa mặt."
   },
   {
    "id": "tealeaf-078",
@@ -1796,7 +1884,15 @@
     "chỉ điểm",
     "lưu ý rắc rối"
    ],
-   "meaning": "Hãy chú ý quan sát kỹ lưỡng vì có một vấn đề đang hiện hữu hoặc sắp phát sinh cần bạn xử lý ngay trước khi quá muộn."
+   "meaning": "Hãy chú ý quan sát kỹ lưỡng vì có một vấn đề đang hiện hữu hoặc sắp phát sinh cần bạn xử lý ngay trước khi quá muộn.",
+   "tone": "Trung tính",
+   "interp": "Lá bài này đóng vai trò như một dấu chấm than lớn trong trải bài: có một chi tiết, một con người hoặc một vấn đề then chốt mà bạn đang bỏ sót hoặc cần dồn toàn bộ sự chú ý vào ngay lúc này. Nó cũng nhắc bạn về trách nhiệm cá nhân (tự chỉ vào mình thay vì đổ lỗi).",
+   "ctx": {
+    "Tình cảm": "Cần thẳng thắn chỉ ra vấn đề cốt lõi đang tồn tại giữa hai người thay vì né tránh. Đồng thời, tránh thái độ 'chỉ tay năm ngón', phán xét hay đổ lỗi cho đối phương.",
+    "Công việc & Tài chính": "Tập trung vào một mục tiêu trọng tâm thay vì ôm đồm dàn trải. Kiểm tra kỹ một điều khoản quan trọng trong hợp đồng/số liệu, hoặc chú ý đến chỉ thị trực tiếp từ cấp trên."
+   },
+   "advice": "Hãy nhìn xem lá bài nào nằm ngay cạnh lá Finger trong trải bài — ngón tay đang chỉ thẳng vào thông điệp của lá đó để nói rằng: 'Chính là điều này, đừng bỏ qua!'",
+   "origin": "Ngón tay trỏ vươn ra là biểu tượng trực quan nhất của sự định hướng, cảnh báo, chỉ điểm chân tướng sự việc và yêu cầu sự tập trung tuyệt đối vào một mục tiêu duy nhất."
   },
   {
    "id": "tealeaf-091",
@@ -1913,7 +2009,15 @@
     "uể oải",
     "chú ý sức khỏe tinh thần"
    ],
-   "meaning": "Cảnh báo sự suy giảm năng lượng, mệt mỏi thể chất hoặc tâm trạng u uất. Hãy nghỉ ngơi và chăm sóc bản thân kịp thời."
+   "meaning": "Cảnh báo sự suy giảm năng lượng, mệt mỏi thể chất hoặc tâm trạng u uất. Hãy nghỉ ngơi và chăm sóc bản thân kịp thời.",
+   "tone": "Thử thách",
+   "interp": "Bạn đang bị bủa vây bởi những rắc rối nhỏ nhặt nhưng liên tục, hoặc thể chất và tinh thần đang rơi vào trạng thái uể oải, cạn pin, dễ cáu gắt và bi quan. Những chuyện không đâu cứ lặp đi lặp lại làm tiêu hao sự tập trung của bạn.",
+   "ctx": {
+    "Tình cảm": "Cãi vã vì những chuyện không đáng, cảm giác bực bội, thiếu kiên nhẫn với người thân. Tránh để những bực dọc bên ngoài trút lên người bên cạnh.",
+    "Công việc & Tài chính": "Bị làm phiền bởi những lỗi vặt, thủ tục rườm rà, đồng nghiệp hay soi mói hoặc khách hàng khó tính. Hiệu suất công việc giảm sút do mệt mỏi tinh thần."
+   },
+   "advice": "Chú ý chăm sóc sức khỏe thể chất, giấc ngủ và thanh lọc không gian sống/làm việc. Đừng để 'con ruồi' bé nhỏ làm hỏng cả một bữa tiệc lớn; xử lý dứt điểm từng việc vặt và nghỉ ngơi để phục hồi năng lượng.",
+   "origin": "Con ruồi trong Tasseography cổ đại là biểu tượng của sự quấy rầy dai dẳng, những phiền toái vụn vặt bám riết không buông, sự suy giảm sinh khí và cảm giác bứt rứt, mệt mỏi."
   },
   {
    "id": "tealeaf-097",
@@ -1989,7 +2093,15 @@
     "đổ lỗi",
     "rắc rối nóng bỏng"
    ],
-   "meaning": "Cẩn thận vướng vào những lời đồn thổi, trách móc hoặc tình huống 'tránh vỏ dưa gặp vỏ dừa' đầy căng thẳng."
+   "meaning": "Cẩn thận vướng vào những lời đồn thổi, trách móc hoặc tình huống 'tránh vỏ dưa gặp vỏ dừa' đầy căng thẳng.",
+   "tone": "Thử thách",
+   "interp": "Bạn đang hoặc sắp đứng giữa tâm điểm của sự căng thẳng, tranh cãi, hiểu lầm hoặc những lời quy chụp, buộc tội thiếu công bằng. Mọi hành động lúc này đều dễ bị đẩy lên cao trào nếu bạn phản ứng nóng nảy.",
+   "ctx": {
+    "Tình cảm": "Xung đột nảy lửa, nghi ngờ, ghen tuông hoặc người ngoài thêu dệt chuyện khiến hai người hiểu lầm nhau. Tránh tranh cãi lúc cả hai đang nóng giận vì lời nói dễ gây tổn thương sâu sắc.",
+    "Công việc & Tài chính": "Dễ vướng vào thị phi công sở, bị đổ trách nhiệm khi xảy ra sai sót tập thể, hoặc chịu áp lực kiểm tra, chất vấn gay gắt từ cấp trên/khách hàng. Cần lưu giữ đầy đủ bằng chứng, email xác nhận công việc để tự bảo vệ."
+   },
+   "advice": "Giữ cái đầu lạnh giữa chảo lửa! Đừng vội nhảy từ rắc rối này sang quyết định bốc đồng khác (kẻo rơi từ chảo rán xuống thẳng đống lửa). Bình tĩnh thu thập chứng cứ và giải thích rõ ràng khi cơn nóng giận đã hạ nhiệt.",
+   "origin": "Gợi nhớ đến thành ngữ tiếng Anh kinh điển 'Out of the frying pan into the fire' (Tránh vỏ dưa gặp vỏ dừa). Chiếc chảo đặt trên bếp lửa nóng bỏng tượng trưng cho tình thế 'nước sôi lửa bỏng', sự soi xét gay gắt và nguy cơ bị đem ra 'chiên xào' bởi dư luận."
   },
   {
    "id": "tealeaf-101",
@@ -2002,7 +2114,15 @@
     "nút thắt",
     "rồi sẽ thông"
    ],
-   "meaning": "Mọi việc hiện tại có vẻ bị dồn nén và chậm chạp, nhưng giống như dòng chảy qua phễu, nút thắt sẽ sớm thông suốt và tốt dần lên."
+   "meaning": "Mọi việc hiện tại có vẻ bị dồn nén và chậm chạp, nhưng giống như dòng chảy qua phễu, nút thắt sẽ sớm thông suốt và tốt dần lên.",
+   "tone": "Trung tính",
+   "interp": "Bạn đang cảm thấy bị bóp nghẹt, ức chế hoặc mọi thứ dồn dập đổ về cùng lúc nhưng đầu ra lại quá hẹp khiến tiến độ chậm chạp. Tuy nhiên, đây không phải sự trừng phạt vô nghĩa: áp lực này đang ép bạn loại bỏ những thứ rườm rà và đúc kết một bài học xương máu cho tương lai.",
+   "ctx": {
+    "Tình cảm": "Cảm giác bí bách, khó giãi bày trong mối quan hệ. Giai đoạn thử thách này giúp bạn nhận ra điều gì thực sự cốt lõi mình cần ở một người bạn đời.",
+    "Công việc & Tài chính": "Quá tải đầu việc, quy trình bị thắt nút cổ chai, dòng tiền hoặc kế hoạch bị dồn ứ. Thay vì than phiền, hãy rà soát lại lỗ hổng trong cách quản lý để tối ưu hóa và chắt lọc phương án hiệu quả nhất."
+   },
+   "advice": "Chấp nhận đi chậm qua nút thắt cổ chai và ghi chép lại bài học kinh nghiệm. Khi mọi thứ đi qua được ống phễu hẹp, dòng chảy phía sau sẽ trở nên tinh gọn, chuẩn xác và mạnh mẽ hơn nhiều.",
+   "origin": "Chiếc phễu có miệng rộng ở trên nhưng thu hẹp dần xuống một ống nhỏ duy nhất. Nó tượng trưng cho sự dồn nén áp lực, nút thắt cổ chai buộc mọi thứ phải đi qua một khe hẹp để chắt lọc ra tinh chất thuần khiết nhất."
   },
   {
    "id": "tealeaf-102",
@@ -2037,7 +2157,15 @@
     "phát triển tâm hồn",
     "sung túc"
    ],
-   "meaning": "Dấu hiệu của sự thịnh vượng toàn diện: cả tài chính vật chất lẫn đời sống tinh thần của bạn đều đang khởi sắc mạnh mẽ."
+   "meaning": "Dấu hiệu của sự thịnh vượng toàn diện: cả tài chính vật chất lẫn đời sống tinh thần của bạn đều đang khởi sắc mạnh mẽ.",
+   "tone": "Tích cực",
+   "interp": "Một lá bài cực kỳ tốt lành báo hiệu sự nở rộ và dồi dào. Bạn đang bước vào chu kỳ thu hút tài lộc, cơ hội gia tăng thu nhập hoặc đạt được bước nhảy vọt về nhận thức, trực giác và sự bình an nội tâm.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ tràn đầy sự ấm áp, hào phóng và đồng điệu cả về đời sống vật chất lẫn chiều sâu tâm hồn. Hai người cùng nâng đỡ nhau phát triển.",
+    "Công việc & Tài chính": "Tài lộc hanh thông, tăng doanh thu, thưởng lớn, đầu tư sinh lời hoặc gặp cơ hội kiếm tiền thuận lợi. Nếu bạn làm trong lĩnh vực sáng tạo, tư vấn, giáo dục hay nghệ thuật, nguồn cảm hứng sẽ tuôn trào dồi dào."
+   },
+   "advice": "Hãy mở rộng tâm thế đón nhận sự thịnh vượng và đừng quên chia sẻ lộc lành hoặc tri thức với người khác để dòng chảy may mắn tiếp tục luân chuyển.",
+   "origin": "Trong cả văn hóa phương Đông lẫn truyền thống Tasseography phương Tây, cá vàng là biểu tượng tối thượng của vàng bạc sinh sôi ('Kim ngư mãn đường'), sự sung túc, may mắn bất ngờ và trí tuệ tinh thần thông tuệ."
   },
   {
    "id": "tealeaf-104",
@@ -2114,7 +2242,15 @@
     "thư giãn",
     "tái tạo năng lượng"
    ],
-   "meaning": "Bạn cần cho bản thân một kỳ nghỉ thực sự — đi du lịch hoặc đơn giản là thả lỏng tâm trí để nạp lại năng lượng."
+   "meaning": "Bạn cần cho bản thân một kỳ nghỉ thực sự — đi du lịch hoặc đơn giản là thả lỏng tâm trí để nạp lại năng lượng.",
+   "tone": "Tích cực",
+   "interp": "Đã đến lúc bạn được phép – và thực sự cần – cho bản thân một khoảng lặng để nghỉ ngơi, nạp lại năng lượng. Đó có thể là một chuyến du lịch thực sự, một kỳ nghỉ phép, hoặc đơn giản là sự 'nghỉ ngơi trong tâm trí': ngừng lo âu, ngừng ép bản thân phải gồng gánh mọi thứ.",
+   "ctx": {
+    "Tình cảm": "Những khoảnh khắc thư thái, bình yên bên người thương, không áp lực, không toan tính. Rất tốt cho các chuyến đi nghỉ dưỡng hâm nóng tình cảm.",
+    "Công việc & Tài chính": "Giai đoạn công việc tạm lắng xuống hoặc bạn sắp có kỳ nghỉ phép xứng đáng. Đừng cố ép mình tăng tốc khi cơ thể đang đòi hỏi sự phục hồi; một tâm trí thư giãn sẽ nảy ra những giải pháp sáng suốt hơn."
+   },
+   "advice": "Hãy gác lại danh sách việc cần làm trong một vài ngày và tận hưởng sự thư giãn mà không cảm thấy tội lỗi. Đi cùng Ship/Plane/Train báo hiệu một chuyến du lịch xa sắp diễn ra.",
+   "origin": "Chiếc võng đung đưa giữa hai tán cây dưới bóng râm mát là hình ảnh kinh điển của sự buông bỏ gánh nặng, tạm gác âu lo và đắm mình trong sự thư thái bình yên."
   },
   {
    "id": "tealeaf-108",
@@ -2463,7 +2599,15 @@
     "trải nghiệm mới",
     "mạnh dạn tiến bước"
    ],
-   "meaning": "Đã đến lúc nhấc chân bước ra khỏi vùng an toàn để dấn thân vào một trải nghiệm hoặc lĩnh vực mới mẻ."
+   "meaning": "Đã đến lúc nhấc chân bước ra khỏi vùng an toàn để dấn thân vào một trải nghiệm hoặc lĩnh vực mới mẻ.",
+   "tone": "Trung tính",
+   "interp": "Bạn đang chuẩn bị hoặc vừa đặt những bước chân đầu tiên vào một trải nghiệm, môi trường hoặc hành trình hoàn toàn mới mẻ. Mọi thứ sẽ không còn đứng yên tại chỗ; chuyển động thực tế và sự dấn thân trải nghiệm là từ khóa chính của giai đoạn này.",
+   "ctx": {
+    "Tình cảm": "Bước sang giai đoạn mới trong tình cảm (từ bạn bè lên người yêu, dọn về sống chung, hoặc mở lòng hẹn hò trở lại sau thời gian dài khép kín).",
+    "Công việc & Tài chính": "Bắt đầu công việc mới, chuyển sang bộ phận mới, đảm nhận mảng nghiệp vụ chưa từng làm hoặc đi công tác. Dù ban đầu có chút bỡ ngỡ, từng bước đi thực tế sẽ giúp bạn nhanh chóng làm chủ tình hình."
+   },
+   "advice": "Đừng chỉ ngồi suy tính trong đầu — hãy đứng dậy và bước đi! Trải nghiệm thực tế sẽ cho bạn câu trả lời rõ ràng nhất. Chú ý các lá xung quanh để biết bước đi này dẫn tới cơ hội hay cần thận trọng.",
+   "origin": "Đôi chân là phương tiện giúp con người đứng vững trên mặt đất và thực hiện bước đi đầu tiên tiến về phía trước, rời khỏi vùng an toàn quen thuộc để khám phá vùng đất mới."
   },
   {
    "id": "tealeaf-125",
@@ -2476,7 +2620,15 @@
     "bốc đồng",
     "cẩn trọng lời nói"
    ],
-   "meaning": "Cảnh báo một cơn bùng nổ cảm xúc hoặc tranh cãi nảy lửa. Hãy hít thở sâu và giữ bình tĩnh kẻo nói ra điều gây hối tiếc."
+   "meaning": "Cảnh báo một cơn bùng nổ cảm xúc hoặc tranh cãi nảy lửa. Hãy hít thở sâu và giữ bình tĩnh kẻo nói ra điều gây hối tiếc.",
+   "tone": "Thử thách",
+   "interp": "Một cơn bùng nổ cảm xúc, sự giận dữ dồn nén hoặc một sự kiện bất ngờ mang tính chấn động đang chực chờ xảy ra. Lá bài cảnh báo trực diện rằng nếu bạn để cơn nóng giận chi phối lời nói và hành động lúc này, hậu quả gây ra sẽ rất khó vãn hồi.",
+   "ctx": {
+    "Tình cảm": "Một câu nói trong lúc nóng giận có thể làm tổn thương sâu sắc và phá vỡ niềm tin xây dựng bao lâu. Hãy tạm tách nhau ra vài giờ để hạ hỏa trước khi nói chuyện tiếp.",
+    "Công việc & Tài chính": "Tránh tranh cãi nảy lửa với sếp, đồng nghiệp hay khách hàng; tuyệt đối không viết đơn nghỉ việc, gửi email gay gắt hay đưa ra quyết định tài chính trong lúc đang bực tức. Cũng có thể có tin tức hoặc biến động đột ngột trong công ty."
+   },
+   "advice": "Áp dụng quy tắc 'hít thở sâu 10 giây' trước mọi phản ứng. Tia chớp qua rất nhanh nếu bạn không tự biến mình thành cột thu lôi hút lấy rắc rối.",
+   "origin": "Tia chớp xé toạc bầu trời chỉ trong tích tắc với nguồn điện năng hủy diệt cực lớn: nó đến bất ngờ, bùng nổ dữ dội và có thể thiêu rụi mọi thứ xung quanh chỉ sau một giây mất kiểm soát."
   },
   {
    "id": "tealeaf-126",
@@ -2489,7 +2641,15 @@
     "bình an",
     "cao thượng"
    ],
-   "meaning": "Biểu tượng của tình cảm chân thành, thanh cao, không vụ lợi và sự bình yên sâu lắng trong tâm hồn."
+   "meaning": "Biểu tượng của tình cảm chân thành, thanh cao, không vụ lợi và sự bình yên sâu lắng trong tâm hồn.",
+   "tone": "Tích cực",
+   "interp": "Lá bài mang tần số năng lượng rất cao và dịu dàng: sự xuất hiện của tình yêu thuần khiết, lòng trắc ẩn, sự tha thứ và kết nối tâm hồn sâu sắc. Nó vượt lên trên những tính toán vật chất hay dục vọng tầm thường để hướng tới sự bình yên và nâng đỡ tinh thần.",
+   "ctx": {
+    "Tình cảm": "Một mối tình đẹp, chân thành, trong sáng và tôn trọng lẫn nhau; hoặc tình cảm gia đình, tình bạn tri kỷ gắn kết bền chặt ở tầng sâu tâm hồn. Nếu từng có mâu thuẫn, đây là lúc sự bao dung và tha thứ chữa lành tất cả.",
+    "Công việc & Tài chính": "Môi trường làm việc hài hòa, đạo đức nghề nghiệp được đặt lên hàng đầu. Rất thuận lợi cho các công việc liên quan đến chữa lành, giáo dục, nghệ thuật, từ thiện hoặc tư vấn hỗ trợ con người."
+   },
+   "advice": "Hãy hành xử bằng sự tử tế, chân thành và giữ tâm thế bình an. Khi bạn sống đúng với giá trị cao đẹp bên trong, những người cùng tần số sẽ tự nhiên tìm đến.",
+   "origin": "Hoa Bách Hợp trắng (Madonna Lily) là biểu tượng cổ điển của sự thanh khiết, lòng vị tha, sự bình an nội tâm, trí tuệ trưởng thành và tình cảm không vụ lợi."
   },
   {
    "id": "tealeaf-127",
@@ -2639,7 +2799,15 @@
     "vượt dốc",
     "bền bỉ"
    ],
-   "meaning": "Dù con đường có phần quanh co và thử thách, bạn vẫn đang tiến thẳng tới đỉnh cao thành công."
+   "meaning": "Dù con đường có phần quanh co và thử thách, bạn vẫn đang tiến thẳng tới đỉnh cao thành công.",
+   "tone": "Trung tính",
+   "interp": "Bạn đã chọn đúng hướng đi! Con đường phía trước không bằng phẳng trải hoa hồng — nó có độ dốc, có những khúc cua thử thách sức bền — nhưng mỗi bước bạn leo đều đưa bạn tiến gần hơn đến đỉnh cao thành công vững chắc.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ cần sự đồng lòng cùng nhau vượt qua một số trở ngại thực tế (khoảng cách, gia đình, tài chính) để tiến tới sự gắn kết bền vững lâu dài.",
+    "Công việc & Tài chính": "Sự nghiệp đang trên đà thăng tiến bền vững. Có thể bạn đang phải gánh vác nhiều trách nhiệm hơn hoặc đối mặt với các yêu cầu khắt khe, nhưng đó chính là bậc thang để bạn khẳng định vị thế và vươn lên tầm cao mới."
+   },
+   "advice": "Đừng bỏ cuộc giữa chừng chỉ vì đường dốc làm bạn mỏi chân. Hãy giữ vững nhịp độ ổn định, nhìn vào chặng đường bạn đã leo được và kiên định tiến lên đỉnh.",
+   "origin": "Con đường uốn lượn men theo sườn núi cao luôn dốc, quanh co và đòi hỏi sức bền leo từng bậc; nhưng càng lên cao, tầm nhìn càng rộng mở và đích đến trên đỉnh núi là vinh quang xứng đáng."
   },
   {
    "id": "tealeaf-135",
@@ -3137,7 +3305,15 @@
     "trách nhiệm người thân",
     "gắn kết"
    ],
-   "meaning": "Sự chú ý của bạn sắp dồn vào các công việc, sự kiện hoặc trách nhiệm liên quan đến gia đình và người thân."
+   "meaning": "Sự chú ý của bạn sắp dồn vào các công việc, sự kiện hoặc trách nhiệm liên quan đến gia đình và người thân.",
+   "tone": "Tích cực",
+   "interp": "Trọng tâm sự chú ý và năng lượng của bạn trong giai đoạn này xoay quanh gia đình, người thân ruột thịt hoặc tổ ấm riêng. Các sự kiện liên quan đến cha mẹ, con cái, anh chị em hoặc nhà cửa sẽ chiếm vị trí ưu tiên hàng đầu.",
+   "ctx": {
+    "Tình cảm": "Gắn kết sâu sắc với gia đình hai bên, bàn tính chuyện hôn nhân, con cái, sửa sang nhà cửa hoặc sum họp gia đình. Với người độc thân, bạn khao khát một mối quan hệ nghiêm túc hướng tới xây dựng tổ ấm.",
+    "Công việc & Tài chính": "Cân bằng giữa công việc và gia đình; có thể nhận được sự hậu thuẫn tài chính/tinh thần từ gia đình, hoặc làm việc trong doanh nghiệp gia đình. Đôi khi bạn cần tạm gác tham vọng bên ngoài để thu xếp việc nhà."
+   },
+   "advice": "Hãy dành sự quan tâm trọn vẹn và kiên nhẫn cho người thân. Nếu xung quanh là lá tích cực (Basket, Goldfish, Crib), gia đình có tin vui lớn; nếu là lá căng thẳng, cần ưu tiên hòa giải chuyện nhà trước tiên.",
+   "origin": "Cá ngựa là sinh vật đặc biệt trong tự nhiên khi con đực trực tiếp mang thai và chăm sóc con non. Trong biểu tượng học, cá ngựa đại diện cho tình thân gia đình, trách nhiệm nuôi dưỡng, sự gắn kết huyết thống và bản năng bảo vệ tổ ấm."
   },
   {
    "id": "tealeaf-159",
@@ -3320,7 +3496,15 @@
     "sáng tạo",
     "bình minh hy vọng"
    ],
-   "meaning": "Bóng tối đã qua, một ngày mới bắt đầu với nhiều ý tưởng sáng tạo và cơ hội khởi nghiệp/dự án đầy triển vọng."
+   "meaning": "Bóng tối đã qua, một ngày mới bắt đầu với nhiều ý tưởng sáng tạo và cơ hội khởi nghiệp/dự án đầy triển vọng.",
+   "tone": "Tích cực",
+   "interp": "Bóng tối và những bế tắc cũ đã chính thức lùi lại phía sau! Bình minh báo hiệu một chương mới rạng rỡ mở ra trong cuộc đời bạn, mang theo những ý tưởng sáng tạo đột phá, cơ hội khởi sự mới và nguồn năng lượng lạc quan mạnh mẽ.",
+   "ctx": {
+    "Tình cảm": "Bắt đầu một mối quan hệ mới đầy ánh sáng sau những tổn thương cũ, hoặc làm mới lại tình cảm hiện tại bằng sự thấu hiểu và hy vọng mới.",
+    "Công việc & Tài chính": "Thời điểm vàng để khởi động dự án mới, đổi việc, chuyển hướng kinh doanh, trình bày ý tưởng sáng tạo hoặc bắt đầu một kế hoạch từng ấp ủ. Mọi thứ đều có khí thế hanh thông và đầy triển vọng."
+   },
+   "advice": "Hãy mạnh dạn nắm bắt ánh sáng ban mai và hành động ngay khi ý tưởng vừa lóe lên. Đừng ngoái nhìn lại bóng đêm của ngày hôm qua nữa.",
+   "origin": "Khoảnh khắc mặt trời ló rạng ở đường chân trời xua tan màn đêm u tối: biểu tượng vĩnh cửu của hy vọng tái sinh, ánh sáng trí tuệ, nguồn sinh khí mới và một ngày hoàn toàn tinh khôi."
   },
   {
    "id": "tealeaf-168",
@@ -3651,7 +3835,15 @@
     "thành công",
     "vượt qua đối thủ"
    ],
-   "meaning": "Dấu hiệu của chiến thắng và thành công rõ rệt sau quá trình nỗ lực hết mình."
+   "meaning": "Dấu hiệu của chiến thắng và thành công rõ rệt sau quá trình nỗ lực hết mình.",
+   "tone": "Tích cực",
+   "interp": "Bạn sẽ giành phần thắng! Dù bạn đang theo đuổi một mục tiêu cá nhân, một cuộc thi, một thương vụ đàm phán hay đang đấu tranh để vượt qua nghịch cảnh, cán cân thành công đang nghiêng hẳn về phía bạn.",
+   "ctx": {
+    "Tình cảm": "Chinh phục được trái tim người mình thương, hoặc hai người cùng nhau chiến thắng những rào cản, định kiến để đến được với nhau.",
+    "Công việc & Tài chính": "Trúng tuyển, thi đỗ, thắng thầu, chốt hợp đồng thành công, vượt chỉ tiêu doanh số hoặc giải quyết thắng lợi một vấn đề pháp lý/cạnh tranh."
+   },
+   "advice": "Giữ vững tinh thần tự tin và quyết tâm đến phút chót. Thành công đã nằm trong tầm tay, hãy hoàn tất những bước cuối cùng một cách đàng hoàng và bản lĩnh.",
+   "origin": "Chữ V (Victory) là biểu tượng phổ quát của sự đắc thắng, vượt qua đối thủ, chinh phục mục tiêu và chạm tay vào kết quả xứng đáng sau quá trình cạnh tranh hoặc nỗ lực."
   },
   {
    "id": "tealeaf-184",
@@ -3705,7 +3897,15 @@
     "kết nối",
     "mở rộng"
    ],
-   "meaning": "Đừng ngồi yên chờ đợi — hãy chủ động tra cứu, hỏi han và thu thập thông tin cần thiết để hỗ trợ kế hoạch của mình."
+   "meaning": "Đừng ngồi yên chờ đợi — hãy chủ động tra cứu, hỏi han và thu thập thông tin cần thiết để hỗ trợ kế hoạch của mình.",
+   "tone": "Tích cực",
+   "interp": "Câu trả lời, giải pháp hoặc cơ hội bạn đang cần không tự động gõ cửa nếu bạn chỉ ngồi yên; bạn cần chủ động tìm tòi, nghiên cứu, hỏi thăm và tận dụng mạng lưới quan hệ xung quanh để thu thập thông tin giá trị.",
+   "ctx": {
+    "Tình cảm": "Tìm hiểu kỹ hơn về đối phương, hoàn cảnh hoặc mong muốn thực sự của nhau thay vì đoán mò. Đôi khi tin tức về người ấy đến qua bạn bè chung.",
+    "Công việc & Tài chính": "Nghiên cứu thị trường kỹ lưỡng, học hỏi thêm tài liệu chuyên môn, tham khảo ý kiến người đi trước hoặc khai thác thông tin từ mạng lưới đồng nghiệp/đối tác. Một mẩu thông tin đúng lúc sẽ giúp bạn đi trước một bước."
+   },
+   "advice": "Hãy chủ động đặt câu hỏi, tra cứu dữ liệu và kết nối với những người có hiểu biết trong lĩnh vực bạn quan tâm. Tri thức và thông tin chính xác lúc này chính là chìa khóa mở cửa thành công.",
+   "origin": "Cây nho/dây leo vươn các tua cuốn bám chặt vào giàn để leo cao và kết thành từng chùm quả ngọt. Trong tiếng Anh còn có cụm từ 'hear it through the grapevine' (nghe tin qua mạng lưới truyền miệng/kết nối)."
   },
   {
    "id": "tealeaf-187",
@@ -3760,7 +3960,15 @@
     "kẻ thứ ba",
     "cản trở"
    ],
-   "meaning": "Cảnh báo có người đang tìm cách chia rẽ mối quan hệ của bạn hoặc ngáng đường bạn chạm tới mục tiêu."
+   "meaning": "Cảnh báo có người đang tìm cách chia rẽ mối quan hệ của bạn hoặc ngáng đường bạn chạm tới mục tiêu.",
+   "tone": "Thử thách",
+   "interp": "Có sự can thiệp thiếu thiện chí nhằm phá vỡ sự gắn kết giữa bạn và một người quan trọng (người yêu, vợ/chồng, bạn thân hoặc đối tác ruột). Kẻ thứ ba này có thể dùng lời nói khéo léo, sự so sánh, tin đồn hoặc hành động gây hiểu lầm để tạo khe hở giữa hai người.",
+   "ctx": {
+    "Tình cảm": "Cảnh báo rõ rệt về 'người thứ ba' xen vào tình cảm, hoặc họ hàng/bạn bè tác động tiêu cực khiến hai bạn nghi ngờ, xa cách nhau.",
+    "Công việc & Tài chính": "Đề phòng người thứ ba ly gián mối quan hệ giữa bạn với sếp, đồng nghiệp thân thiết hoặc đối tác làm ăn nhằm trục lợi cho riêng họ."
+   },
+   "advice": "Khi phát hiện dấu hiệu hiểu lầm, hãy đối thoại trực tiếp và thẳng thắn với người trong cuộc thay vì nghe qua lời kể của người thứ ba. Đừng để bất kỳ ai có cơ hội đóng cái nêm vào khoảng trống niềm tin của hai bạn.",
+   "origin": "Cái nêm là khối vật nhọn được đóng vào khe hở của khúc gỗ để tách đôi khúc gỗ ra làm hai mảnh. Trong bã trà, cái nêm tượng trưng cho sự chia rẽ có chủ đích từ tác nhân bên ngoài."
   },
   {
    "id": "tealeaf-190",
@@ -3773,7 +3981,15 @@
     "đồng cảm",
     "chia sẻ"
    ],
-   "meaning": "Có một chuyện buồn hoặc sự trăn trở chung liên quan đến các thành viên trong gia đình cần sự sẻ chia."
+   "meaning": "Có một chuyện buồn hoặc sự trăn trở chung liên quan đến các thành viên trong gia đình cần sự sẻ chia.",
+   "tone": "Thử thách",
+   "interp": "Một nỗi buồn, sự lo âu hoặc chuyện không vui liên quan đến gia đình, người thân hoặc cội nguồn cảm xúc của bạn. Đó có thể là sự xa cách, người thân đau ốm, bất hòa trong nhà hoặc nỗi tiếc nuối về một điều đã qua.",
+   "ctx": {
+    "Tình cảm": "Không khí trầm lắng, u buồn trong gia đạo hoặc nỗi niềm khó nói giữa các thành viên. Sự lắng nghe, vỗ về và chia sẻ chân thành là liều thuốc cần thiết nhất lúc này.",
+    "Công việc & Tài chính": "Tâm trạng trĩu nặng vì chuyện gia đình có thể làm giảm sự tập trung trong công việc. Hãy cho phép bản thân giải quyết ổn thỏa việc nhà và đừng quá khắt khe với hiệu suất tạm thời của mình."
+   },
+   "advice": "Đừng kìm nén cảm xúc quá mức; hãy cho phép mình buồn một cách lành mạnh và tựa vào sự nâng đỡ của người thân. Như cành liễu mềm dẻo không bao giờ gãy trước bão, nỗi buồn này rồi cũng sẽ lắng xuống.",
+   "origin": "Cây liễu với những cành lá rủ mềm rũ xuống mặt nước từ lâu là biểu tượng kinh điển của nỗi sầu muộn, sự tiếc thương, nước mắt nhưng đồng thời cũng mang sự mềm dẻo uyển chuyển trước gió bão."
   },
   {
    "id": "tealeaf-191",
@@ -3848,7 +4064,15 @@
     "hài hòa",
     "thanh thản"
    ],
-   "meaning": "Không gian sống và tâm hồn bạn sắp đón nhận sự bình an, nhẹ nhàng và hòa thuận tốt đẹp."
+   "meaning": "Không gian sống và tâm hồn bạn sắp đón nhận sự bình an, nhẹ nhàng và hòa thuận tốt đẹp.",
+   "tone": "Tích cực",
+   "interp": "Những sóng gió và căng thẳng đang dần tan biến, nhường chỗ cho bầu không khí bình yên, nhẹ nhõm và hòa thuận. Bạn đang tìm lại được sự cân bằng nội tâm và sự đồng điệu dễ chịu với môi trường xung quanh.",
+   "ctx": {
+    "Tình cảm": "Mối quan hệ êm đềm, ngọt ngào, thấu hiểu không cần nhiều lời. Gia đạo yên vui, tiếng cười và sự dịu dàng trở lại trong ngôi nhà của bạn.",
+    "Công việc & Tài chính": "Môi trường làm việc êm ấm, đồng nghiệp phối hợp nhịp nhàng, các xung đột trước đó được hóa giải êm đẹp. Rất thuận lợi cho đàm phán ôn hòa và xây dựng văn hóa đội nhóm."
+   },
+   "advice": "Hãy tận hưởng sự bình yên quý giá này, thanh lọc không gian sống cho thoáng đãng và giữ tâm trí cởi mở để đón nhận những làn gió mới tích cực.",
+   "origin": "Chuông gió chỉ ngân lên những thanh âm trong trẻo khi có làn gió nhẹ thổi qua: trong phong thủy và Tasseography, nó tượng trưng cho năng lượng thanh sạch, sự cân bằng âm dương, tin lành bay tới và sự an yên trong tâm hồn."
   },
   {
    "id": "tealeaf-195",
@@ -3883,7 +4107,15 @@
     "bạn bè",
     "người thân"
    ],
-   "meaning": "Một người phụ nữ cụ thể đang giữ vai trò quan trọng trong sự việc hiện tại của bạn."
+   "meaning": "Một người phụ nữ cụ thể đang giữ vai trò quan trọng trong sự việc hiện tại của bạn.",
+   "tone": "Trung tính",
+   "interp": "Một người phụ nữ sẽ đóng vai trò then chốt trong diễn biến sắp tới của bạn. Đó có thể là sếp nữ, đồng nghiệp nữ, khách hàng nữ, mẹ, chị em gái, bạn thân hoặc người yêu/vợ. Tính chất tốt hay xấu của sự tương tác này phụ thuộc hoàn toàn vào các lá bài đứng cạnh lá Woman.",
+   "ctx": {
+    "Tình cảm": "Với nam giới (hoặc người đang tìm bạn đời nữ), đây là sự xuất hiện hoặc tiến triển tình cảm với một người phụ nữ quan trọng. Với nữ giới, lá bài có thể đại diện cho chính bản thân bạn, người bạn thân nữ hoặc người phụ nữ trong gia đình tác động đến chuyện tình cảm.",
+    "Công việc & Tài chính": "Hợp tác, đàm phán, làm việc với đối tác/sếp/khách hàng nữ. Nếu đi cùng Basket, Dog, Lily, người phụ nữ này là quý nhân giúp đỡ bạn; nếu đi cùng Bat, Fox, Wedge, cần thận trọng trong giao tiếp với một nhân vật nữ."
+   },
+   "advice": "Hãy quan sát vị trí của lá Woman trong trải bài: các lá nằm ngay bên trái/phải hoặc phía trên/dưới sẽ mô tả chính xác tính cách, ý định và vai trò của người phụ nữ này đối với bạn.",
+   "origin": "Hình ảnh người phụ nữ trong tách trà đại diện cho năng lượng âm (tính nữ, trực giác, sự nuôi dưỡng) hoặc chỉ trực tiếp một nhân vật nữ giới có vai trò ảnh hưởng rõ rệt đến tình huống đang được hỏi."
   },
   {
    "id": "tealeaf-197",
