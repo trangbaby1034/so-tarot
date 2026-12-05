@@ -17,7 +17,11 @@
   const esc = s => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const two = n => String(n).padStart(2, '0');
-  function rnd(max) { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % max; }
+  function rnd(max) {
+    const limit = Math.floor(0x100000000 / max) * max, b = new Uint32Array(1);
+    do { crypto.getRandomValues(b); } while (b[0] >= limit);
+    return b[0] % max;
+  }
   const coin = () => rnd(2) === 0;
   function shuffled(list) {
     const a = list.slice();
@@ -513,7 +517,7 @@
     catch (e) { showWait('Link phòng chưa đúng', `Nhờ ${READER} gửi lại link mới nhé.`); return; }
     const bye = await cipher.enc({ t: 'bye', cid: CID, mid: newMid() });
     connectRoom(cipher, ['s'], (sub, m) => {
-      if (m.t !== 'state') return;
+      if (m.t !== 'state' || !validState(m)) return;
       if (m.ver != null && m.ver < NET.ver) return;   // bản cũ đến trễ
       if (m.ver != null) NET.ver = m.ver;
       NET.gotState = true; clearTimeout(NET.noroomT);
@@ -527,6 +531,15 @@
     setInterval(() => { if (anyConnected()) sendHost({ t: 'ping' }); }, 8000);
     // Không nối được máy chủ nào sau 20 giây → báo mạng chặn
     setTimeout(() => { if (!anyConnected() && !NET.gotState) setNet('error'); }, 20000);
+  }
+  // Bàn bài nhận được phải đúng khuôn; sai thì bỏ qua thay vì làm treo trang
+  function validState(m) {
+    if (m.phase !== 'draw') return ['setup', 'ended'].includes(m.phase);
+    const A = Array.isArray, p = m.plan, n = p && A(p.labels) ? p.labels.length : -1;
+    return !!DECKS[m.deck] && n > 0 && n <= 60 && A(p.caps) && p.caps.length === n &&
+      (A(p.grid) ? p.grid.length === n : A(p.groups) && p.groups.length === n) &&
+      A(m.slots) && m.slots.length === n && A(m.who) && m.who.length === n && A(m.taken) &&
+      Number.isInteger(m.poolN) && m.poolN >= 0 && m.poolN <= 200 && Number.isInteger(m.seq);
   }
   function sendHost(m) { return pub('g', Object.assign({ cid: CID }, m)); }
 
@@ -585,7 +598,7 @@
   function commit() { saveHost(); broadcast(); applyState(publicState()); }
 
   function hostPick(k, who) {
-    if (!R || R.phase !== 'draw' || k == null || k < 0 || k >= R.pool.length) return false;
+    if (!R || R.phase !== 'draw' || !Number.isInteger(k) || k < 0 || k >= R.pool.length) return false;
     if (R.slots.some(s => s.k === k)) return false;
     const i = R.slots.findIndex((s, j) => s.k == null && R.who[j] === who);
     if (i < 0) return false;
@@ -627,8 +640,12 @@
     if (!R) return;
     if (m.t === 'hello') { publishState(); setNet(NET.status); renderCue(); }
     else if (m.t === 'ping') { setNet(NET.status); }
-    else if (m.t === 'pick') { if (!hostPick(Number(m.k), 'g')) publishState(); }
-    else if (m.t === 'flip') hostFlip(Number(m.i), 'g');
+    else if (m.t === 'pick' || m.t === 'flip') {
+      // chỉ nhận lá thuộc đúng lượt trải đang mở; tin của lượt cũ (đến trễ, bị phát lại) bỏ qua
+      if (m.seq !== R.seq) { publishState(); return; }
+      if (m.t === 'pick') { if (!Number.isInteger(m.k) || !hostPick(m.k, 'g')) publishState(); }
+      else if (Number.isInteger(m.i)) hostFlip(m.i, 'g');
+    }
   }
 
   /* =========================================================
@@ -850,7 +867,14 @@
     return { x: padX, y: top, w: vw() - padX * 2, h: bottom - top };
   }
 
-  async function applyState(st) {
+  let applyQ = Promise.resolve(), nextSt = null;
+  function applyState(st) {
+    nextSt = st;
+    applyQ = applyQ.then(() => { const s = nextSt; nextSt = null; return s ? applyStateNow(s) : null; })
+      .catch(e => console.error(e));
+    return applyQ;
+  }
+  async function applyStateNow(st) {
     if (!st || st.t !== 'state') return;
     const prevSeq = GS && GS.seq, prevPhase = GS && GS.phase;
     GS = st;
@@ -1079,7 +1103,7 @@
     if (mineLeft(GS) <= 0) { flash(ROLE === 'guest' ? 'Bạn đã chọn đủ lá của mình rồi' : 'Phần của bạn đã đủ lá'); return; }
     if (ROLE === 'host') hostPick(k, 'h');
     else {
-      if (!sendHost({ t: 'pick', k })) { flash('Đang nối lại, chạm lại sau giây lát'); return; }
+      if (!sendHost({ t: 'pick', k, seq: GS.seq })) { flash('Đang nối lại, chạm lại sau giây lát'); return; }
       V.pending = k;
       f.classList.add('pending');
       setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove("pending"); flash("Chưa gửi được, chạm lại giúp mình nhé"); } }, 8000);
@@ -1093,7 +1117,7 @@
     if (!s) return;
     if (s.f && s.c) { openZoom(i); return; }
     if (ROLE === 'host') hostFlip(i, 'h');
-    else if (GS.who[i] === 'g') sendHost({ t: 'flip', i });
+    else if (GS.who[i] === 'g') sendHost({ t: 'flip', i, seq: GS.seq });
     else flash(`Lá này ${READER} sẽ lật`);
   });
 
@@ -1239,7 +1263,7 @@
       const k = Number(f.dataset.k);
       if (ROLE === 'host') hostPick(k, 'h');
       else {
-        if (!sendHost({ t: 'pick', k })) { stopQuick(); flash('Đang nối lại, chạm lại sau giây lát'); return; }
+        if (!sendHost({ t: 'pick', k, seq })) { stopQuick(); flash('Đang nối lại, chạm lại sau giây lát'); return; }
         V.pending = k;
         f.classList.add('pending');
         setTimeout(() => { if (V.pending === k) { V.pending = null; f.classList.remove('pending'); } }, 8000);
