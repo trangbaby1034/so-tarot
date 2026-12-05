@@ -615,7 +615,7 @@
         return `<div class="r-pslot a${d.round ? ' round' : ''}${tiny}" style="${style}"><span class="r-pwho">${esc(plan.labels[i])}</span></div>`;
       }
       return `<button type="button" class="r-pslot ${who[i] === 'g' ? 'g' : 'h'}${d.round ? ' round' : ''}${tiny}" data-i="${i}" style="${style}">
-        <span class="r-pwho">${who[i] === 'g' ? 'Khách' : READER}</span>
+        <span class="r-pwho">${who[i] === 'g' ? '✦' : ''}</span>
         ${plan.caps[i] && !big ? `<span class="r-plab">${esc(plan.caps[i])}</span>` : ''}
       </button>`;
     }).join('');

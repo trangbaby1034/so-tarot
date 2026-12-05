@@ -191,3 +191,12 @@ body.r-setting .chrome-bottom { opacity: 0; pointer-events: none; }
 .r-pwho { font-size: 10.5px; }
 .r-plab { font-size: 10px; }
 .r-pslot.small .r-pwho { font-size: 8.5px; letter-spacing: 0.04em; }
+
+/* ---- Ô chọn: chỉ dấu ✦ cho lá khách bốc, trải lớn to hơn ---- */
+.r-pslot .r-pwho, .r-pslot.small .r-pwho { font-size: 13px; letter-spacing: 0; color: var(--gold); }
+.r-pslot.tiny.g::after { content: none; }
+.r-pslot.tiny .r-pwho { font-size: 9px; }
+.r-pslot.a .r-pwho { font-size: 9px; color: var(--ink); }
+.r-pslot.a.tiny .r-pwho { font-size: 0; }
+.r-preview { width: min(860px, 100%); height: clamp(200px, 40vh, 440px); }
+.r-preview.big { width: min(1040px, 100%); height: clamp(320px, 74vh, 780px); }
