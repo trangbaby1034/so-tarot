@@ -563,7 +563,15 @@
     "thiếu hụt",
     "tìm kiếm ý nghĩa"
    ],
-   "meaning": "Bạn đang cảm thấy hụt hẫng hoặc thiếu vắng một điều gì đó quan trọng về tinh thần hay vật chất. Đã đến lúc xác định rõ thứ mình thực sự cần để lấp đầy."
+   "meaning": "Bạn đang cảm thấy hụt hẫng hoặc thiếu vắng một điều gì đó quan trọng về tinh thần hay vật chất. Đã đến lúc xác định rõ thứ mình thực sự cần để lấp đầy.",
+   "tone": "Thử thách",
+   "interp": "Bạn đang trải qua một khoảng trống nội tâm hoặc cảm giác 'chưa đủ' rất rõ rệt. Dù bên ngoài cuộc sống có vẻ vẫn vận hành bình thường, sâu bên trong bạn lại thấy hụt hẫng, thiếu động lực, thiếu định hướng rõ ràng hoặc thiếu đi sự ấm áp, sung túc mà bạn hằng mong mỏi. Đây là dấu hiệu cho thấy bạn đang tiêu hao năng lượng mà chưa nạp lại đúng thứ mình thực sự cần.",
+   "ctx": {
+    "Tình cảm": "Cảm giác cô đơn ngay cả khi đang ở trong một mối quan hệ, hoặc sự khát khao một tình yêu đích thực nhưng chưa tìm thấy người đồng điệu. Nếu đang yêu, hai người có thể đang thiếu sự kết nối sâu sắc và chia sẻ chân thành.",
+    "Công việc & Tài chính": "Giai đoạn chững lại về cảm hứng nghề nghiệp: làm việc theo quán tính nhưng không thấy mục tiêu rõ ràng, thu nhập chưa đạt mức kỳ vọng hoặc nguồn lực tài chính/nhân sự đang có dấu hiệu hao hụt. Cần rà soát lại ngân sách và xác định mục tiêu dài hạn thay vì làm việc dàn trải."
+   },
+   "advice": "Hãy ngồi xuống thành thật với bản thân xem 'chiếc thùng' của bạn đang cạn thứ gì nhất: tiền bạc, tình cảm hay mục tiêu sống? Khi gọi đúng tên sự thiếu hụt, bạn mới có thể lấp đầy nó. Đi cùng Goldfish, Basket hoặc Treasure Chest báo hiệu khoảng trống này sắp được bù đắp dồi dào.",
+   "origin": "Trong nghệ thuật đọc bã trà truyền thống (Tasseography), chiếc thùng gỗ lớn dùng để dự trữ rượu vang, ngũ cốc hoặc nước uống cho mùa đông. Khi hình ảnh chiếc thùng xuất hiện đơn lẻ mà không có cảnh mùa màng hay dòng chảy tràn đầy đi kèm, nó gợi lên hình ảnh 'chiếc thùng rỗng kêu to' hoặc kho dự trữ đang cạn đáy — biểu tượng của sự trống trải bên trong, cảm giác thiếu thốn nguồn nuôi dưỡng tinh thần lẫn vật chất."
   },
   {
    "id": "tealeaf-027",
@@ -892,7 +900,15 @@
     "bế tắc",
     "kế hoạch đổ vỡ"
    ],
-   "meaning": "Một kế hoạch hoặc nỗ lực giải quyết vấn đề hiện tại khó đạt kết quả như ý. Bạn cần dừng lại, đánh giá lại và tìm hướng đi khác thay vì cố chấp."
+   "meaning": "Một kế hoạch hoặc nỗ lực giải quyết vấn đề hiện tại khó đạt kết quả như ý. Bạn cần dừng lại, đánh giá lại và tìm hướng đi khác thay vì cố chấp.",
+   "tone": "Thử thách",
+   "interp": "Một kế hoạch, một cuộc đàm phán, một nỗ lực hàn gắn hoặc một hướng giải quyết bạn đang theo đuổi sẽ không đi đến kết quả như ý. Cây cầu gãy báo hiệu rằng phương án hiện tại đã đi vào ngõ cụt — không phải vì bạn kém cỏi, mà vì 'nhịp cầu' nối bạn với mục tiêu đó đã hỏng hoặc không đủ vững chắc để đi qua.",
+   "ctx": {
+    "Tình cảm": "Sự bế tắc trong giao tiếp, nỗ lực hòa giải bất thành hoặc khoảng cách giữa hai người ngày càng xa vì không tìm được tiếng nói chung. Trong một số trường hợp, nó báo hiệu sự chấm dứt liên lạc hoàn toàn.",
+    "Công việc & Tài chính": "Thương vụ bất thành, dự án bị đình trệ giữa chừng, đề xuất không được thông qua hoặc mất kết nối với một đối tác/khách hàng quan trọng. Đừng cố gắng 'nhảy qua vực' khi cầu đã gãy; hãy dừng lại để tìm tuyến đường vòng hoặc phương án thay thế khác."
+   },
+   "advice": "Chấp nhận buông bỏ cách làm cũ đang bế tắc thay vì cố đâm đầu vào ngõ cụt. Đôi khi một cây cầu gãy lại cứu bạn khỏi việc bước sang một bờ bên kia không phù hợp. Kết hợp với Sunrise hoặc Mountain Road cho thấy bạn sẽ sớm tìm thấy một con đường mới khả thi hơn.",
+   "origin": "Cây cầu là công trình nối liền hai bờ cách trở, tượng trưng cho sự thông thương, hòa giải, cơ hội vượt qua chướng ngại và bước sang giai đoạn mới. Khi cây cầu bị gãy nhịp ở giữa, con đường tiến tới mục tiêu bị đứt đoạn đột ngột: bạn không thể bước tiếp theo lối cũ, và sự kết nối giữa hai phía tạm thời bị cắt đứt."
   },
   {
    "id": "tealeaf-043",
@@ -926,7 +942,15 @@
     "thất vọng",
     "điều chỉnh kỳ vọng"
    ],
-   "meaning": "Một mong muốn tha thiết của bạn khó có thể thành hiện thực lúc này. Hãy chấp nhận thực tế và chuyển hướng sang mục tiêu khả thi hơn."
+   "meaning": "Một mong muốn tha thiết của bạn khó có thể thành hiện thực lúc này. Hãy chấp nhận thực tế và chuyển hướng sang mục tiêu khả thi hơn.",
+   "tone": "Thử thách",
+   "interp": "Điều bạn đang thầm mong đợi, cầu nguyện hoặc đặt nhiều kỳ vọng vào khả năng cao sẽ không diễn ra theo kịch bản bạn muốn. Đây là lá bài của sự 'vỡ mộng thực tế': vũ trụ đang nói 'Không' (hoặc 'Chưa phải lúc') với mong cầu hiện tại của bạn để kéo bạn trở về mặt đất.",
+   "ctx": {
+    "Tình cảm": "Tình cảm đơn phương không được hồi đáp, mong đợi đối phương thay đổi nhưng không thành, hoặc một kế hoạch hẹn hò/cưới hỏi bị hoãn hủy ngoài ý muốn.",
+    "Công việc & Tài chính": "Không đạt được vị trí ứng tuyển mong muốn, trượt một cơ hội đầu tư, kỳ vọng tăng lương/thưởng chưa được duyệt hoặc kế hoạch đặt nhiều tâm huyết bị từ chối. Hãy chuẩn bị sẵn phương án B thay vì đặt toàn bộ trứng vào một giỏ."
+   },
+   "advice": "Đừng chìm đắm quá lâu trong sự thất vọng. Trong thực tế đời sống, nhiều khi 'điều ước không thành hiện thực lại là một sự bảo vệ ngầm' (unanswered prayers are blessings in disguise). Hãy điều chỉnh lại kỳ vọng sao cho thực tế hơn và tập trung vào những gì nằm trong tầm kiểm soát của bạn.",
+   "origin": "Theo phong tục cổ của phương Tây, hai người cùng kéo chiếc xương ức hình chữ Y (Wishbone) của gà tây/gà quay: ai cầm phần xương dài hơn thì điều ước sẽ thành sự thật. Trong bã trà, hình ảnh chiếc xương ước bị gãy vụn hoặc lệch hẳn về phía bất lợi tượng trưng cho hy vọng hão huyền, kỳ vọng không được đáp lại và một mong muốn bị từ chối."
   },
   {
    "id": "tealeaf-045",
@@ -2703,7 +2727,15 @@
     "đối tác",
     "người yêu"
    ],
-   "meaning": "Một người đàn ông cụ thể đang đóng vai trò trung tâm trong tình huống hiện tại của bạn (xem các lá bên cạnh để biết tính chất mối quan hệ)."
+   "meaning": "Một người đàn ông cụ thể đang đóng vai trò trung tâm trong tình huống hiện tại của bạn (xem các lá bên cạnh để biết tính chất mối quan hệ).",
+   "tone": "Trung tính",
+   "interp": "Một người đàn ông sẽ đóng vai trò then chốt trong diễn biến sắp tới của bạn. Đó có thể là sếp nam, đối tác kinh doanh, đồng nghiệp nam, khách hàng, cha, anh em trai, bạn thân hoặc người yêu/chồng. Thiện ý hay rủi ro từ người đàn ông này phụ thuộc hoàn toàn vào các lá bài đứng xung quanh lá Man.",
+   "ctx": {
+    "Tình cảm": "Với nữ giới (hoặc người đang tìm bạn đời nam), đây là sự xuất hiện hoặc bước ngoặt tình cảm với một người đàn ông quan trọng (người yêu mới, chồng, hoặc người đang theo đuổi bạn). Với nam giới, lá bài đại diện cho chính bản thân người hỏi, một người bạn nam thân thiết hoặc đối thủ tình trường.",
+    "Công việc & Tài chính": "Làm việc, đàm phán, ký kết hoặc chịu sự quản lý/hỗ trợ từ một nhân vật nam giới. Nếu đi cùng Dog, Basket, Goldfish, người đàn ông này là quý nhân hoặc đối tác mang lại lợi ích lớn; nếu đi cùng Bat, Claw, Wedge, cần thận trọng với sự cạnh tranh, chèn ép hoặc thiếu minh bạch từ một người nam."
+   },
+   "advice": "Khi trải bài, hãy quan sát kỹ các lá nằm ngay bên trái, bên phải hoặc phía trên/dưới lá Man — chúng chính là 'hồ sơ tính cách' mô tả người đàn ông này là ai, anh ta đang nghĩ gì và mang đến cơ hội hay thử thách cho bạn.",
+   "origin": "Hình bóng người đàn ông trong tách trà đại diện cho năng lượng dương (tính nam, lý trí, hành động, sự quyết đoán, bảo vệ) hoặc chỉ trực tiếp một nhân vật nam giới có tầm ảnh hưởng rõ rệt đến sự việc đang được hỏi. Tương tự lá Woman, đây là một lá 'nhân vật trung tâm' (Significator) mang tính trung tính."
   },
   {
    "id": "tealeaf-130",
