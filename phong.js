@@ -31,7 +31,9 @@
   /* ---------------- Vai trò ---------------- */
   const params = new URLSearchParams(location.search);
   const LOCAL = params.has('local');                      // chế độ thử trên cùng một máy
-  const guestId = (location.hash || '').replace(/^#/, '').trim();
+  const guestHash = (location.hash || '').replace(/^#/, '').trim();
+  const guestId = guestHash.split('.')[0];
+  const guestKey = guestHash.split('.')[1] || '';
   const ROLE = guestId ? 'guest' : 'host';
   body.classList.add(ROLE === 'host' ? 'r-host' : 'r-guest');
 
@@ -252,7 +254,10 @@
     cv.height = Math.max(1, Math.round(h * scale));
     const W = cv.width, H = cv.height;
     const ctx = cv.getContext('2d');
-    const im = await loadImg(info.i);
+    // chỉ nhận ảnh lá bài của chính trang Sò Tarot (hoặc Tarot gốc trên Wikimedia)
+    const src = String(info.i || '');
+    const safe = /^images\/[\w-]+\/[\w.-]+$/.test(src) || src.startsWith(WIKI);
+    const im = safe ? await loadImg(src) : null;
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     if (round) { ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) / 2, 0, Math.PI * 2); ctx.clip(); }
@@ -311,7 +316,44 @@
   // Nối song song tới hai máy chủ: máy chủ nào chạy thì tin đi qua máy chủ đó.
   const BROKERS = params.get('broker') ? [params.get('broker')]
     : ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
-  const TOPIC = id => 'sotarot/v2/' + id;
+  const TOPIC = id => 'sotarot/v2/' + id;     // kiểu cũ (chưa mã hoá), chỉ còn dùng để dọn phòng cũ
+
+  /* ---- Mã hoá đầu cuối ----
+     Khoá nằm sau dấu # trong link (phần này trình duyệt không gửi lên máy chủ nào).
+     Máy chủ chuyển tin chỉ thấy chuỗi đã mã hoá; không có khoá thì không đọc được và không giả mạo được. */
+  function b64uEnc(buf) {
+    const b = new Uint8Array(buf); let s = '';
+    for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64uDec(str) {
+    const s = atob(str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4));
+    const b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  function newKey() { const b = new Uint8Array(16); crypto.getRandomValues(b); return b64uEnc(b); }
+  async function makeCipher(id, keyStr) {
+    const key = await crypto.subtle.importKey('raw', b64uDec(keyStr), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + '.' + keyStr)));
+    const topic = 'sotarot/v3/' + [...h.slice(0, 12)].map(x => x.toString(16).padStart(2, '0')).join('');
+    return {
+      topic,
+      async enc(obj) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj))));
+        const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+        return b64uEnc(out);
+      },
+      async dec(str) {
+        try {
+          const b = b64uDec(str);
+          const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
+          return JSON.parse(new TextDecoder().decode(pt));
+        } catch (e) { return null; }
+      }
+    };
+  }
   const CID = 'st' + Date.now().toString(36) + rnd(1e9).toString(36);
   const NET = { clients: [], status: 'idle', seen: new Map(), mids: [], midSet: new Set(), ver: 0, gotState: false, noroomT: null };
 
@@ -330,27 +372,36 @@
     return n;
   }
   function pub(sub, m, retain) {
-    if (!NET.topic) return false;
+    if (!NET.cipher) return false;
     m.mid = m.mid || newMid();
-    const s = JSON.stringify(m);
-    NET.clients.forEach(c => { try { c.publish(NET.topic + '/' + sub, s, { qos: 1, retain: !!retain }); } catch (e) {} });
+    const topic = NET.topic + '/' + sub;
+    NET.cipher.enc(m).then(s => {
+      NET.clients.forEach(c => { try { c.publish(topic, s, { qos: 1, retain: !!retain }); } catch (e) {} });
+    });
     return anyConnected();
   }
+  async function receive(cipher, raw, cb) {
+    if (!raw) return;                          // tin rỗng = bàn bài đã bị xoá
+    const m = await cipher.dec(raw);
+    if (!m) return;                            // không đúng khoá → bỏ qua (tin giả mạo / rác)
+    if (m.mid && seenMid(m.mid)) return;
+    cb(m);
+  }
 
-  function connectRoom(id, subs, onMsg, onConnect, will) {
-    NET.topic = TOPIC(id);
+  function connectRoom(cipher, subs, onMsg, onConnect, willPayload) {
+    NET.cipher = cipher;
+    NET.topic = cipher.topic;
     if (LOCAL) {
-      const bc = new BroadcastChannel(PFX + id);
+      const bc = new BroadcastChannel(PFX + cipher.topic.slice(-8));
       const fake = {
         connected: true,
         publish: (topic, s) => bc.postMessage({ topic, s })
       };
       bc.onmessage = e => {
+        if (!e.data.topic.startsWith(NET.topic + '/')) return;
         const sub = e.data.topic.slice(NET.topic.length + 1);
         if (!subs.includes(sub)) return;
-        let m; try { m = JSON.parse(e.data.s); } catch (x) { return; }
-        if (m.mid && seenMid(m.mid)) return;
-        onMsg(sub, m);
+        receive(cipher, e.data.s, m => onMsg(sub, m));
       };
       NET.clients = [fake];
       setTimeout(() => onConnect(fake), 50);
@@ -361,7 +412,7 @@
       const c = mqtt.connect(url, {
         clientId: CID + '-' + i, clean: true, keepalive: 20, reconnectPeriod: 2500, connectTimeout: 12000,
         protocolVersion: 4,
-        will: will ? { topic: NET.topic + '/' + will.sub, payload: JSON.stringify(will.m), qos: 0, retain: false } : undefined
+        will: willPayload ? { topic: NET.topic + '/' + willPayload.sub, payload: willPayload.s, qos: 0, retain: false } : undefined
       });
       c.on('connect', () => {
         c.subscribe(subs.map(x => NET.topic + '/' + x), { qos: 1 });
@@ -369,9 +420,8 @@
         refreshNet();
       });
       c.on('message', (topic, payload) => {
-        let m; try { m = JSON.parse(payload.toString()); } catch (x) { return; }
-        if (m.mid && seenMid(m.mid)) return;
-        onMsg(topic.slice(NET.topic.length + 1), m);
+        const sub = topic.slice(NET.topic.length + 1);
+        receive(cipher, payload.toString(), m => onMsg(sub, m));
       });
       ['close', 'offline', 'error'].forEach(ev => c.on(ev, () => refreshNet()));
       return c;
@@ -404,16 +454,26 @@
   }
 
   /* ---- Chủ phòng ---- */
-  function hostOpen(id, staleId) {
+  async function hostOpen(id, stale) {
     setNet('connecting');
-    connectRoom(id, ['g'], (sub, m) => onGuestMsg(m), c => {
+    if (!R.key) { R.key = newKey(); saveHost(); }
+    const cipher = await makeCipher(id, R.key);
+    // Phòng cũ quên kết thúc: chuẩn bị tin báo khách cũ + xoá bàn bài cũ khỏi máy chủ
+    let staleMsgs = null;
+    if (stale && stale.id && stale.id !== id) {
+      if (stale.key) {
+        const oc = await makeCipher(stale.id, stale.key);
+        staleMsgs = { topic: oc.topic + '/s', end: await oc.enc({ t: 'state', phase: 'ended', ver: Date.now(), mid: newMid() }) };
+      } else {
+        staleMsgs = { topic: TOPIC(stale.id) + '/s', end: JSON.stringify({ t: 'state', phase: 'ended', ver: Date.now(), mid: newMid() }) };
+      }
+    }
+    connectRoom(cipher, ['g'], (sub, m) => onGuestMsg(m), c => {
       publishState(); refreshNet();
-      // Phòng cũ quên kết thúc: báo khách cũ và xoá bàn bài cũ khỏi máy chủ
-      if (staleId && staleId !== id) {
-        const t = TOPIC(staleId) + '/s';
+      if (staleMsgs) {
         try {
-          c.publish(t, JSON.stringify({ t: 'state', phase: 'ended', ver: Date.now(), mid: newMid() }), { qos: 1, retain: false });
-          c.publish(t, '', { qos: 1, retain: true });
+          c.publish(staleMsgs.topic, staleMsgs.end, { qos: 1, retain: false });
+          c.publish(staleMsgs.topic, '', { qos: 1, retain: true });
         } catch (e) {}
       }
     });
@@ -442,9 +502,17 @@
   }
 
   /* ---- Khách ---- */
-  function guestJoin(id) {
+  async function guestJoin(id, keyStr) {
+    if (!keyStr || !window.crypto || !crypto.subtle) {
+      showWait('Link phòng chưa đúng', `Nhờ ${READER} gửi lại link mới nhé.`);
+      return;
+    }
     setNet('connecting');
-    connectRoom(id, ['s'], (sub, m) => {
+    let cipher;
+    try { cipher = await makeCipher(id, keyStr); }
+    catch (e) { showWait('Link phòng chưa đúng', `Nhờ ${READER} gửi lại link mới nhé.`); return; }
+    const bye = await cipher.enc({ t: 'bye', cid: CID, mid: newMid() });
+    connectRoom(cipher, ['s'], (sub, m) => {
       if (m.t !== 'state') return;
       if (m.ver != null && m.ver < NET.ver) return;   // bản cũ đến trễ
       if (m.ver != null) NET.ver = m.ver;
@@ -455,7 +523,7 @@
       sendHost({ t: 'hello' });
       clearTimeout(NET.noroomT);
       NET.noroomT = setTimeout(() => { if (!NET.gotState) setNet('noroom'); }, 7000);
-    }, { sub: 'g', m: { t: 'bye', cid: CID } });
+    }, { sub: 'g', s: bye });
     setInterval(() => { if (anyConnected()) sendHost({ t: 'ping' }); }, 8000);
     // Không nối được máy chủ nào sau 20 giây → báo mạng chặn
     setTimeout(() => { if (!anyConnected() && !NET.gotState) setNet('error'); }, 20000);
@@ -663,8 +731,8 @@
     const sp = setupSpread();
     const fresh = !R;
     let staleId = null;
-    if (fresh) { try { const o = JSON.parse(localStorage.getItem(HOST_KEY) || 'null'); if (o && o.id) staleId = o.id; } catch (e) {} }
-    R = Object.assign(R || { id: newRoomId(), seq: 0 }, {
+    if (fresh) { try { const o = JSON.parse(localStorage.getItem(HOST_KEY) || 'null'); if (o && o.id) staleId = { id: o.id, key: o.key }; } catch (e) {} }
+    R = Object.assign(R || { id: newRoomId(), key: newKey(), seq: 0 }, {
       phase: 'draw', deck: P.deck, spreadId: sp.id, plan: setupPlan(), who: setupWho().slice(), per: sp.anchors ? P.per : 0,
       rev: d.reversible && P.rev, name: $('guestName').value.trim(), question: $('guestQuestion').value.trim()
     });
@@ -690,7 +758,7 @@
   function guestLink() {
     const base = location.origin + location.pathname;
     const extra = LOCAL ? '?local' : params.get('broker') ? '?broker=' + encodeURIComponent(params.get('broker')) : '';
-    return base + extra + '#' + R.id;
+    return base + extra + '#' + R.id + '.' + R.key;
   }
   function openShare() {
     if (!R) return;
@@ -1088,8 +1156,9 @@
       : `<button type="button" data-act="${p.act}" class="${p.gold ? 'gold' : ''}">${esc(p.label)}</button>`).join('<span class="sep">·</span>');
     el.classList.toggle('show', parts.length > 0);
   }
+  let armed = false;   // đang chờ chạm lần 2 (bốc lại / kết thúc) → không vẽ lại dòng dưới
   function renderCue() {
-    if (flashing) return;
+    if (flashing || armed) return;
     if (!GS || GS.phase !== 'draw') { if (ROLE === 'host' && !body.classList.contains('r-setting')) setCue([]); if (ROLE === 'guest') setCue([]); return; }
     const st = GS;
     const filled = st.slots.filter(s => s.k != null).length;
@@ -1138,18 +1207,20 @@
     else if (act === 'end') {
       if (!b.classList.contains('armed')) {
         b.classList.add('armed'); b.textContent = 'Chạm lần nữa để kết thúc';
-        clearTimeout(armT); armT = setTimeout(renderCue, 2600);
+        clearTimeout(armT); armed = true; armT = setTimeout(() => { armed = false; renderCue(); }, 2600);
         return;
       }
+      clearTimeout(armT); armed = false;
       endRoom();
     }
     else if (act === 'reshuffle') {
       const filled = GS && GS.slots.some(s => s.k != null);
       if (filled && !b.classList.contains('armed')) {
         b.classList.add('armed'); b.textContent = 'Chạm lần nữa để bốc lại';
-        clearTimeout(armT); armT = setTimeout(renderCue, 2600);
+        clearTimeout(armT); armed = true; armT = setTimeout(() => { armed = false; renderCue(); }, 2600);
         return;
       }
+      clearTimeout(armT); armed = false;
       hostShuffle();
     }
   });
@@ -1195,7 +1266,7 @@
     if (ROLE === 'guest') {
       $('brandLink').removeAttribute('href');
       showWait('Đang vào phòng…', '');
-      guestJoin(guestId);
+      guestJoin(guestId, guestKey);
       return;
     }
     const back = params.get('phong');
