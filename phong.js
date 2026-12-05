@@ -735,10 +735,13 @@
     const bottom = drop + (narrow ? 50 : 56);
     return { fw, fh, A, rad, bottom, top: H - bottom - fh - 30 };
   }
+  // Khi đã bốc đủ, quạt bài ẩn đi và trải bài được dùng gần hết màn hình
+  const isFull = st => st.slots.every(s => s.a || s.k != null);
+  const cardCap = () => V.full ? (isNarrow() ? 150 : 210) : (isNarrow() ? 118 : 150);
   function tableArea(ratio) {
     const g = fanGeometry(ratio);
     const top = isNarrow() ? 112 : 104;
-    const bottom = Math.max(top + 120, g.top - 6);
+    const bottom = V.full ? vh() - (isNarrow() ? 70 : 84) : Math.max(top + 120, g.top - 6);
     const padX = isNarrow() ? 14 : 60;
     return { x: padX, y: top, w: vw() - padX * 2, h: bottom - top };
   }
@@ -758,6 +761,7 @@
     if (ROLE === 'host') await loadDeck(st.deck);
     if (st.seq !== V.seq) await rebuild(st);
     else syncView(st, true);
+    setFull(isFull(st));
     renderTop(); renderCue();
   }
   function onState(st) { applyState(st); }
@@ -765,6 +769,7 @@
   function clearTableView() {
     $table.innerHTML = ''; $fan.innerHTML = '';
     V.cards = []; V.ghosts = []; V.seq = -1; V.fanN = 0;
+    clearTimeout(V.fullT); V.full = false; $fan.classList.remove('gone'); body.classList.remove('r-full');
     body.classList.remove('r-drawing');
   }
 
@@ -778,9 +783,10 @@
     $fan.classList.remove('leaving');
     $fan.innerHTML = '';
     V.seq = st.seq; V.cards = []; V.ghosts = []; V.pending = null;
+    clearTimeout(V.fullT); V.full = false; $fan.classList.remove('gone'); body.classList.remove('r-full');
     body.classList.add('r-drawing');
     const sp = spreadFor(st);
-    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
+    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), cardCap());
     // ô chờ
     sp.labels.forEach((lab, i) => {
       if (st.who[i] === 'a') return;
@@ -869,7 +875,7 @@
   function syncView(st, animate) {
     const d = deckMeta(st);
     const sp = spreadFor(st);
-    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
+    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), cardCap());
     const g = fanGeometry(d.ratio);
     const takenSet = new Set(st.taken);
     [...$fan.children].forEach(f => {
@@ -920,23 +926,35 @@
     });
   }
 
-  function relayout() {
+  function setFull(full) {
+    if (full === !!V.full) return;
+    clearTimeout(V.fullT);
+    // chờ lá cuối bay vào ô xong rồi mới thu quạt và phóng to trải bài
+    V.fullT = setTimeout(() => {
+      V.full = full;
+      $fan.classList.toggle('gone', full);
+      body.classList.toggle('r-full', full);
+      relayout(true);
+    }, full ? 1000 : 0);
+  }
+  function relayout(animated) {
     if (!GS || GS.phase !== 'draw' || V.seq === -1) { if (body.classList.contains('r-setting')) renderPreview(); return; }
     const d = deckMeta(GS), sp = spreadFor(GS);
-    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), isNarrow() ? 118 : 150);
+    const rects = slotRects(sp, d.ratio, tableArea(d.ratio), cardCap());
     layoutFan(d.ratio, false);
     V.ghosts.forEach((gh, i) => { if (gh) placeRect(gh, rects[i], rotOf(sp, i)); });
     (V.labs || []).forEach((l, i) => { if (l) placeLabel(l, rects[i], !!sp.groups); });
     V.cards.forEach((it, i) => {
       if (!it) return;
-      it.el.classList.add('no-anim');
+      if (animated !== true) it.el.classList.add('no-anim');
       placeRect(it.el, rects[i], rotOf(sp, i));
-      if (it.info) paintFront(it.el.querySelector('canvas'), it.info, d.round, rects[i].w, rects[i].h, 520);
+      const repaint = () => { if (it.info) paintFront(it.el.querySelector('canvas'), it.info, d.round, rects[i].w, rects[i].h, 520); };
+      if (animated === true) setTimeout(repaint, 1100); else repaint();
       requestAnimationFrame(() => it.el.classList.remove('no-anim'));
     });
   }
   let rt = null;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 160); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => relayout(false), 160); });
 
   /* ---- Chạm ---- */
   const mineLeft = st => st.slots.filter((s, i) => s.k == null && st.who[i] === me()).length;
